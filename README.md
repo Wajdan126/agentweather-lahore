@@ -87,3 +87,12 @@ the native Hopsworks Delta adapter currently provides a prebuilt Linux wheel.
 See [docs/hopsworks_setup.md](docs/hopsworks_setup.md) for scopes, schemas, and
 the three feature groups created by this step.
 
+## Step 4: Model training
+
+Use the GPU-ready Kaggle notebook at
+[`notebooks/agentweather_training_kaggle.ipynb`](notebooks/agentweather_training_kaggle.ipynb).
+Add `data/processed/training.csv` as a Kaggle input, enable a T4 GPU, and run
+all cells. The notebook compares the 24-hour naive baseline, Ridge, Random
+Forest, SARIMAX, and LSTM models with a chronological validation split and
+exports a ZIP containing models, metrics, plots, and predictions.
+
