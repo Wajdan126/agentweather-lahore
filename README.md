@@ -65,3 +65,22 @@ Open-Meteo archived forecasts and CAMS Global air-quality data because AQICN's
 free historical download is daily; hourly raw history requires a separate
 data-platform request.
 
+## Step 3: Hopsworks Feature Store
+
+Validate the prepared feature groups without making a network request:
+
+```powershell
+python scripts/upload_hopsworks.py --dry-run
+```
+
+After adding `HOPSWORKS_PROJECT` and `HOPSWORKS_API_KEY` to `.env`, install the
+Hopsworks SDK version matching the deployment and upload:
+
+```powershell
+pip install "hopsworks[python]"
+python scripts/upload_hopsworks.py
+```
+
+See [docs/hopsworks_setup.md](docs/hopsworks_setup.md) for scopes, schemas, and
+the three feature groups created by this step.
+

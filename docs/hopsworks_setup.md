@@ -1,0 +1,44 @@
+# Hopsworks setup
+
+Step 3 stores the Lahore observations and engineered features in Hopsworks.
+
+## Required account configuration
+
+1. Create a Hopsworks Serverless account and project.
+2. In user settings, create an API key with these scopes:
+   `featurestore`, `project`, `job`, and `kafka`.
+3. Add the project and key to the local `.env` file:
+
+   ```env
+   HOPSWORKS_PROJECT=your_project_name
+   HOPSWORKS_API_KEY=your_api_key
+   HOPSWORKS_HOST=
+   ```
+
+   Leave `HOPSWORKS_HOST` empty for Hopsworks Serverless. Set it only for a
+   custom Hopsworks deployment.
+
+## Validate locally
+
+```powershell
+python scripts/upload_hopsworks.py --dry-run
+```
+
+## Upload
+
+Install the SDK version that matches the Hopsworks deployment, then run:
+
+```powershell
+pip install "hopsworks[python]"
+python scripts/upload_hopsworks.py
+```
+
+The upload uses the Python engine and creates or upserts three groups:
+
+- `lahore_observations` v1: online and offline hourly observations.
+- `lahore_engineered_features` v1: online and offline inference features.
+- `lahore_training_features` v1: offline features and 24-hour labels.
+
+All groups use `city` as their primary key and `timestamp_utc` as event time.
+Repeated uploads are safe because the operation is an upsert.
+

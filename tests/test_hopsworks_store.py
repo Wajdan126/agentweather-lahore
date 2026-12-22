@@ -1,0 +1,107 @@
+from __future__ import annotations
+
+import tempfile
+import unittest
+from pathlib import Path
+
+import pandas as pd
+
+from agentweather.hopsworks_store import (
+    HopsworksConfig,
+    prepare_feature_groups,
+    upload_to_hopsworks,
+)
+
+
+class FakeFeatureGroup:
+    def __init__(self):
+        self.inserted = []
+
+    def insert(self, frame, operation):
+        self.inserted.append((frame.copy(), operation))
+
+
+class FakeFeatureStore:
+    def __init__(self):
+        self.calls = []
+        self.groups = []
+
+    def get_or_create_feature_group(self, **kwargs):
+        self.calls.append(kwargs)
+        group = FakeFeatureGroup()
+        self.groups.append(group)
+        return group
+
+
+class FakeProject:
+    def __init__(self):
+        self.feature_store = FakeFeatureStore()
+
+    def get_feature_store(self):
+        return self.feature_store
+
+
+class FakeHopsworks:
+    def __init__(self):
+        self.project = FakeProject()
+        self.login_kwargs = None
+
+    def login(self, **kwargs):
+        self.login_kwargs = kwargs
+        return self.project
+
+
+class HopsworksStoreTests(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        root = Path(self.temp_dir.name)
+        (root / "raw").mkdir()
+        (root / "processed").mkdir()
+        timestamps = pd.date_range("2026-01-01", periods=3, freq="h", tz="UTC")
+        raw = pd.DataFrame(
+            {
+                "timestamp_utc": timestamps,
+                "aqi": [100.0, 101.0, 102.0],
+                "temperature_c": [20.0, 21.0, 22.0],
+            }
+        )
+        featured = raw.assign(
+            aqi_lag_1h=[99.0, 100.0, 101.0],
+            target_aqi_t_plus_24h=[120.0, 121.0, 122.0],
+        )
+        raw.to_csv(root / "raw" / "lahore_hourly_test.csv", index=False)
+        featured.to_csv(root / "processed" / "lahore_features_test.csv", index=False)
+        featured.to_csv(root / "processed" / "training.csv", index=False)
+        self.root = root
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
+
+    def test_prepares_three_groups_and_keeps_labels_offline(self):
+        uploads = prepare_feature_groups(self.root)
+
+        self.assertEqual([upload.name for upload in uploads], [
+            "lahore_observations",
+            "lahore_engineered_features",
+            "lahore_training_features",
+        ])
+        self.assertNotIn("target_aqi_t_plus_24h", uploads[1].frame.columns)
+        self.assertIn("target_aqi_t_plus_24h", uploads[2].frame.columns)
+        self.assertFalse(uploads[2].online_enabled)
+
+    def test_upload_uses_python_engine_and_upserts(self):
+        fake = FakeHopsworks()
+        config = HopsworksConfig(project="agentweather", api_key="secret")
+
+        summary = upload_to_hopsworks(config, self.root, hopsworks_module=fake)
+
+        self.assertEqual(fake.login_kwargs["engine"], "python")
+        self.assertEqual(fake.login_kwargs["project"], "agentweather")
+        self.assertEqual(len(fake.project.feature_store.calls), 3)
+        self.assertTrue(all(group.inserted[0][1] == "upsert" for group in fake.project.feature_store.groups))
+        self.assertEqual(summary.groups["lahore_observations"], 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
+

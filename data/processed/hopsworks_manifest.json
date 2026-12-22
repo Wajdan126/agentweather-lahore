@@ -1,0 +1,40 @@
+{
+  "feature_groups": [
+    {
+      "name": "lahore_observations",
+      "version": 1,
+      "description": "Aligned and imputed hourly Lahore weather and air-quality observations.",
+      "rows": 2160,
+      "features": 30,
+      "primary_key": [
+        "city"
+      ],
+      "event_time": "timestamp_utc",
+      "online_enabled": true
+    },
+    {
+      "name": "lahore_engineered_features",
+      "version": 1,
+      "description": "Hourly Lahore time, lag, rolling, change, and missingness features.",
+      "rows": 2136,
+      "features": 113,
+      "primary_key": [
+        "city"
+      ],
+      "event_time": "timestamp_utc",
+      "online_enabled": true
+    },
+    {
+      "name": "lahore_training_features",
+      "version": 1,
+      "description": "Model-ready Lahore features with 24-hour-ahead labels.",
+      "rows": 2112,
+      "features": 121,
+      "primary_key": [
+        "city"
+      ],
+      "event_time": "timestamp_utc",
+      "online_enabled": false
+    }
+  ]
+}
