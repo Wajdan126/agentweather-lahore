@@ -77,7 +77,7 @@ After adding `HOPSWORKS_PROJECT` and `HOPSWORKS_API_KEY` to `.env`, install the
 Hopsworks SDK version matching the deployment and upload:
 
 ```powershell
-pip install "hopsworks[python]==5.2.*" "hops-deltalake==1.7.0"
+pip install "hopsworks[python]==5.2.5"
 python scripts/upload_hopsworks.py
 ```
 
