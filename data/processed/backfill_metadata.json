@@ -1,0 +1,28 @@
+{
+  "city": "Lahore",
+  "latitude": 31.5204,
+  "longitude": 74.3587,
+  "timezone": "Asia/Karachi",
+  "period": {
+    "start": "2026-09-23",
+    "end": "2026-12-21"
+  },
+  "frequency": "hourly",
+  "live_sources": [
+    "OpenWeather",
+    "AQICN station A541198"
+  ],
+  "historical_sources": [
+    "Open-Meteo Historical Forecast API",
+    "Open-Meteo Air Quality API (CAMS Global)"
+  ],
+  "historical_source_reason": "AQICN free historical downloads are daily; hourly raw history requires a separate data-platform request. Open-Meteo is used for the MVP backfill.",
+  "imputation": "Linear interpolation for gaps up to 6 hours, then hour-of-day median, then overall median. Missingness flags are retained.",
+  "target_definition": "Each target is the observed metric 24 hours ahead.",
+  "rows": {
+    "raw": 2160,
+    "featured": 2160,
+    "training": 2112,
+    "forecast_input": 24
+  }
+}
