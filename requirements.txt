@@ -1,4 +1,5 @@
 numpy>=2.0
 pandas>=2.2
-hopsworks[python]
+hopsworks[python]==5.2.*
+hops-deltalake==1.7.0
 

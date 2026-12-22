@@ -77,9 +77,12 @@ After adding `HOPSWORKS_PROJECT` and `HOPSWORKS_API_KEY` to `.env`, install the
 Hopsworks SDK version matching the deployment and upload:
 
 ```powershell
-pip install "hopsworks[python]"
+pip install "hopsworks[python]==5.2.*" "hops-deltalake==1.7.0"
 python scripts/upload_hopsworks.py
 ```
+
+On Windows, use the manual `Hopsworks Feature Upload` GitHub Actions workflow;
+the native Hopsworks Delta adapter currently provides a prebuilt Linux wheel.
 
 See [docs/hopsworks_setup.md](docs/hopsworks_setup.md) for scopes, schemas, and
 the three feature groups created by this step.
