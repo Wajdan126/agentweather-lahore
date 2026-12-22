@@ -1,0 +1,67 @@
+# AgentWeather — Lahore
+
+AgentWeather is an end-to-end weather and air-quality forecasting project for Lahore, Pakistan.
+
+## Project location
+
+- City: Lahore
+- Latitude: `31.5204`
+- Longitude: `74.3587`
+- Timezone: `Asia/Karachi`
+- AQICN station: `A541198` (Ravi Road, Lahore)
+
+## First milestone: verify data access
+
+The ingestion smoke test retrieves current weather from OpenWeather and current air quality from AQICN, normalizes both responses, and prints one combined hourly JSON record.
+
+1. Create local environment configuration:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+2. Replace these two placeholders in `.env` with your credentials:
+
+   - `OPENWEATHER_API_KEY`
+   - `AQICN_API_TOKEN`
+
+3. Run the smoke test:
+
+   ```powershell
+   python scripts/smoke_test_ingestion.py
+   ```
+
+The script exits with a helpful message if a key is missing or an API request fails. It never prints API keys. The `.env` file is excluded from Git.
+
+## Run automated tests
+
+The tests use representative API responses and do not require network access or credentials:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## Step 2: historical backfill and features
+
+Run the default 90-day hourly backfill:
+
+```powershell
+python scripts/backfill_features.py
+```
+
+Or provide an explicit period:
+
+```powershell
+python scripts/backfill_features.py --start-date 2026-09-01 --end-date 2026-11-30
+```
+
+Outputs are written under `data/` and include aligned/imputed observations,
+all engineered features, model-ready training rows with 24-hour-ahead targets,
+the newest 24 forecast-only rows, and JSON metadata documenting provenance and
+the missing-value strategy.
+
+Live ingestion uses OpenWeather and AQICN. The MVP historical backfill uses
+Open-Meteo archived forecasts and CAMS Global air-quality data because AQICN's
+free historical download is daily; hourly raw history requires a separate
+data-platform request.
+

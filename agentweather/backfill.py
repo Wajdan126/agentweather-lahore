@@ -1,0 +1,203 @@
+"""Historical data backfill using Open-Meteo archives for Lahore."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from datetime import date, timedelta
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+from .config import Settings
+from .features import (
+    align_hourly,
+    engineer_features,
+    impute_hourly,
+    split_training_and_forecast,
+)
+from .ingestion import IngestionError, _get_json
+
+
+WEATHER_ARCHIVE_URL = "https://historical-forecast-api.open-meteo.com/v1/forecast"
+AIR_QUALITY_ARCHIVE_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
+
+WEATHER_VARIABLES = {
+    "temperature_2m": "temperature_c",
+    "relative_humidity_2m": "humidity_pct",
+    "precipitation": "precipitation_mm",
+    "precipitation_probability": "precipitation_probability_pct",
+    "uv_index": "uv_index",
+    "wind_speed_10m": "wind_speed_mps",
+    "wind_direction_10m": "wind_direction_deg",
+}
+
+AIR_QUALITY_VARIABLES = {
+    "us_aqi": "aqi",
+    "pm2_5": "pm25_ug_m3",
+    "pm10": "pm10_ug_m3",
+    "ozone": "ozone_ug_m3",
+    "nitrogen_dioxide": "nitrogen_dioxide_ug_m3",
+    "sulphur_dioxide": "sulphur_dioxide_ug_m3",
+    "carbon_monoxide": "carbon_monoxide_ug_m3",
+}
+
+
+@dataclass(frozen=True)
+class BackfillArtifacts:
+    raw_path: Path
+    featured_path: Path
+    training_path: Path
+    forecast_path: Path
+    metadata_path: Path
+    raw_rows: int
+    training_rows: int
+    forecast_rows: int
+
+
+def default_date_range(days: int = 90) -> tuple[date, date]:
+    end = date.today() - timedelta(days=1)
+    start = end - timedelta(days=days - 1)
+    return start, end
+
+
+def _hourly_frame(payload: dict[str, Any], mapping: dict[str, str]) -> pd.DataFrame:
+    hourly = payload.get("hourly")
+    if not isinstance(hourly, dict) or "time" not in hourly:
+        reason = payload.get("reason", "hourly data missing")
+        raise IngestionError(f"Historical API response is invalid: {reason}")
+
+    expected_length = len(hourly["time"])
+    data: dict[str, Any] = {"timestamp_utc": hourly["time"]}
+    for source_name, destination_name in mapping.items():
+        values = hourly.get(source_name)
+        if values is None or len(values) != expected_length:
+            raise IngestionError(f"Historical API is missing {source_name}")
+        data[destination_name] = values
+    return pd.DataFrame(data)
+
+
+def fetch_historical_weather(
+    settings: Settings,
+    start_date: date,
+    end_date: date,
+) -> pd.DataFrame:
+    try:
+        payload = _get_json(
+            WEATHER_ARCHIVE_URL,
+            {
+                "latitude": settings.latitude,
+                "longitude": settings.longitude,
+                "start_date": start_date.isoformat(),
+                "end_date": end_date.isoformat(),
+                "hourly": ",".join(WEATHER_VARIABLES),
+                "timezone": "UTC",
+                "wind_speed_unit": "ms",
+            },
+            timeout=60,
+        )
+    except IngestionError as exc:
+        raise IngestionError(f"Historical weather request failed: {exc}") from exc
+    return _hourly_frame(payload, WEATHER_VARIABLES)
+
+
+def fetch_historical_air_quality(
+    settings: Settings,
+    start_date: date,
+    end_date: date,
+) -> pd.DataFrame:
+    try:
+        payload = _get_json(
+            AIR_QUALITY_ARCHIVE_URL,
+            {
+                "latitude": settings.latitude,
+                "longitude": settings.longitude,
+                "start_date": start_date.isoformat(),
+                "end_date": end_date.isoformat(),
+                "hourly": ",".join(AIR_QUALITY_VARIABLES),
+                "timezone": "UTC",
+                "domains": "cams_global",
+            },
+            timeout=60,
+        )
+    except IngestionError as exc:
+        raise IngestionError(f"Historical air-quality request failed: {exc}") from exc
+    return _hourly_frame(payload, AIR_QUALITY_VARIABLES)
+
+
+def run_backfill(
+    settings: Settings,
+    start_date: date,
+    end_date: date,
+    output_dir: str | Path = "data",
+) -> BackfillArtifacts:
+    if start_date > end_date:
+        raise ValueError("start_date must be on or before end_date")
+
+    output_root = Path(output_dir)
+    raw_dir = output_root / "raw"
+    processed_dir = output_root / "processed"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    processed_dir.mkdir(parents=True, exist_ok=True)
+
+    weather = fetch_historical_weather(settings, start_date, end_date)
+    air_quality = fetch_historical_air_quality(settings, start_date, end_date)
+    aligned = align_hourly(weather, air_quality)
+    imputed = impute_hourly(aligned)
+    featured = engineer_features(imputed)
+    training, forecast_input = split_training_and_forecast(featured)
+
+    date_tag = f"{start_date.isoformat()}_{end_date.isoformat()}"
+    raw_path = raw_dir / f"lahore_hourly_{date_tag}.csv"
+    featured_path = processed_dir / f"lahore_features_{date_tag}.csv"
+    training_path = processed_dir / "training.csv"
+    forecast_path = processed_dir / "forecast_input.csv"
+    metadata_path = processed_dir / "backfill_metadata.json"
+
+    imputed.to_csv(raw_path, index=False)
+    featured.to_csv(featured_path, index=False)
+    training.to_csv(training_path, index=False)
+    forecast_input.to_csv(forecast_path, index=False)
+
+    metadata = {
+        "city": settings.city_name,
+        "latitude": settings.latitude,
+        "longitude": settings.longitude,
+        "timezone": settings.timezone,
+        "period": {"start": start_date.isoformat(), "end": end_date.isoformat()},
+        "frequency": "hourly",
+        "live_sources": ["OpenWeather", "AQICN station A541198"],
+        "historical_sources": [
+            "Open-Meteo Historical Forecast API",
+            "Open-Meteo Air Quality API (CAMS Global)",
+        ],
+        "historical_source_reason": (
+            "AQICN free historical downloads are daily; hourly raw history requires "
+            "a separate data-platform request. Open-Meteo is used for the MVP backfill."
+        ),
+        "imputation": (
+            "Linear interpolation for gaps up to 6 hours, then hour-of-day median, "
+            "then overall median. Missingness flags are retained."
+        ),
+        "target_definition": "Each target is the observed metric 24 hours ahead.",
+        "rows": {
+            "raw": len(imputed),
+            "featured": len(featured),
+            "training": len(training),
+            "forecast_input": len(forecast_input),
+        },
+    }
+    metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+
+    return BackfillArtifacts(
+        raw_path=raw_path,
+        featured_path=featured_path,
+        training_path=training_path,
+        forecast_path=forecast_path,
+        metadata_path=metadata_path,
+        raw_rows=len(imputed),
+        training_rows=len(training),
+        forecast_rows=len(forecast_input),
+    )
+
