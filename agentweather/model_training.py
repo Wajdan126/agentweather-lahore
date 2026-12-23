@@ -97,12 +97,16 @@ def load_champion_scores(path: str | Path) -> tuple[pd.DataFrame, dict[str, str]
     return scores, champions
 
 
-def forecast_sarimax_artifact(path: str | Path, steps: int = 24) -> np.ndarray:
+def forecast_sarimax_artifact(
+    path: str | Path, steps: int = 24, newer_observations: np.ndarray | None = None
+) -> np.ndarray:
     """Load a compact SARIMAX parameter bundle and forecast future hours."""
 
     with np.load(path) as artifact:
         endog = artifact["endog"]
         params = artifact["params"]
+    if newer_observations is not None:
+        endog = np.concatenate((endog, newer_observations))
     model = SARIMAX(
         endog,
         order=SARIMAX_ORDER,

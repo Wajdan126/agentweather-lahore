@@ -115,3 +115,23 @@ python scripts/register_models.py --dry-run
 python scripts/register_models.py
 ```
 
+## Step 5: Generate a 24-hour forecast
+
+After generating the champion bundle, run the forecast against the included
+historical snapshot:
+
+```powershell
+python scripts/forecast_next_day.py
+```
+
+The output is `artifacts/forecasts/next_24_hours.csv`, with 24 hourly rows and
+8 values per hour. It starts one hour after the latest input observation. The
+included snapshot is for a historical demonstration. Pass `--features` to supply
+a newer hourly feature CSV. Provide at least the latest 24 consecutive hours
+plus any observations between the bundle's training cutoff and the forecast
+issue time.
+
+Ridge and seasonal persistence use the row exactly 24 hours before each target.
+SARIMAX updates its fitted state with newer observations and forecasts 24 steps
+from the latest hour. Input timestamps and forecast timestamps are in UTC.
+
