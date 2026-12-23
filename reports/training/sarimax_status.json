@@ -1,0 +1,34 @@
+{
+  "aqi": {
+    "status": "trained",
+    "aic": 8321.33273165871
+  },
+  "temperature_c": {
+    "status": "trained",
+    "aic": 2764.6408322326133
+  },
+  "precipitation_mm": {
+    "status": "trained",
+    "aic": -298.83430249202513
+  },
+  "precipitation_probability_pct": {
+    "status": "trained",
+    "aic": 7785.422015045605
+  },
+  "humidity_pct": {
+    "status": "trained",
+    "aic": 8552.402381379572
+  },
+  "uv_index": {
+    "status": "trained",
+    "aic": -3058.1875942175375
+  },
+  "wind_speed_mps": {
+    "status": "trained",
+    "aic": 1942.753286478258
+  },
+  "wind_direction_deg": {
+    "status": "trained",
+    "aic": 19211.7926785422
+  }
+}

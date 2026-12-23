@@ -96,3 +96,22 @@ all cells. The notebook compares the 24-hour naive baseline, Ridge, Random
 Forest, SARIMAX, and LSTM models with a chronological validation split and
 exports a ZIP containing models, metrics, plots, and predictions.
 
+The reviewed, executed notebook is stored at
+[`notebooks/agentweather_training_kaggle_executed.ipynb`](notebooks/agentweather_training_kaggle_executed.ipynb),
+with evaluation tables and plots in [`reports/training`](reports/training).
+Finalize the selected models on all available rows with:
+
+```powershell
+python scripts/finalize_models.py
+```
+
+The compact production bundle is written under
+`artifacts/production/agentweather_champions` for Model Registry upload.
+
+Validate and register the champion bundle with:
+
+```powershell
+python scripts/register_models.py --dry-run
+python scripts/register_models.py
+```
+
