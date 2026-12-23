@@ -153,3 +153,18 @@ outdoor workers. The Drift Agent requests retraining when live feature means
 move three standard deviations from training or recent model error reaches 1.5
 times its validation error.
 
+## Step 7: Dashboard
+
+Install the dashboard dependencies and launch the local dashboard:
+
+```powershell
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The dashboard shows all eight forecast values, the news-style report, fixed-rule
+alerts, agent-call status and latency, drift events, and the reviewed feature
+importance explanation. It reads the same generated artifacts used by the
+workflow, so it can be deployed to Streamlit Community Cloud after the
+repository is connected.
+
