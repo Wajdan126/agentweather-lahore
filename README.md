@@ -135,3 +135,21 @@ Ridge and seasonal persistence use the row exactly 24 hours before each target.
 SARIMAX updates its fitted state with newer observations and forecasts 24 steps
 from the latest hour. Input timestamps and forecast timestamps are in UTC.
 
+## Step 6: Agentic reasoning and audit logs
+
+Run the four-agent workflow after a forecast is generated:
+
+```powershell
+python scripts/run_agents.py
+```
+
+The workflow uses LangGraph when it is installed and a deterministic local
+fallback otherwise. It runs a Forecast Agent, Alert Agent, Weather Report Agent,
+and Drift Agent in one ordered graph. Outputs are written to
+`artifacts/agent_logs`: the forecast ledger, agent-call log, fixed-rule alerts,
+drift events, and a news-style report. The Alert Agent checks every forecast
+metric against explicit thresholds for the public, sensitive groups, and
+outdoor workers. The Drift Agent requests retraining when live feature means
+move three standard deviations from training or recent model error reaches 1.5
+times its validation error.
+
