@@ -1,0 +1,103 @@
+# AgentWeather — Lahore Final Project Report
+
+## Executive summary
+
+AgentWeather is an end-to-end hourly forecasting system for Lahore, Pakistan.
+It collects weather and air-quality observations, aligns and imputes them,
+creates time-based features, trains several model families, generates a
+24-hour forecast, runs four LangGraph agents, and presents the result in a
+public Streamlit dashboard.
+
+- Repository: https://github.com/Wajdan126/agentweather-lahore
+- Dashboard: https://agentweather-lahore-7gsfcdwn32dpmzayww5gr2.streamlit.app/
+- Forecast city: Lahore (`31.5204, 74.3587`, `Asia/Karachi`)
+- Forecast metrics: AQI, temperature, precipitation amount, precipitation
+  probability, humidity, UV index, wind speed, and wind direction
+
+## Data sources and preparation
+
+Live ingestion uses OpenWeather for weather observations and AQICN station
+`A541198` (Ravi Road, Lahore) for air quality. The historical MVP backfill
+uses Open-Meteo archived forecast data and CAMS Global air-quality data because
+the free AQICN historical endpoint provides daily rather than hourly history.
+Every row is normalized to UTC and aligned to one hourly timestamp.
+
+Missing values are handled in a documented order: time interpolation for short
+gaps (up to six hours), forward/backward filling where appropriate, the median
+for the same hour of day, and the overall metric median as the final fallback.
+The pipeline records provenance and the imputation strategy in its metadata.
+Time features include hour, day of week, month, cyclic hour encodings, and
+derived rolling/rate-of-change features. Targets are produced by shifting each
+metric 24 hours ahead; the newest 24 rows are retained for forecast-only use.
+
+## Training and evaluation
+
+The training notebook evaluates a 24-hour seasonal-naive baseline, Ridge,
+Random Forest, SARIMAX, and multi-output LSTM models with a chronological
+train/validation split. Each metric is evaluated with RMSE, MAE, and R². The
+production bundle contains only the champion model for each metric and the
+shared feature scaler.
+
+| Metric | Champion | RMSE | MAE | R² |
+|---|---|---:|---:|---:|
+| AQI | Naive_24h | 31.463 | 24.222 | -0.545 |
+| Humidity (%) | Naive_24h | 9.546 | 6.525 | 0.459 |
+| Precipitation (mm) | SARIMAX | 0.185 | 0.061 | -0.012 |
+| Rain probability (%) | SARIMAX | 20.932 | 10.109 | -0.031 |
+| Temperature (°C) | Ridge | 1.485 | 1.103 | 0.752 |
+| UV index | Ridge | 0.361 | 0.145 | 0.911 |
+| Wind direction (°) | SARIMAX | 125.891 | 120.077 | -0.012 |
+| Wind speed (m/s) | SARIMAX | 0.572 | 0.461 | -0.047 |
+
+The naive baseline is retained where it outperformed the learned models. This
+avoids replacing a production model with a worse validation result.
+
+## Agentic reasoning layer
+
+One LangGraph contains four ordered nodes with shared state:
+
+1. **Forecast Agent** loads the latest features and champion bundle, creates
+   the 24-hour forecast, and writes the forecast ledger.
+2. **Alert Agent** applies fixed hazard thresholds to all eight metrics and
+   writes audience-specific alerts for the general public, sensitive groups,
+   and outdoor workers.
+3. **Weather Report Agent** produces a news-style summary from the forecast
+   and alerts. A deterministic fallback is used if an LLM is unavailable.
+4. **Drift Agent** checks live-feature drift against training distributions and
+   compares recent forecast error with normal validation error. It requests
+   retraining when a threshold is crossed.
+
+The generated evidence contains four agent calls, 33 fixed-rule alerts, 192
+forecast-ledger rows, and zero drift events for the included snapshot. LLM
+calls are optional; failures are represented in the agent-call/failure logs
+and the report/alert nodes have deterministic fallbacks.
+
+## Dashboard, explainability, and monitoring
+
+The public Streamlit dashboard shows the hourly forecast table and chart,
+weather report, alerts, agent activity and latency, drift events, and model
+explanations. SHAP is used when available; otherwise the dashboard falls back
+to the reviewed Random Forest feature-importance table so the explanation tab
+remains usable in the lightweight deployment environment.
+
+Forecast, agent-call, alert, and drift logs are prepared as four Hopsworks
+Feature Groups with `city` and `event_id` keys and `timestamp_utc` event time.
+
+## Automation and reproducibility
+
+GitHub Actions runs tests on pushes and pull requests, schedules hourly
+ingestion/feature processing, and schedules daily training and artifact
+validation. The repository keeps the full training dependencies separate from
+the lightweight Streamlit dependencies, allowing the public dashboard to
+start quickly while CI retains the complete ML stack.
+
+## Current integration note
+
+The local model-registry bundle and all agent-log groups pass validation, and
+the test suite passes (`14 passed`). The final Hopsworks upload is prepared in
+the repository but requires the Hopsworks API key to include
+`DATASET_CREATE`, `DATASET_VIEW`, and `MODELREGISTRY`; the current key returns
+HTTP 403 for `DATASET_CREATE`. Once those scopes are enabled, the existing
+upload scripts can register the champion bundle and upload the four audit
+groups without code changes.
+
