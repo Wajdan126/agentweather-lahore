@@ -91,13 +91,12 @@ validation. The repository keeps the full training dependencies separate from
 the lightweight Streamlit dependencies, allowing the public dashboard to
 start quickly while CI retains the complete ML stack.
 
-## Current integration note
+## Current integration status
 
-The local model-registry bundle and all agent-log groups pass validation, and
-the test suite passes (`14 passed`). The final Hopsworks upload is prepared in
-the repository but requires the Hopsworks API key to include
-`DATASET_CREATE`, `DATASET_VIEW`, and `MODELREGISTRY`; the current key returns
-HTTP 403 for `DATASET_CREATE`. Once those scopes are enabled, the existing
-upload scripts can register the champion bundle and upload the four audit
-groups without code changes.
+The model-registry bundle and all agent-log groups pass validation, and the
+test suite passes (`14 passed`). The four audit streams are uploaded to
+Hopsworks Feature Groups. The champion bundle is registered in the Hopsworks
+Model Registry as `agentweather_champions` version 1 with 10 artifacts. The
+Hopsworks API key now includes the required `DATASET_CREATE`, `DATASET_VIEW`,
+and `MODELREGISTRY` scopes.
 
