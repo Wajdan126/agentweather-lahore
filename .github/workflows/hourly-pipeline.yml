@@ -38,6 +38,8 @@ jobs:
           python scripts/backfill_features.py --start-date "$start_date" --end-date "$end_date"
       - name: Upload refreshed feature groups
         run: python scripts/upload_hopsworks.py
+      - name: Download the registered champion bundle
+        run: python scripts/download_models.py
       - name: Generate the next 24-hour forecast
         run: python scripts/forecast_next_day.py
       - name: Run the four-agent workflow
