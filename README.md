@@ -158,7 +158,7 @@ times its validation error.
 Install the dashboard dependencies and launch the local dashboard:
 
 ```powershell
-pip install -r requirements.txt
+pip install -r requirements-full.txt
 streamlit run app.py
 ```
 

@@ -12,5 +12,6 @@ appropriate for public access. No API keys are required by the static dashboard
 snapshot. Live Hopsworks credentials should be configured as deployment
 secrets only after the runtime integration is enabled.
 
-`runtime.txt` pins Streamlit Cloud to Python 3.12, matching the project's
-scikit-learn and statsmodels wheels.
+The root `requirements.txt` intentionally contains only the dashboard runtime
+dependencies. The full ML and Hopsworks stack remains in
+`requirements-full.txt`, which is used by CI and local training workflows.
