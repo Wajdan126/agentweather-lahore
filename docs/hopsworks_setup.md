@@ -10,8 +10,16 @@ committed.
 ## Required account configuration
 
 1. Create a Hopsworks Serverless account and project.
-2. In user settings, create an API key with these scopes:
-   `featurestore`, `project`, `job`, and `kafka`.
+2. In user settings, create or edit an API key with these scopes:
+   `FEATURESTORE`, `PROJECT`, `JOB`, `KAFKA`, `DATASET_VIEW`,
+   `DATASET_CREATE`, and `MODELREGISTRY`.
+
+   `DATASET_CREATE` is required because Hopsworks stores model artifacts under
+   the project `Models` dataset. `DATASET_VIEW` lets the client inspect that
+   dataset, and `MODELREGISTRY` permits model registration. If the project has
+   no `Models` dataset yet, the upload step creates it before registering the
+   champion bundle. The Hopsworks API key editor may display these scopes in
+   uppercase.
 3. Add the project and key to the local `.env` file:
 
    ```env

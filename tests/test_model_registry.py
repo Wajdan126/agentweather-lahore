@@ -57,6 +57,9 @@ def test_register_champion_bundle_uses_python_registry(tmp_path):
             return FakeModel()
 
     class FakeProject:
+        def get_dataset_api(self):
+            return SimpleNamespace(path_exists=lambda path: False, mkdir=lambda path: calls.update({"mkdir": path}))
+
         def get_model_registry(self):
             return SimpleNamespace(python=FakePythonRegistry())
 
@@ -77,6 +80,7 @@ def test_register_champion_bundle_uses_python_registry(tmp_path):
     )
 
     assert calls["login"]["project"] == "agentweather_lhr_wajdan"
+    assert calls["mkdir"] == "Models"
     assert calls["save"] == (str(bundle_path), True)
     assert summary.version == 1
 

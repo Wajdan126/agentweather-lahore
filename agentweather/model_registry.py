@@ -26,6 +26,23 @@ class RegistrySummary:
     artifact_count: int
 
 
+def _ensure_models_dataset(project: Any) -> None:
+    """Create Hopsworks' model-artifact dataset when it is missing.
+
+    Serverless projects can be created without the ``Models`` dataset. The
+    model registry client expects that dataset to exist before
+    ``get_model_registry`` is called, so create it explicitly when needed.
+    """
+
+    try:
+        dataset_api = project.get_dataset_api()
+    except AttributeError:
+        # Keep lightweight test doubles and older client shims compatible.
+        return
+    if not dataset_api.path_exists("Models"):
+        dataset_api.mkdir("Models")
+
+
 def validate_registry_bundle(
     bundle_dir: str | Path = "artifacts/production/agentweather_champions",
 ) -> RegistryBundle:
@@ -80,6 +97,7 @@ def register_champion_bundle(
         login_kwargs["host"] = config.host
 
     project = hopsworks_module.login(**login_kwargs)
+    _ensure_models_dataset(project)
     registry = project.get_model_registry()
     model = registry.python.create_model(
         name="agentweather_champions",
