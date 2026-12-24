@@ -181,3 +181,21 @@ The repository includes three GitHub Actions workflows:
 Configure `OPENWEATHER_API_KEY`, `AQICN_API_TOKEN`, and `HOPSWORKS_API_KEY` as
 repository secrets before enabling the scheduled workflows.
 
+## Step 9: Agent log Feature Groups
+
+After running the forecast and agent workflow, validate the four audit streams:
+
+```powershell
+python scripts/upload_agent_logs.py --dry-run
+```
+
+Upload them to Hopsworks with the configured project credentials:
+
+```powershell
+python scripts/upload_agent_logs.py
+```
+
+This creates or upserts `lahore_forecast_ledger`, `lahore_agent_calls`,
+`lahore_alerts`, and `lahore_drift_log` using `city` and `event_id` as the
+primary key and `timestamp_utc` as event time.
+
