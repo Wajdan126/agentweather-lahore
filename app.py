@@ -13,6 +13,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 FORECAST_PATH = ROOT / "artifacts/forecasts/next_24_hours.csv"
 LOG_DIR = ROOT / "artifacts/agent_logs"
+SNAPSHOT_DIR = ROOT / "data/processed/dashboard_snapshot"
 FEATURE_IMPORTANCE_PATH = ROOT / "reports/training/random_forest_feature_importance.csv"
 METRICS = [
     "aqi",
@@ -76,9 +77,10 @@ def _shap_explanation(metric: str) -> pd.DataFrame | None:
 
 @st.cache_data
 def load_forecast() -> pd.DataFrame:
-    if not FORECAST_PATH.exists():
+    path = FORECAST_PATH if FORECAST_PATH.exists() else SNAPSHOT_DIR / "forecast.csv"
+    if not path.exists():
         return pd.DataFrame()
-    frame = pd.read_csv(FORECAST_PATH)
+    frame = pd.read_csv(path)
     for column in ("issued_at_utc", "forecast_for_utc"):
         if column in frame:
             frame[column] = pd.to_datetime(frame[column], utc=True)
@@ -94,10 +96,11 @@ if forecast.empty:
     st.warning("No forecast is available yet. Run `python scripts/forecast_next_day.py` first.")
     st.stop()
 
-report = (LOG_DIR / "weather_report.txt").read_text(encoding="utf-8") if (LOG_DIR / "weather_report.txt").exists() else "Agent report has not been generated yet."
-alerts = _read_json(LOG_DIR / "alerts.json", [])
-drift = _read_jsonl(LOG_DIR / "drift_log.jsonl")
-calls = _read_jsonl(LOG_DIR / "agent_calls.jsonl")
+active_log_dir = LOG_DIR if (LOG_DIR / "weather_report.txt").exists() else SNAPSHOT_DIR
+report = (active_log_dir / "weather_report.txt").read_text(encoding="utf-8") if (active_log_dir / "weather_report.txt").exists() else "Agent report has not been generated yet."
+alerts = _read_json(active_log_dir / "alerts.json", [])
+drift = _read_jsonl(active_log_dir / "drift_log.jsonl")
+calls = _read_jsonl(active_log_dir / "agent_calls.jsonl")
 
 issued = forecast["issued_at_utc"].iloc[0]
 st.info(f"Forecast issued {issued:%Y-%m-%d %H:%M UTC} for Lahore")

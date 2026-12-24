@@ -1,0 +1,1 @@
+Lahore weather report for 2026-12-22 00:00 to 2026-12-22 23:00 UTC. Temperatures range from 9.9°C to 19.4°C. Peak rain probability is 3% and peak UV index is 3.2. There are configured threshold alerts. Check the alert panel before outdoor activity.
