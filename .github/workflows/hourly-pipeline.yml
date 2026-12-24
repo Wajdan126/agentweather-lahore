@@ -38,6 +38,12 @@ jobs:
           python scripts/backfill_features.py --start-date "$start_date" --end-date "$end_date"
       - name: Upload refreshed feature groups
         run: python scripts/upload_hopsworks.py
+      - name: Generate the next 24-hour forecast
+        run: python scripts/forecast_next_day.py
+      - name: Run the four-agent workflow
+        run: python scripts/run_agents.py
+      - name: Upload agent audit logs
+        run: python scripts/upload_agent_logs.py
       - name: Upload pipeline evidence
         uses: actions/upload-artifact@v4
         with:
@@ -45,4 +51,6 @@ jobs:
           path: |
             data/processed/*.json
             data/processed/*.csv
+            artifacts/forecasts/*.csv
+            artifacts/agent_logs/*
           if-no-files-found: error
