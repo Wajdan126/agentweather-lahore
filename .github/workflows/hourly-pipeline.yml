@@ -1,0 +1,48 @@
+name: Hourly Lahore pipeline
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ingest-features-and-agents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+      AQICN_API_TOKEN: ${{ secrets.AQICN_API_TOKEN }}
+      HOPSWORKS_PROJECT: agentweather_lhr_wajdan
+      HOPSWORKS_HOST: eu-west.cloud.hopsworks.ai
+      HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Ingest live weather and air quality
+        run: python scripts/smoke_test_ingestion.py
+      - name: Refresh hourly feature data
+        shell: bash
+        run: |
+          start_date=$(date -u -d '90 days ago' +%F)
+          end_date=$(date -u -d 'yesterday' +%F)
+          python scripts/backfill_features.py --start-date "$start_date" --end-date "$end_date"
+      - name: Upload refreshed feature groups
+        run: python scripts/upload_hopsworks.py
+      - name: Upload pipeline evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: hourly-agentweather-evidence
+          path: |
+            data/processed/*.json
+            data/processed/*.csv
+          if-no-files-found: error

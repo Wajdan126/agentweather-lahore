@@ -168,3 +168,16 @@ importance explanation. It reads the same generated artifacts used by the
 workflow, so it can be deployed to Streamlit Community Cloud after the
 repository is connected.
 
+## Step 8: Automated CI/CD
+
+The repository includes three GitHub Actions workflows:
+
+- `tests.yml` runs the full test suite on every push and pull request.
+- `hourly-pipeline.yml` runs live ingestion, rebuilds the latest 90-day feature
+  window, uploads the feature groups, and stores run evidence every hour.
+- `daily-training.yml` rebuilds training data, finalizes the champion bundle,
+  validates the registry package, and stores training evidence every day.
+
+Configure `OPENWEATHER_API_KEY`, `AQICN_API_TOKEN`, and `HOPSWORKS_API_KEY` as
+repository secrets before enabling the scheduled workflows.
+
