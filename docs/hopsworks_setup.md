@@ -2,7 +2,7 @@
 
 Step 3 stores the Lahore observations and engineered features in Hopsworks.
 
-The upload uses Delta feature groups. Run it locally on Linux, or use the
+The upload uses Hudi feature groups. Run it locally or use the
 manual `Hopsworks Feature Upload` workflow included in the repository. The API
 key is stored as the `HOPSWORKS_API_KEY` GitHub Actions secret and is never
 committed.

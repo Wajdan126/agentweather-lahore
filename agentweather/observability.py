@@ -36,6 +36,8 @@ LOG_SPECS = {
     },
 }
 
+NUMERIC_LOG_COLUMNS = {"forecast", "latency_ms", "threshold", "value", "score"}
+
 
 @dataclass(frozen=True)
 class LogGroupUpload:
@@ -69,6 +71,16 @@ def _read_rows(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def _serialize_optional(value: Any) -> str:
+    """Convert optional structured log values to a stable Hopsworks string."""
+
+    if value is None:
+        return ""
+    if isinstance(value, (list, dict)):
+        return json.dumps(value, sort_keys=True)
+    return str(value)
+
+
 def prepare_log_groups(log_dir: str | Path = "artifacts/agent_logs") -> list[LogGroupUpload]:
     """Load local audit files and normalize them for Hopsworks ingestion."""
     root = Path(log_dir)
@@ -94,6 +106,12 @@ def prepare_log_groups(log_dir: str | Path = "artifacts/agent_logs") -> list[Log
             normalized.append(item)
         frame = pd.DataFrame(normalized, columns=[*spec["columns"], "city", "event_id"])
         frame["timestamp_utc"] = pd.to_datetime(frame["timestamp_utc"], utc=True)
+        for column in frame.columns:
+            if column in {"timestamp_utc", *NUMERIC_LOG_COLUMNS}:
+                continue
+            frame[column] = frame[column].map(_serialize_optional).astype(str)
+        for column in NUMERIC_LOG_COLUMNS.intersection(frame.columns):
+            frame[column] = pd.to_numeric(frame[column], errors="coerce").astype("float64")
         if frame[["city", "event_id"]].duplicated().any():
             raise ValueError(f"{kind} contains duplicate event IDs")
         groups.append(LogGroupUpload(spec["group"], frame, descriptions[kind]))
@@ -152,7 +170,9 @@ def upload_agent_logs(
             primary_key=["city", "event_id"],
             event_time="timestamp_utc",
             online_enabled=True,
-            time_travel_format="DELTA",
+            # Hudi is supported by the Python engine without requiring the
+            # optional local Delta Lake wheel.
+            time_travel_format="HUDI",
             statistics_config=True,
         )
         if not group.frame.empty:

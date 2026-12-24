@@ -36,6 +36,9 @@ def test_prepare_log_groups_normalizes_all_audit_streams(tmp_path):
     ]
     assert all({"city", "event_id", "timestamp_utc"}.issubset(group.frame.columns) for group in groups)
     assert all(isinstance(group.frame["timestamp_utc"].dtype, pd.DatetimeTZDtype) for group in groups)
+    agent_calls = groups[1].frame
+    assert agent_calls["error"].dtype == object
+    assert agent_calls["error"].iloc[0] == ""
 
 
 def test_upload_agent_logs_upserts_four_feature_groups(tmp_path):

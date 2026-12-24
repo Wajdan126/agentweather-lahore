@@ -175,7 +175,9 @@ def upload_to_hopsworks(
             primary_key=["city"],
             event_time="timestamp_utc",
             online_enabled=upload.online_enabled,
-            time_travel_format="DELTA",
+            # Hudi is supported by the Python engine without requiring the
+            # optional local Delta Lake wheel.
+            time_travel_format="HUDI",
             statistics_config=True,
         )
         feature_group.insert(upload.frame, operation="upsert")
