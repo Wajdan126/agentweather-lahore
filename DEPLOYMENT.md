@@ -14,4 +14,4 @@ secrets only after the runtime integration is enabled.
 
 The root `requirements.txt` intentionally contains only the dashboard runtime
 dependencies. The full ML and Hopsworks stack remains in
-`requirements-full.txt`, which is used by CI and local training workflows.
+`ci/requirements-full.txt`, which is used by CI and local training workflows.

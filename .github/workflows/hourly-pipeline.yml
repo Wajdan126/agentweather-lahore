@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install project dependencies
-        run: python -m pip install -r requirements-full.txt
+        run: python -m pip install -r ci/requirements-full.txt
       - name: Ingest live weather and air quality
         run: python scripts/smoke_test_ingestion.py
       - name: Refresh hourly feature data
