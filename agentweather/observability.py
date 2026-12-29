@@ -37,6 +37,7 @@ LOG_SPECS = {
 }
 
 NUMERIC_LOG_COLUMNS = {"forecast", "latency_ms", "threshold", "value", "score"}
+ONLINE_STRING_LIMIT = 100
 
 
 @dataclass(frozen=True)
@@ -101,6 +102,14 @@ def prepare_log_groups(log_dir: str | Path = "artifacts/agent_logs") -> list[Log
             item = {column: row.get(column) for column in spec["columns"]}
             if item["timestamp_utc"] is None:
                 raise ValueError(f"{kind} contains a row without timestamp_utc")
+            # Hopsworks online string features are limited to 100 characters.
+            # Keep the complete prompt/response in the local JSONL evidence,
+            # but bound the copy sent to the online audit Feature Group.
+            if kind == "agent_calls":
+                for column in ("prompt", "response", "error"):
+                    value = item.get(column)
+                    if value is not None:
+                        item[column] = str(value)[:ONLINE_STRING_LIMIT]
             item["city"] = "Lahore"
             item["event_id"] = _event_id(kind, item)
             normalized.append(item)

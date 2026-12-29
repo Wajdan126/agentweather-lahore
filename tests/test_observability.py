@@ -15,7 +15,14 @@ def _logs(root):
         encoding="utf-8",
     )
     (root / "agent_calls.jsonl").write_text(
-        json.dumps({"timestamp_utc": "2026-12-22T00:00:00Z", "agent": "forecast", "status": "success", "latency_ms": 1.2}) + "\n",
+        json.dumps({
+            "timestamp_utc": "2026-12-22T00:00:00Z",
+            "agent": "forecast",
+            "status": "success",
+            "latency_ms": 1.2,
+            "prompt": "p" * 120,
+            "response": "r" * 120,
+        }) + "\n",
         encoding="utf-8",
     )
     (root / "alerts.json").write_text(
@@ -38,6 +45,8 @@ def test_prepare_log_groups_normalizes_all_audit_streams(tmp_path):
     assert all(isinstance(group.frame["timestamp_utc"].dtype, pd.DatetimeTZDtype) for group in groups)
     agent_calls = groups[1].frame
     assert agent_calls["error"].iloc[0] == ""
+    assert len(agent_calls["prompt"].iloc[0]) == 100
+    assert len(agent_calls["response"].iloc[0]) == 100
 
 
 def test_upload_agent_logs_upserts_four_feature_groups(tmp_path):
