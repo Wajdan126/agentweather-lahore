@@ -48,8 +48,24 @@ jobs:
           features_path=$(find data/processed -maxdepth 1 -name 'lahore_features_*.csv' -print -quit)
           test -n "$features_path"
           python scripts/forecast_next_day.py --features "$features_path"
+      - name: Compute recent model errors
+        run: python scripts/compute_recent_errors.py
       - name: Run the four-agent workflow
-        run: python scripts/run_agents.py
+        run: >-
+          python scripts/run_agents.py
+          --training-features data/processed/training.csv
+          --live-features data/processed/forecast_input.csv
+          --recent-errors data/processed/recent_forecast_errors.json
+      - name: Retrain and promote when drift is detected
+        shell: bash
+        run: |
+          if [ -s artifacts/agent_logs/drift_log.jsonl ]; then
+            echo "Drift detected; running an extra validation-gated training run."
+            python scripts/finalize_models.py --training-path data/processed/training.csv
+            python scripts/register_models.py
+          else
+            echo "No drift detected; no extra training run required."
+          fi
       - name: Upload agent audit logs
         run: python scripts/upload_agent_logs.py
       - name: Upload pipeline evidence

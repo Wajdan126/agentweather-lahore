@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -23,17 +24,35 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts/agent_logs"))
     parser.add_argument("--training-features", type=Path, default=None)
     parser.add_argument("--live-features", type=Path, default=None)
+    parser.add_argument("--recent-errors", type=Path, default=None)
+    parser.add_argument(
+        "--validation-metrics",
+        type=Path,
+        default=Path("reports/training/best_models_by_metric.csv"),
+    )
     args = parser.parse_args()
 
     if not args.forecast.exists():
         raise FileNotFoundError(f"Forecast file not found: {args.forecast}")
     training = pd.read_csv(args.training_features) if args.training_features else None
     live = pd.read_csv(args.live_features) if args.live_features else None
+    recent_errors = {}
+    if args.recent_errors and args.recent_errors.exists():
+        recent_errors = json.loads(args.recent_errors.read_text(encoding="utf-8"))
+    validation_metrics = {}
+    if args.validation_metrics.exists():
+        validation_frame = pd.read_csv(args.validation_metrics)
+        if {"metric", "rmse"}.issubset(validation_frame.columns):
+            validation_metrics = dict(
+                zip(validation_frame["metric"], validation_frame["rmse"], strict=True)
+            )
     summary = run_agent_graph(
         pd.read_csv(args.forecast),
         output_dir=args.output_dir,
         training_features=training,
         live_features=live,
+        validation_metrics=validation_metrics,
+        recent_errors=recent_errors,
     )
     print(f"Processed {summary.forecast_rows} forecast rows")
     print(f"Alerts: {summary.alert_count}; drift events: {summary.drift_count}")

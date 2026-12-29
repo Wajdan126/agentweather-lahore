@@ -33,13 +33,26 @@ def _logs(root):
         json.dumps({"timestamp_utc": "2026-12-22T00:00:00Z", "metric": "aqi", "drift_type": "data", "score": 3.2, "threshold": 3, "action_taken": "request_training"}) + "\n",
         encoding="utf-8",
     )
+    (root / "failure_log.jsonl").write_text(
+        json.dumps({
+            "timestamp_utc": "2026-12-22T00:00:00Z",
+            "agent": "weather_report",
+            "provider": "groq",
+            "model": "llama-3.1-8b-instant",
+            "status": "failed",
+            "latency_ms": 10.0,
+            "prompt": "x" * 120,
+            "error": "HTTPError: 403",
+        }) + "\n",
+        encoding="utf-8",
+    )
 
 
 def test_prepare_log_groups_normalizes_all_audit_streams(tmp_path):
     _logs(tmp_path)
     groups = prepare_log_groups(tmp_path)
     assert [group.name for group in groups] == [
-        "lahore_forecast_ledger", "lahore_agent_calls", "lahore_alerts", "lahore_drift_log"
+        "lahore_forecast_ledger", "lahore_agent_calls", "lahore_alerts", "lahore_drift_log", "lahore_failure_log"
     ]
     assert all({"city", "event_id", "timestamp_utc"}.issubset(group.frame.columns) for group in groups)
     assert all(isinstance(group.frame["timestamp_utc"].dtype, pd.DatetimeTZDtype) for group in groups)
@@ -47,6 +60,8 @@ def test_prepare_log_groups_normalizes_all_audit_streams(tmp_path):
     assert agent_calls["error"].iloc[0] == ""
     assert len(agent_calls["prompt"].iloc[0]) == 100
     assert len(agent_calls["response"].iloc[0]) == 100
+    failure_log = groups[4].frame
+    assert len(failure_log["prompt"].iloc[0]) == 100
 
 
 def test_upload_agent_logs_upserts_four_feature_groups(tmp_path):
@@ -82,5 +97,6 @@ def test_upload_agent_logs_upserts_four_feature_groups(tmp_path):
         "lahore_agent_calls": 1,
         "lahore_alerts": 1,
         "lahore_drift_log": 1,
+        "lahore_failure_log": 1,
     }
-    assert sum(item == (1, "upsert") for item in calls) == 4
+    assert sum(item == (1, "upsert") for item in calls) == 5

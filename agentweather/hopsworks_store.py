@@ -48,6 +48,62 @@ class UploadSummary:
     manifest_path: Path
 
 
+def _login(config: HopsworksConfig, hopsworks_module: Any | None = None) -> Any:
+    """Connect to Hopsworks using the configured project credentials."""
+
+    if hopsworks_module is None:
+        try:
+            import hopsworks as hopsworks_module
+        except ImportError as exc:
+            raise RuntimeError(
+                "Hopsworks SDK is not installed. Run: pip install 'hopsworks[python]'"
+            ) from exc
+    login_kwargs: dict[str, Any] = {
+        "project": config.project,
+        "api_key_value": config.api_key,
+        "engine": "python",
+    }
+    if config.host:
+        login_kwargs["host"] = config.host
+    return hopsworks_module.login(**login_kwargs)
+
+
+def fetch_training_features_from_hopsworks(
+    config: HopsworksConfig,
+    output_path: str | Path = "data/processed/training_from_feature_store.csv",
+    hopsworks_module: Any | None = None,
+) -> Path:
+    """Read model features and 24-hour targets from the Hopsworks Feature Store.
+
+    Training jobs use this function after the backfill has been uploaded. The
+    local CSV remains as a reproducible cache, but the source of truth for the
+    training run is the registered ``lahore_training_features`` group.
+    """
+
+    project = _login(config, hopsworks_module)
+    feature_store = project.get_feature_store()
+    feature_group = feature_store.get_feature_group(
+        name="lahore_training_features", version=1
+    )
+    frame = feature_group.select_all().read()
+    if not isinstance(frame, pd.DataFrame) or frame.empty:
+        raise ValueError("Hopsworks training feature group is empty")
+    if "timestamp_utc" not in frame.columns:
+        raise ValueError("Hopsworks training feature group lacks timestamp_utc")
+    frame = frame.copy()
+    frame["timestamp_utc"] = pd.to_datetime(frame["timestamp_utc"], utc=True)
+    if "city" in frame.columns:
+        frame = frame.drop(columns=["city"])
+    frame = frame.sort_values("timestamp_utc").drop_duplicates("timestamp_utc")
+    if frame.isna().any().any():
+        missing = frame.columns[frame.isna().any()].tolist()
+        raise ValueError(f"Hopsworks training features contain missing values in {missing}")
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(destination, index=False)
+    return destination
+
+
 def _read_csv(path: Path) -> pd.DataFrame:
     if not path.exists():
         raise FileNotFoundError(f"Required Step 2 output is missing: {path}")
@@ -147,23 +203,7 @@ def upload_to_hopsworks(
     uploads = prepare_feature_groups(data_dir)
     manifest_path = write_manifest(uploads, Path(data_dir) / "processed" / "hopsworks_manifest.json")
 
-    if hopsworks_module is None:
-        try:
-            import hopsworks as hopsworks_module
-        except ImportError as exc:
-            raise RuntimeError(
-                "Hopsworks SDK is not installed. Run: pip install 'hopsworks[python]'"
-            ) from exc
-
-    login_kwargs: dict[str, Any] = {
-        "project": config.project,
-        "api_key_value": config.api_key,
-        "engine": "python",
-    }
-    if config.host:
-        login_kwargs["host"] = config.host
-
-    project = hopsworks_module.login(**login_kwargs)
+    project = _login(config, hopsworks_module)
     feature_store = project.get_feature_store()
     row_counts: dict[str, int] = {}
 

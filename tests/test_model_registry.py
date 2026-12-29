@@ -84,3 +84,43 @@ def test_register_champion_bundle_uses_python_registry(tmp_path):
     assert calls["save"] == (str(bundle_path), True)
     assert summary.version == 1
 
+
+def test_register_skips_bundle_that_is_not_better_than_current(tmp_path):
+    bundle_path = _make_bundle(tmp_path)
+    calls = {"create_model": 0}
+
+    class ExistingModel:
+        name = "agentweather_champions"
+        version = 3
+        metrics = {"rmse_temperature_c": 0.5, "rmse_uv_index": 0.2}
+
+    class FakePythonRegistry:
+        def create_model(self, **kwargs):
+            calls["create_model"] += 1
+            raise AssertionError("A worse candidate must not be promoted")
+
+    class FakeProject:
+        def get_dataset_api(self):
+            return SimpleNamespace(path_exists=lambda path: True)
+
+        def get_model_registry(self):
+            return SimpleNamespace(
+                python=FakePythonRegistry(),
+                get_model=lambda name: ExistingModel(),
+            )
+
+    class FakeHopsworks:
+        @staticmethod
+        def login(**kwargs):
+            return FakeProject()
+
+    summary = register_champion_bundle(
+        HopsworksConfig(project="agentweather", api_key="secret"),
+        bundle_path,
+        hopsworks_module=FakeHopsworks,
+    )
+
+    assert summary.promoted is False
+    assert summary.version == 3
+    assert calls["create_model"] == 0
+

@@ -190,7 +190,7 @@ optional; add it only if you want the free-tier report call in the hourly run.
 
 ## Step 9: Agent log Feature Groups
 
-After running the forecast and agent workflow, validate the four audit streams:
+After running the forecast and agent workflow, validate the five audit streams:
 
 ```powershell
 python scripts/upload_agent_logs.py --dry-run
@@ -203,6 +203,9 @@ python scripts/upload_agent_logs.py
 ```
 
 This creates or upserts `lahore_forecast_ledger`, `lahore_agent_calls`,
-`lahore_alerts`, and `lahore_drift_log` using `city` and `event_id` as the
-primary key and `timestamp_utc` as event time.
+`lahore_alerts`, `lahore_drift_log`, and `lahore_failure_log` using `city` and
+`event_id` as the primary key and `timestamp_utc` as event time. The daily
+training workflow reads its training frame back from the
+`lahore_training_features` group, and the hourly workflow triggers an extra
+validation-gated training run when the Drift Agent requests it.
 

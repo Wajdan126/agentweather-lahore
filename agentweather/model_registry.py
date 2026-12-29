@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 from agentweather.hopsworks_store import HopsworksConfig
 
@@ -24,6 +24,8 @@ class RegistrySummary:
     model_name: str
     version: int | None
     artifact_count: int
+    promoted: bool = True
+    validation_rmse: float | None = None
 
 
 def _ensure_models_dataset(project: Any) -> None:
@@ -99,6 +101,20 @@ def register_champion_bundle(
     project = hopsworks_module.login(**login_kwargs)
     _ensure_models_dataset(project)
     registry = project.get_model_registry()
+    candidate_rmse = _mean_rmse(bundle.metrics)
+    existing = _latest_registered_model(registry)
+    if existing is not None:
+        existing_metrics = _model_metrics(existing)
+        existing_rmse = _mean_rmse(existing_metrics)
+        if existing_rmse is None or candidate_rmse is None or candidate_rmse >= existing_rmse:
+            return RegistrySummary(
+                project=config.project,
+                model_name=getattr(existing, "name", "agentweather_champions"),
+                version=getattr(existing, "version", None),
+                artifact_count=0,
+                promoted=False,
+                validation_rmse=candidate_rmse,
+            )
     model = registry.python.create_model(
         name="agentweather_champions",
         metrics=bundle.metrics,
@@ -113,5 +129,36 @@ def register_champion_bundle(
         model_name=getattr(registered, "name", "agentweather_champions"),
         version=getattr(registered, "version", None),
         artifact_count=len(bundle.files),
+        promoted=True,
+        validation_rmse=candidate_rmse,
     )
+
+
+def _mean_rmse(metrics: Mapping[str, Any]) -> float | None:
+    values = [
+        float(value)
+        for key, value in metrics.items()
+        if str(key).startswith("rmse_") and value is not None
+    ]
+    return sum(values) / len(values) if values else None
+
+
+def _model_metrics(model: Any) -> dict[str, Any]:
+    metrics = getattr(model, "metrics", None)
+    if metrics is None and hasattr(model, "get_metrics"):
+        metrics = model.get_metrics()
+    return dict(metrics) if isinstance(metrics, Mapping) else {}
+
+
+def _latest_registered_model(registry: Any) -> Any | None:
+    getter = getattr(registry, "get_model", None)
+    if getter is None:
+        return None
+    try:
+        return getter("agentweather_champions")
+    except Exception as exc:
+        message = str(exc).lower()
+        if "not found" in message or "does not exist" in message or "no model" in message:
+            return None
+        raise
 

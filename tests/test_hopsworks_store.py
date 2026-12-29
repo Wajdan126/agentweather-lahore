@@ -8,6 +8,7 @@ import pandas as pd
 
 from agentweather.hopsworks_store import (
     HopsworksConfig,
+    fetch_training_features_from_hopsworks,
     prepare_feature_groups,
     upload_to_hopsworks,
 )
@@ -31,6 +32,22 @@ class FakeFeatureStore:
         group = FakeFeatureGroup()
         self.groups.append(group)
         return group
+
+
+class FakeReadQuery:
+    def __init__(self, frame):
+        self.frame = frame
+
+    def read(self):
+        return self.frame.copy()
+
+
+class FakeReadableFeatureGroup:
+    def __init__(self, frame):
+        self.frame = frame
+
+    def select_all(self):
+        return FakeReadQuery(self.frame)
 
 
 class FakeProject:
@@ -100,6 +117,42 @@ class HopsworksStoreTests(unittest.TestCase):
         self.assertEqual(len(fake.project.feature_store.calls), 3)
         self.assertTrue(all(group.inserted[0][1] == "upsert" for group in fake.project.feature_store.groups))
         self.assertEqual(summary.groups["lahore_observations"], 3)
+
+    def test_training_reads_from_feature_store(self):
+        frame = pd.DataFrame(
+            {
+                "city": ["Lahore", "Lahore"],
+                "timestamp_utc": pd.date_range("2026-01-01", periods=2, freq="h", tz="UTC"),
+                "temperature_c": [20.0, 21.0],
+                "target_temperature_c_t_plus_24h": [21.0, 22.0],
+            }
+        )
+
+        class ReadStore:
+            def get_feature_group(self, name, version):
+                self.name = name
+                self.version = version
+                return FakeReadableFeatureGroup(frame)
+
+        class ReadProject:
+            def get_feature_store(self):
+                return ReadStore()
+
+        class ReadHopsworks:
+            @staticmethod
+            def login(**kwargs):
+                return ReadProject()
+
+        output = Path(self.temp_dir.name) / "training_from_feature_store.csv"
+        path = fetch_training_features_from_hopsworks(
+            HopsworksConfig(project="agentweather", api_key="secret"),
+            output,
+            hopsworks_module=ReadHopsworks,
+        )
+        loaded = pd.read_csv(path)
+        self.assertNotIn("city", loaded.columns)
+        self.assertIn("target_temperature_c_t_plus_24h", loaded.columns)
+        self.assertEqual(len(loaded), 2)
 
 
 if __name__ == "__main__":

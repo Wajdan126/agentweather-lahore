@@ -65,8 +65,8 @@ One LangGraph contains four ordered nodes with shared state:
    and alerts. It can call Groq's free tier when `GROQ_API_KEY` is configured;
    a deterministic fallback is used if the key is absent or the call fails.
 4. **Drift Agent** checks live-feature drift against training distributions and
-   compares recent forecast error with normal validation error. It requests
-   retraining when a threshold is crossed.
+   compares recent forecast error with normal validation error. It requests an
+   extra validation-gated training run when a threshold is crossed.
 
 The generated evidence contains four agent calls, 33 fixed-rule alerts, 192
 forecast-ledger rows, and zero drift events for the included snapshot. LLM
@@ -82,8 +82,10 @@ explanations. SHAP is used when available; otherwise the dashboard falls back
 to the reviewed Random Forest feature-importance table so the explanation tab
 remains usable in the lightweight deployment environment.
 
-Forecast, agent-call, alert, and drift logs are prepared as four Hopsworks
-Feature Groups with `city` and `event_id` keys and `timestamp_utc` event time.
+Forecast, agent-call, alert, drift, and failure logs are prepared as five
+Hopsworks Feature Groups with `city` and `event_id` keys and `timestamp_utc`
+event time. The online audit schema limits long prompt/response strings to 100
+characters; complete values remain in the downloadable JSONL evidence.
 
 ## Automation and reproducibility
 
@@ -96,9 +98,27 @@ start quickly while CI retains the complete ML stack.
 ## Current integration status
 
 The model-registry bundle and all agent-log groups pass validation, and the
-test suite passes (`14 passed`). The four audit streams are uploaded to
-Hopsworks Feature Groups. The champion bundle is registered in the Hopsworks
-Model Registry as `agentweather_champions` version 1 with 10 artifacts. The
-Hopsworks API key now includes the required `DATASET_CREATE`, `DATASET_VIEW`,
-and `MODELREGISTRY` scopes.
+test suite passes locally (`16 passed`). Daily training now uploads the latest feature data,
+reads the training frame back from the Hopsworks Feature Store, and promotes a
+new registry version only when its mean validation RMSE improves on the
+current champion. The hourly workflow computes recent forecast errors, checks
+both data and model drift, and runs an extra training/promotion step when drift
+is detected. A Groq 403 response is recorded in the failure log and the
+deterministic weather-report fallback keeps the workflow operational.
+
+## Issues, fixes, and agent performance
+
+- AQICN does not provide the required free hourly historical history, so the
+  backfill uses Open-Meteo weather archives and CAMS Global air-quality data;
+  live observations still use OpenWeather and AQICN.
+- Hopsworks online string columns reject long LLM prompts and responses; the
+  online copy is bounded to 100 characters while the full local evidence is
+  preserved.
+- Alert quality is auditable through fixed thresholds, audience labels, and
+  alert counts in `alerts.json` and the `lahore_alerts` Feature Group.
+- Data drift uses a 3-standard-deviation threshold and model drift uses recent
+  absolute forecast error at 1.5 times the validation RMSE. Both events are
+  written with score, threshold, and action fields.
+- Groq calls record provider, model, prompt, response, latency, status, and
+  errors. Invalid or rate-limited calls fall back to the deterministic report.
 

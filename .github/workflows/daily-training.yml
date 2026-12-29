@@ -34,8 +34,12 @@ jobs:
           start_date=$(date -u -d '90 days ago' +%F)
           end_date=$(date -u -d 'yesterday' +%F)
           python scripts/backfill_features.py --start-date "$start_date" --end-date "$end_date"
+      - name: Upload refreshed features to Hopsworks
+        run: python scripts/upload_hopsworks.py
+      - name: Fetch training features from Hopsworks
+        run: python scripts/fetch_training_features.py
       - name: Finalize champion models
-        run: python scripts/finalize_models.py
+        run: python scripts/finalize_models.py --training-path data/processed/training_from_feature_store.csv
       - name: Validate the model registry bundle
         run: python scripts/register_models.py --dry-run
       - name: Register the champion bundle in Hopsworks

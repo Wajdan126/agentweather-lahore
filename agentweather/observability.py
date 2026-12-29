@@ -34,6 +34,20 @@ LOG_SPECS = {
         "group": "lahore_drift_log",
         "columns": ["timestamp_utc", "metric", "drift_type", "score", "threshold", "action_taken"],
     },
+    "failure_log": {
+        "file": "failure_log.jsonl",
+        "group": "lahore_failure_log",
+        "columns": [
+            "timestamp_utc",
+            "agent",
+            "provider",
+            "model",
+            "status",
+            "latency_ms",
+            "prompt",
+            "error",
+        ],
+    },
 }
 
 NUMERIC_LOG_COLUMNS = {"forecast", "latency_ms", "threshold", "value", "score"}
@@ -91,6 +105,7 @@ def prepare_log_groups(log_dir: str | Path = "artifacts/agent_logs") -> list[Log
         "agent_calls": "Status, latency, and failure details for every agent call.",
         "alerts": "Fixed-rule hazard alerts produced for Lahore audiences.",
         "drift_log": "Data and model drift events with thresholds and actions.",
+        "failure_log": "Failed LLM and agent calls with errors and fallback actions.",
     }
     for kind, spec in LOG_SPECS.items():
         source = root / spec["file"]
@@ -105,7 +120,7 @@ def prepare_log_groups(log_dir: str | Path = "artifacts/agent_logs") -> list[Log
             # Hopsworks online string features are limited to 100 characters.
             # Keep the complete prompt/response in the local JSONL evidence,
             # but bound the copy sent to the online audit Feature Group.
-            if kind == "agent_calls":
+            if kind in {"agent_calls", "failure_log"}:
                 for column in ("prompt", "response", "error"):
                     value = item.get(column)
                     if value is not None:
@@ -153,7 +168,7 @@ def upload_agent_logs(
     manifest_path: str | Path = "data/processed/agent_logs_manifest.json",
     hopsworks_module: Any | None = None,
 ) -> LogUploadSummary:
-    """Create/upsert the four audit Feature Groups in Hopsworks."""
+    """Create/upsert the five audit Feature Groups in Hopsworks."""
     groups = prepare_log_groups(log_dir)
     manifest = write_log_manifest(groups, manifest_path)
     if hopsworks_module is None:
@@ -172,6 +187,11 @@ def upload_agent_logs(
     feature_store = project.get_feature_store()
     counts: dict[str, int] = {}
     for group in groups:
+        if group.frame.empty and group.name == "lahore_failure_log":
+            # Do not ask Hopsworks to infer a schema from an empty frame. The
+            # group is created automatically on the first recorded failure.
+            counts[group.name] = 0
+            continue
         feature_group = feature_store.get_or_create_feature_group(
             name=group.name,
             version=1,
