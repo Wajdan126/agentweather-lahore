@@ -147,11 +147,17 @@ The workflow uses LangGraph when it is installed and a deterministic local
 fallback otherwise. It runs a Forecast Agent, Alert Agent, Weather Report Agent,
 and Drift Agent in one ordered graph. Outputs are written to
 `artifacts/agent_logs`: the forecast ledger, agent-call log, fixed-rule alerts,
-drift events, and a news-style report. The Alert Agent checks every forecast
-metric against explicit thresholds for the public, sensitive groups, and
-outdoor workers. The Drift Agent requests retraining when live feature means
-move three standard deviations from training or recent model error reaches 1.5
-times its validation error.
+drift events, a failure log, and a news-style report. The Alert Agent checks
+every forecast metric against explicit thresholds for the public, sensitive
+groups, and outdoor workers. The Drift Agent requests retraining when live
+feature means move three standard deviations from training or recent model
+error reaches 1.5 times its validation error.
+
+The Weather Report Agent has an optional Groq integration. Set `GROQ_API_KEY`
+and, optionally, `GROQ_MODEL` in `.env` or in the CI/Streamlit secret settings
+to use the free-tier API. If the key is absent, invalid, rate-limited, or times
+out, the deterministic report is used and the failed call is recorded in
+`failure_log.jsonl`; no paid SDK or paid model is required.
 
 ## Step 7: Dashboard
 
@@ -179,7 +185,8 @@ The repository includes three GitHub Actions workflows:
   validates the registry package, and stores training evidence every day.
 
 Configure `OPENWEATHER_API_KEY`, `AQICN_API_TOKEN`, and `HOPSWORKS_API_KEY` as
-repository secrets before enabling the scheduled workflows.
+repository secrets before enabling the scheduled workflows. `GROQ_API_KEY` is
+optional; add it only if you want the free-tier report call in the hourly run.
 
 ## Step 9: Agent log Feature Groups
 

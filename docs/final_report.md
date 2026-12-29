@@ -62,15 +62,17 @@ One LangGraph contains four ordered nodes with shared state:
    writes audience-specific alerts for the general public, sensitive groups,
    and outdoor workers.
 3. **Weather Report Agent** produces a news-style summary from the forecast
-   and alerts. A deterministic fallback is used if an LLM is unavailable.
+   and alerts. It can call Groq's free tier when `GROQ_API_KEY` is configured;
+   a deterministic fallback is used if the key is absent or the call fails.
 4. **Drift Agent** checks live-feature drift against training distributions and
    compares recent forecast error with normal validation error. It requests
    retraining when a threshold is crossed.
 
 The generated evidence contains four agent calls, 33 fixed-rule alerts, 192
 forecast-ledger rows, and zero drift events for the included snapshot. LLM
-calls are optional; failures are represented in the agent-call/failure logs
-and the report/alert nodes have deterministic fallbacks.
+calls are optional; prompts, responses, latency, status, and failed-call
+details are represented in the agent-call/failure logs. The report and alert
+nodes have deterministic fallbacks.
 
 ## Dashboard, explainability, and monitoring
 

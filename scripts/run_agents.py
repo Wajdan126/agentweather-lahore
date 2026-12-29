@@ -13,9 +13,11 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from agentweather.agents import run_agent_graph
+from agentweather.config import load_dotenv
 
 
 def main() -> int:
+    load_dotenv()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--forecast", type=Path, default=Path("artifacts/forecasts/next_24_hours.csv"))
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts/agent_logs"))

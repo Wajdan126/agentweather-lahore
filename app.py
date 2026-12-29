@@ -103,6 +103,7 @@ report = (active_log_dir / "weather_report.txt").read_text(encoding="utf-8") if 
 alerts = _read_json(active_log_dir / "alerts.json", [])
 drift = _read_jsonl(active_log_dir / "drift_log.jsonl")
 calls = _read_jsonl(active_log_dir / "agent_calls.jsonl")
+failures = _read_jsonl(active_log_dir / "failure_log.jsonl")
 
 issued = forecast["issued_at_utc"].iloc[0]
 st.info(f"Forecast issued {issued:%Y-%m-%d %H:%M UTC} for Lahore")
@@ -158,7 +159,7 @@ with tab_agents:
     agent_col2.metric("Failed calls", str(failed_calls))
     agent_col3.metric("Drift events", str(len(drift)))
     if calls:
-        visible_columns = [column for column in ["timestamp_utc", "agent", "status", "latency_ms", "error"] if column in call_frame]
+        visible_columns = [column for column in ["timestamp_utc", "agent", "provider", "model", "status", "llm_status", "latency_ms", "error"] if column in call_frame]
         st.dataframe(call_frame[visible_columns], width="stretch", hide_index=True)
         if failed_calls:
             st.warning("One or more agent calls failed; inspect the error column and failure log.")
@@ -169,6 +170,9 @@ with tab_agents:
         st.dataframe(pd.DataFrame(drift), width="stretch", hide_index=True)
     else:
         st.success("No drift events have been recorded. Data drift uses a 3σ threshold; model drift uses 1.5× validation error.")
+    if failures:
+        st.subheader("LLM failure log")
+        st.dataframe(pd.DataFrame(failures), width="stretch", hide_index=True)
 
 with tab_eda:
     st.subheader("Forecast exploratory data analysis")

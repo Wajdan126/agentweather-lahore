@@ -10,14 +10,16 @@ sequential runner preserves the exact node order and state contract.
 from __future__ import annotations
 
 import json
+import os
 import time
+import urllib.error
+import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Mapping, TypedDict
 
 import numpy as np
 import pandas as pd
-
 
 METRICS = (
     "aqi",
@@ -42,6 +44,8 @@ class AgentState(TypedDict, total=False):
     drift_events: list[dict[str, Any]]
     retrain_requested: bool
     agent_calls: list[dict[str, Any]]
+    failure_log: list[dict[str, Any]]
+    _llm_call: dict[str, Any]
 
 
 @dataclass(frozen=True)
@@ -80,6 +84,35 @@ def _call(node: str, state: AgentState, fn: Callable[[AgentState], dict[str, Any
         "response": "completed" if status == "success" else None,
         "error": error,
     }
+    llm_call = update.get("_llm_call")
+    if isinstance(llm_call, dict):
+        # Keep the normal agent-call row, while recording the provider-specific
+        # prompt/response/status required for auditing LLM calls.
+        call.update(
+            {
+                "provider": llm_call.get("provider", "groq"),
+                "model": llm_call.get("model"),
+                "llm_status": llm_call.get("status"),
+                "llm_latency_ms": llm_call.get("latency_ms"),
+                "prompt": llm_call.get("prompt", call["prompt"]),
+                "response": llm_call.get("response"),
+                "error": llm_call.get("error"),
+            }
+        )
+        if llm_call.get("status") == "failed":
+            call["status"] = "failed"
+            state.setdefault("failure_log", []).append(
+                {
+                    "timestamp_utc": call["timestamp_utc"],
+                    "agent": node,
+                    "provider": llm_call.get("provider", "groq"),
+                    "model": llm_call.get("model"),
+                    "status": "failed",
+                    "latency_ms": llm_call.get("latency_ms"),
+                    "prompt": llm_call.get("prompt"),
+                    "error": llm_call.get("error"),
+                }
+            )
     state.setdefault("agent_calls", []).append(call)
     if error:
         raise RuntimeError(error) from None
@@ -163,7 +196,88 @@ def weather_report_agent(state: AgentState) -> dict[str, Any]:
         lines.append(f"There are {len(alerts)} threshold alerts. Check the alert panel before outdoor activity.")
     else:
         lines.append("No configured hazard thresholds are exceeded in this forecast.")
-    return {"report": " ".join(lines)}
+    fallback_report = " ".join(lines)
+    prompt = (
+        "You are the AgentWeather Weather Report Agent for Lahore. Write a concise "
+        "news-style report in 3 to 5 sentences using only the supplied facts. "
+        "Do not invent values, locations, or warnings. Mention the forecast window, "
+        "temperature range, rain probability, UV peak, and any threshold alerts.\n\n"
+        f"Forecast window (UTC): {lines[0]}\n"
+        f"Temperature: {temperature.min():.1f} to {temperature.max():.1f} C\n"
+        f"Peak rain probability: {rain_peak:.0f}%\n"
+        f"Peak UV index: {uv_peak:.1f}\n"
+        f"Alerts: {len(alerts)}\n"
+        f"Alert messages: {[item['message'] for item in alerts[:8]] or ['none']}"
+    )
+    report, llm_call = _groq_report(prompt, fallback_report)
+    return {"report": report, "_llm_call": llm_call}
+
+
+def _groq_report(prompt: str, fallback_report: str) -> tuple[str, dict[str, Any]]:
+    """Generate a report with Groq when configured, otherwise use the fallback.
+
+    The implementation intentionally uses the standard library, so enabling the
+    optional free-tier call does not add a paid SDK or a new runtime dependency.
+    Any timeout, rate limit, invalid key, or malformed response is recorded and
+    falls back to the deterministic report.
+    """
+
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    model = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant").strip()
+    if not api_key or api_key.lower().startswith(("replace_", "your_")):
+        return fallback_report, {
+            "provider": "groq",
+            "model": model,
+            "status": "not_configured",
+            "latency_ms": 0.0,
+            "prompt": prompt,
+            "response": fallback_report,
+            "error": None,
+        }
+
+    body = json.dumps(
+        {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.2,
+            "max_tokens": 220,
+        }
+    ).encode("utf-8")
+    request = urllib.request.Request(
+        "https://api.groq.com/openai/v1/chat/completions",
+        data=body,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    started = time.perf_counter()
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        content = payload["choices"][0]["message"]["content"].strip()
+        if not content:
+            raise ValueError("Groq returned an empty response")
+        return content, {
+            "provider": "groq",
+            "model": model,
+            "status": "success",
+            "latency_ms": round((time.perf_counter() - started) * 1000, 3),
+            "prompt": prompt,
+            "response": content,
+            "error": None,
+        }
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, KeyError, ValueError, json.JSONDecodeError) as exc:
+        return fallback_report, {
+            "provider": "groq",
+            "model": model,
+            "status": "failed",
+            "latency_ms": round((time.perf_counter() - started) * 1000, 3),
+            "prompt": prompt,
+            "response": fallback_report,
+            "error": f"{type(exc).__name__}: {exc}",
+        }
 
 
 def _drift_score(live: pd.Series, training: pd.Series) -> float:
@@ -267,11 +381,13 @@ def run_agent_graph(
         "validation_metrics": validation_metrics or {},
         "recent_errors": recent_errors or {},
         "agent_calls": [],
+        "failure_log": [],
     }
     result = _run_graph(state)
     destination = Path(output_dir)
     _append_jsonl(destination / "forecast_ledger.jsonl", result["ledger"])
     _append_jsonl(destination / "agent_calls.jsonl", result["agent_calls"])
+    _append_jsonl(destination / "failure_log.jsonl", result.get("failure_log", []))
     _append_jsonl(destination / "drift_log.jsonl", result.get("drift_events", []))
     (destination / "alerts.json").write_text(
         json.dumps(result.get("alerts", []), indent=2, default=str), encoding="utf-8"
