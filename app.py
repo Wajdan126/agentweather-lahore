@@ -15,6 +15,8 @@ FORECAST_PATH = ROOT / "artifacts/forecasts/next_24_hours.csv"
 LOG_DIR = ROOT / "artifacts/agent_logs"
 SNAPSHOT_DIR = ROOT / "data/processed/dashboard_snapshot"
 FEATURE_IMPORTANCE_PATH = ROOT / "reports/training/random_forest_feature_importance.csv"
+MODEL_METRICS_PATH = ROOT / "reports/training/model_metrics.csv"
+BEST_MODELS_PATH = ROOT / "artifacts/production/agentweather_champions/best_models_by_metric.csv"
 METRICS = [
     "aqi",
     "temperature_c",
@@ -110,8 +112,8 @@ col2.metric("Peak AQI", f"{forecast.aqi.max():.0f}")
 col3.metric("Peak rain chance", f"{forecast.precipitation_probability_pct.max():.0f}%")
 col4.metric("Alerts", str(len(alerts)))
 
-tab_forecast, tab_report, tab_agents, tab_explain = st.tabs(
-    ["Forecast", "Weather report", "Agent activity", "Explainability"]
+tab_forecast, tab_report, tab_agents, tab_eda, tab_explain = st.tabs(
+    ["Forecast", "Weather report", "Agent activity", "EDA & validation", "Explainability"]
 )
 
 with tab_forecast:
@@ -120,29 +122,68 @@ with tab_forecast:
     if selected:
         chart_frame = forecast.set_index("forecast_for_utc")[selected]
         st.line_chart(chart_frame)
-    st.dataframe(forecast, use_container_width=True, hide_index=True)
+    st.download_button(
+        "Download 24-hour forecast CSV",
+        forecast.to_csv(index=False).encode("utf-8"),
+        file_name="lahore_next_24_hours.csv",
+        mime="text/csv",
+        width="stretch",
+    )
+    st.dataframe(forecast, width="stretch", hide_index=True)
 
 with tab_report:
     st.subheader("News-style weather report")
     st.write(report)
+    st.download_button(
+        "Download weather report",
+        report,
+        file_name="lahore_weather_report.txt",
+        mime="text/plain",
+        width="stretch",
+    )
     st.subheader("Threshold alerts")
     if alerts:
-        st.dataframe(pd.DataFrame(alerts), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(alerts), width="stretch", hide_index=True)
     else:
         st.success("No configured hazard thresholds were exceeded.")
 
 with tab_agents:
     st.subheader("Agent activity")
+    call_frame = pd.DataFrame(calls)
+    failed_calls = 0
+    if not call_frame.empty and "status" in call_frame:
+        failed_calls = int((call_frame["status"].astype(str).str.lower() != "success").sum())
+    agent_col1, agent_col2, agent_col3 = st.columns(3)
+    agent_col1.metric("Agent calls", str(len(calls)))
+    agent_col2.metric("Failed calls", str(failed_calls))
+    agent_col3.metric("Drift events", str(len(drift)))
     if calls:
-        call_frame = pd.DataFrame(calls)
-        st.dataframe(call_frame[["timestamp_utc", "agent", "status", "latency_ms", "error"]], use_container_width=True, hide_index=True)
+        visible_columns = [column for column in ["timestamp_utc", "agent", "status", "latency_ms", "error"] if column in call_frame]
+        st.dataframe(call_frame[visible_columns], width="stretch", hide_index=True)
+        if failed_calls:
+            st.warning("One or more agent calls failed; inspect the error column and failure log.")
     else:
         st.info("Run `python scripts/run_agents.py` to populate the agent activity log.")
     st.subheader("Drift events")
     if drift:
-        st.dataframe(pd.DataFrame(drift), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(drift), width="stretch", hide_index=True)
     else:
-        st.success("No drift events have been recorded.")
+        st.success("No drift events have been recorded. Data drift uses a 3σ threshold; model drift uses 1.5× validation error.")
+
+with tab_eda:
+    st.subheader("Forecast exploratory data analysis")
+    st.caption("Descriptive statistics and correlations for the current 24-hour forecast.")
+    summary = forecast[METRICS].describe().T.reset_index().rename(columns={"index": "metric"})
+    st.dataframe(summary.round(3), width="stretch", hide_index=True)
+    st.subheader("Metric correlation")
+    st.dataframe(forecast[METRICS].corr().round(2), width="stretch")
+    if MODEL_METRICS_PATH.exists():
+        st.subheader("Validation metrics across model families")
+        validation = pd.read_csv(MODEL_METRICS_PATH)
+        st.dataframe(validation.round(3), width="stretch", hide_index=True)
+    if BEST_MODELS_PATH.exists():
+        st.subheader("Selected champion per metric")
+        st.dataframe(pd.read_csv(BEST_MODELS_PATH).round(3), width="stretch", hide_index=True)
 
 with tab_explain:
     st.subheader("Model explainability")
@@ -151,12 +192,12 @@ with tab_explain:
     if shap_frame is not None:
         st.caption("Local SHAP contributions for the latest training example")
         st.bar_chart(shap_frame.set_index("feature")["shap_value"])
-        st.dataframe(shap_frame, use_container_width=True, hide_index=True)
+        st.dataframe(shap_frame, width="stretch", hide_index=True)
     else:
         st.caption("SHAP is unavailable in this environment, so the reviewed Random Forest importance is shown as an auditable fallback.")
     if FEATURE_IMPORTANCE_PATH.exists():
         importance = pd.read_csv(FEATURE_IMPORTANCE_PATH).sort_values("importance", ascending=False).head(15)
         st.bar_chart(importance.set_index("feature")["importance"])
-        st.dataframe(importance, use_container_width=True, hide_index=True)
+        st.dataframe(importance, width="stretch", hide_index=True)
     else:
         st.info("Training feature-importance output is not available yet.")
