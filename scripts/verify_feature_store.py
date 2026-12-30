@@ -43,7 +43,9 @@ def main():
         Path('docs/feature_store_verification.json').write_text(json.dumps(evidence,indent=2),encoding='utf-8')
         print(json.dumps(evidence,indent=2))
     finally:
-        project.close()
+        close=getattr(project,'close',None)
+        if callable(close):
+            close()
 
 
 if __name__ == '__main__':

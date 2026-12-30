@@ -68,6 +68,20 @@ def _login(config: HopsworksConfig, hopsworks_module: Any | None = None) -> Any:
     return hopsworks_module.login(**login_kwargs)
 
 
+def disable_background_statistics(group) -> None:
+    """Keep automatic Spark statistics from racing the next free-tier write.
+
+    EDA, reference distributions and drift statistics are calculated by our runner.
+    Existing groups need an explicit metadata update; creation options alone do
+    not change a previously saved configuration.
+    """
+    config=getattr(group,'statistics_config',None)
+    if config is not None and getattr(config,'enabled',False):
+        group.statistics_config=False
+        if getattr(group,'id',None) is not None:
+            group.update_statistics_config()
+
+
 def validate_readback(actual: pd.DataFrame, expected: pd.DataFrame) -> None:
     """Verify values as well as timestamps after materialization, tolerating float serialization."""
     if not set(expected).issubset(actual):
@@ -250,8 +264,9 @@ def upload_to_hopsworks(
             # Hudi is supported by the Python engine without requiring the
             # optional local Delta Lake wheel.
             time_travel_format="HUDI",
-            statistics_config=True,
+            statistics_config=False,
         )
+        disable_background_statistics(feature_group)
         feature_group.insert(upload.frame, operation="upsert", wait=True)
         row_counts[upload.name] = len(upload.frame)
 

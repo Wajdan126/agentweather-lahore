@@ -265,6 +265,10 @@ model immediately after migration.
 - Writes wait for materialization to finish, avoiding concurrent Spark jobs that
   exceeded the free-tier CPU quota during initial integration. A readback check
   validates persisted full prompts, responses and the ledger checkpoint.
+- Automatic Hopsworks Spark statistics are disabled on existing and new groups;
+  otherwise asynchronous statistics can compete with the next sequential write.
+  Pipeline EDA and drift calculations supply the required statistics. Feature and
+  training readbacks also verify uploaded values, not only timestamps and counts.
 - SHAP explains actual champions instead of a non-deployed Random Forest fallback.
 - Separate audience guidance, drift notification and a fresh dashboard packet are implemented.
 

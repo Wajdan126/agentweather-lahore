@@ -156,3 +156,24 @@ def test_readback_checks_values_even_when_latest_timestamp_matches():
     stale=expected.copy(); stale.loc[1,'aqi']=160.
     with pytest.raises(ValueError,match='freshly uploaded values'):
         validate_readback(stale,expected)
+
+
+def test_existing_groups_disable_async_statistics_before_next_write():
+    from types import SimpleNamespace
+    from agentweather.hopsworks_store import disable_background_statistics
+    calls=[]
+    group=SimpleNamespace(id=1,statistics_config=SimpleNamespace(enabled=True),
+                          update_statistics_config=lambda:calls.append('persisted'))
+    disable_background_statistics(group)
+    assert group.statistics_config is False
+    assert calls==['persisted']
+
+
+def test_monitoring_bootstrap_supports_sdk_project_without_close(tmp_path,monkeypatch):
+    from types import SimpleNamespace
+    from scripts import compute_recent_errors as script
+    store=SimpleNamespace(get_feature_group=lambda **kwargs:None)
+    project=SimpleNamespace(get_feature_store=lambda:store)
+    monkeypatch.setattr(script,'_login',lambda config:project)
+    assert script.compute_recent_errors(None,tmp_path/'errors.json')=={}
+    assert json.loads((tmp_path/'errors.status.json').read_text())['status']=='insufficient_history'

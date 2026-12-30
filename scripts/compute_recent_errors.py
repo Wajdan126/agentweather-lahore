@@ -31,7 +31,9 @@ def compute_recent_errors(config, output_path):
         status_path.parent.mkdir(parents=True, exist_ok=True)
         status_path.write_text(json.dumps(status, indent=2), encoding='utf-8')
         if project is not None:
-            project.close()
+            close=getattr(project,'close',None)
+            if callable(close):
+                close()
 
 
 def main():

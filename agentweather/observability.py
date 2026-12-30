@@ -10,7 +10,7 @@ from typing import Any
 
 import pandas as pd
 
-from .hopsworks_store import HopsworksConfig
+from .hopsworks_store import HopsworksConfig, disable_background_statistics
 
 
 LOG_SPECS = {
@@ -195,9 +195,10 @@ def upload_agent_logs(
             # Hudi is supported by the Python engine without requiring the
             # optional local Delta Lake wheel.
             time_travel_format="HUDI",
-            statistics_config=True,
+            statistics_config=False,
         )
         if not group.frame.empty:
+            disable_background_statistics(feature_group)
             feature_group.insert(group.frame, operation="upsert", wait=True)
         counts[group.name] = len(group.frame)
     return LogUploadSummary(config.project, counts, manifest)

@@ -130,6 +130,10 @@ visible warning identifies stale forecasts. API credentials are not needed in St
 Node failures are written immediately. Pipeline failure handlers also upload audit
 records after an earlier step fails. Forecast publication precedes drift retraining,
 so failed extra training cannot discard a successfully verified forecast.
+Hopsworks background Spark statistics are disabled on both new and existing
+groups to avoid competing with materialization on the free instance. Historical
+EDA and drift statistics are computed by the pipeline instead. Readback compares
+actual stored values, not just the newest timestamp.
 Reports are reused only for identical forecast facts and alerts. Model drift uses
 one complete, matured run per metric, with all leads 1–24 and the same bundle's
 validation RMSE. A new ledger needs 24 hours to mature; this is labelled
