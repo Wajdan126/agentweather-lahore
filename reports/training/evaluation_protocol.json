@@ -1,9 +1,9 @@
 {
   "protocol": "purged chronological; 24-hour blocks, shared issue times; circular wind-direction errors",
-  "training_rows": 1922,
+  "training_rows": 1928,
   "validation_rows": 168,
   "purge_hours": 24,
-  "training_label_end_utc": "2026-12-22T01:00:00+00:00",
-  "first_validation_feature_utc": "2026-12-22T02:00:00+00:00",
-  "evaluated_at_utc": "2026-12-30T01:54:35.217633+00:00"
+  "training_label_end_utc": "2026-12-22T07:00:00+00:00",
+  "first_validation_feature_utc": "2026-12-22T08:00:00+00:00",
+  "evaluated_at_utc": "2026-12-30T07:10:50.093433+00:00"
 }

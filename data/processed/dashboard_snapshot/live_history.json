@@ -79,5 +79,37 @@
       "co": null,
       "station_name": "Ravi Road"
     }
+  },
+  {
+    "source": "openweather",
+    "timestamp_utc": "2026-12-30T07:00:00+00:00",
+    "collected_at_utc": "2026-12-30T07:01:29.760191+00:00",
+    "payload": {
+      "source": "openweather",
+      "source_timestamp_utc": "2026-12-30T07:00:54+00:00",
+      "temperature_c": 12.99,
+      "humidity_pct": 62.0,
+      "wind_speed_mps": 3.09,
+      "wind_direction_deg": 320.0,
+      "precipitation_mm_1h": 0.0,
+      "weather_description": "smoke"
+    }
+  },
+  {
+    "source": "aqicn",
+    "timestamp_utc": "2026-12-30T06:00:00+00:00",
+    "collected_at_utc": "2026-12-30T07:01:30.493054+00:00",
+    "payload": {
+      "source": "aqicn",
+      "source_timestamp_local": "2026-12-30T06:01:40Z",
+      "aqi": 177.0,
+      "pm25": 177.0,
+      "pm10": 80.0,
+      "o3": null,
+      "no2": null,
+      "so2": null,
+      "co": null,
+      "station_name": "Ravi Road"
+    }
   }
 ]
