@@ -37,9 +37,9 @@ jobs:
       - name: Build the latest training data
         run: python scripts/refresh_live_features.py
       - name: Upload refreshed features to Hopsworks
-        run: python scripts/upload_hopsworks.py
+        run: python scripts/retry_command.py -- python scripts/upload_hopsworks.py
       - name: Fetch training features from Hopsworks
-        run: python scripts/fetch_training_features.py
+        run: python scripts/retry_command.py -- python scripts/fetch_training_features.py
       - name: Download incumbent for a fair validation comparison
         run: python scripts/download_models.py --output-dir artifacts/incumbent
       - name: Finalize champion models
@@ -61,7 +61,7 @@ jobs:
           PIPELINE_STEPS: ${{ toJSON(steps) }}
       - name: Persist failed training audit
         if: failure() && steps.deps.outcome == 'success'
-        run: python scripts/upload_agent_logs.py
+        run: python scripts/retry_command.py -- python scripts/upload_agent_logs.py
       - name: Upload training evidence
         if: always()
         uses: actions/upload-artifact@v4

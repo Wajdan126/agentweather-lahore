@@ -177,3 +177,15 @@ def test_monitoring_bootstrap_supports_sdk_project_without_close(tmp_path,monkey
     monkeypatch.setattr(script,'_login',lambda config:project)
     assert script.compute_recent_errors(None,tmp_path/'errors.json')=={}
     assert json.loads((tmp_path/'errors.status.json').read_text())['status']=='insufficient_history'
+
+
+def test_storage_retry_restarts_transient_failures_without_repeating_permanent_failures(tmp_path):
+    from scripts.retry_command import run
+    marker=tmp_path/'attempts.txt'
+    code='from pathlib import Path; import sys; p=Path(sys.argv[1]); n=int(p.read_text()) if p.exists() else 0; p.write_text(str(n+1)); print("connection reset by peer" if n==0 else "success"); sys.exit(1 if n==0 else 0)'
+    assert run([sys.executable,'-c',code,str(marker)],attempts=3,delay=0)==0
+    assert marker.read_text()=='2'
+    marker.unlink()
+    permanent=code.replace('connection reset by peer','invalid schema')
+    assert run([sys.executable,'-c',permanent,str(marker)],attempts=3,delay=0)==1
+    assert marker.read_text()=='1'

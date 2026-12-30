@@ -269,6 +269,10 @@ model immediately after migration.
   otherwise asynchronous statistics can compete with the next sequential write.
   Pipeline EDA and drift calculations supply the required statistics. Feature and
   training readbacks also verify uploaded values, not only timestamps and counts.
+- A live verification run exposed a transient HDFS connection reset. Its failure
+  handler successfully persisted the pipeline failure. Idempotent reads/upserts
+  now retry in fresh processes (maximum three attempts); schema errors stop
+  immediately and model registration is never blindly repeated.
 - SHAP explains actual champions instead of a non-deployed Random Forest fallback.
 - Separate audience guidance, drift notification and a fresh dashboard packet are implemented.
 

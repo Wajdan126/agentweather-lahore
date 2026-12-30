@@ -51,9 +51,9 @@ jobs:
       - name: Refresh hourly feature data
         run: python scripts/refresh_live_features.py
       - name: Upload refreshed feature groups
-        run: python scripts/upload_hopsworks.py
+        run: python scripts/retry_command.py -- python scripts/upload_hopsworks.py
       - name: Read inference history from Hopsworks
-        run: python scripts/fetch_live_features.py
+        run: python scripts/retry_command.py -- python scripts/fetch_live_features.py
       - name: Download the registered champion bundle
         run: python scripts/download_models.py
       - name: Compute recent model errors
@@ -71,9 +71,9 @@ jobs:
         run: python scripts/verify_submission.py
       # Complete and persist the forecast before optional drift-triggered training.
       - name: Upload agent audit logs
-        run: python scripts/upload_agent_logs.py
+        run: python scripts/retry_command.py -- python scripts/upload_agent_logs.py
       - name: Verify persisted full audit records and checkpoint
-        run: python scripts/verify_feature_store.py
+        run: python scripts/retry_command.py -- python scripts/verify_feature_store.py
       - name: Publish latest dashboard snapshot
         id: publish
         run: python scripts/publish_outputs.py
@@ -89,7 +89,7 @@ jobs:
               gh issue create --title "AgentWeather drift detected" --body "The Drift Agent requested retraining. Inspect this workflow's drift log and validation results: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             fi
             python scripts/download_models.py --output-dir artifacts/incumbent
-            python scripts/fetch_training_features.py
+            python scripts/retry_command.py -- python scripts/fetch_training_features.py
             python scripts/finalize_models.py --training-path data/processed/training_from_feature_store.csv --output-dir artifacts/candidate
             python scripts/register_models.py --bundle-dir artifacts/candidate
             python scripts/render_training_evidence.py
@@ -107,7 +107,7 @@ jobs:
           PIPELINE_STEPS: ${{ toJSON(steps) }}
       - name: Persist failure audit even when an earlier step failed
         if: failure() && steps.deps.outcome == 'success'
-        run: python scripts/upload_agent_logs.py
+        run: python scripts/retry_command.py -- python scripts/upload_agent_logs.py
       - name: Publish degraded training status without losing the verified forecast
         if: failure() && steps.publish.outcome == 'success'
         run: python scripts/publish_outputs.py
