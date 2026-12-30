@@ -106,7 +106,13 @@ calls = _read_jsonl(active_log_dir / "agent_calls.jsonl")
 failures = _read_jsonl(active_log_dir / "failure_log.jsonl")
 
 issued = forecast["issued_at_utc"].iloc[0]
-st.info(f"Forecast issued {issued:%Y-%m-%d %H:%M UTC} for Lahore")
+window_start = forecast["forecast_for_utc"].min()
+window_end = forecast["forecast_for_utc"].max()
+st.info(
+    f"24-hour forecast window {window_start:%Y-%m-%d %H:%M}–"
+    f"{window_end:%Y-%m-%d %H:%M} UTC for Lahore "
+    f"(issued {issued:%Y-%m-%d %H:%M} UTC)"
+)
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Temperature", f"{forecast.temperature_c.min():.1f}–{forecast.temperature_c.max():.1f} °C")
 col2.metric("Peak AQI", f"{forecast.aqi.max():.0f}")
