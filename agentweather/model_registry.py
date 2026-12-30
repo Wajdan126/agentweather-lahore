@@ -67,6 +67,8 @@ def validate_registry_bundle(
     required.update(
         details["artifact"] for details in manifest.get("sarimax", {}).values()
     )
+    if manifest.get('schema_version',1)>=2:
+        required.update({'random_forest.joblib','lstm.keras','target_scaler.joblib','training_reference.csv'})
     missing = sorted(name for name in required if not (path / name).is_file())
     if missing:
         raise FileNotFoundError(f"Champion bundle is missing artifacts: {missing}")
@@ -106,7 +108,9 @@ def register_champion_bundle(
     if existing is not None:
         existing_metrics = _model_metrics(existing)
         existing_rmse = _mean_rmse(existing_metrics)
-        if existing_rmse is None or candidate_rmse is None or candidate_rmse >= existing_rmse:
+        gate = bundle.manifest.get('promotion_gate')
+        eligible = gate.get('eligible',False) if gate else (candidate_rmse is not None and existing_rmse is not None and candidate_rmse<existing_rmse)
+        if not eligible:
             return RegistrySummary(
                 project=config.project,
                 model_name=getattr(existing, "name", "agentweather_champions"),
@@ -151,6 +155,9 @@ def _model_metrics(model: Any) -> dict[str, Any]:
 
 
 def _latest_registered_model(registry: Any) -> Any | None:
+    if hasattr(registry, 'get_models'):
+        models = registry.get_models('agentweather_champions')
+        return max(models, key=lambda model: model.version) if models else None
     getter = getattr(registry, "get_model", None)
     if getter is None:
         return None

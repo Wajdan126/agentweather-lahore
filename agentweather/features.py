@@ -43,11 +43,7 @@ def align_hourly(weather: pd.DataFrame, air_quality: pd.DataFrame) -> pd.DataFra
 
 
 def impute_hourly(frame: pd.DataFrame, interpolation_limit: int = 6) -> pd.DataFrame:
-    """Impute numeric gaps and retain explicit missingness indicators.
-
-    Short gaps are linearly interpolated. Longer gaps use the median for the
-    same hour of day, followed by the overall median as a final fallback.
-    """
+    """Fill gaps using past-only carry-forward and expanding medians; retain flags."""
 
     result = frame.copy()
     result["timestamp_utc"] = pd.to_datetime(result["timestamp_utc"], utc=True)
@@ -60,15 +56,11 @@ def impute_hourly(frame: pd.DataFrame, interpolation_limit: int = 6) -> pd.DataF
     hour = result["timestamp_utc"].dt.hour
     for column in numeric_columns:
         result[f"{column}_was_missing"] = result[column].isna().astype("int8")
-        values = result[column].astype(float).interpolate(
-            method="linear",
-            limit=interpolation_limit,
-            limit_direction="both",
-            limit_area="inside",
-        )
-        hourly_median = values.groupby(hour).transform("median")
+        # Only information already available at the row's timestamp is allowed.
+        values = result[column].astype(float).ffill(limit=interpolation_limit)
+        hourly_median = values.groupby(hour).transform(lambda s: s.expanding().median())
         values = values.fillna(hourly_median)
-        values = values.fillna(values.median())
+        values = values.fillna(values.expanding().median())
         result[column] = values
 
     if result[METRIC_COLUMNS].isna().any().any():
@@ -101,12 +93,21 @@ def engineer_features(frame: pd.DataFrame) -> pd.DataFrame:
         for lag in (1, 3, 6, 24):
             result[f"{column}_lag_{lag}h"] = result[column].shift(lag)
         for window in (3, 6, 24):
-            result[f"{column}_rolling_mean_{window}h"] = result[column].rolling(
-                window=window,
-                min_periods=1,
-            ).mean()
+            if column == "wind_direction_deg":
+                angle = np.deg2rad(result[column])
+                result[f"{column}_rolling_mean_{window}h"] = np.rad2deg(np.arctan2(
+                    np.sin(angle).rolling(window, min_periods=1).mean(),
+                    np.cos(angle).rolling(window, min_periods=1).mean(),
+                )) % 360
+            else:
+                result[f"{column}_rolling_mean_{window}h"] = result[column].rolling(
+                    window=window, min_periods=1,
+                ).mean()
         result[f"{column}_change_1h"] = result[column].diff(1)
         result[f"{column}_change_24h"] = result[column].diff(24)
+        if column == "wind_direction_deg":
+            for lag in (1, 24):
+                result[f"{column}_change_{lag}h"] = (result[f"{column}_change_{lag}h"] + 180) % 360 - 180
         result[f"target_{column}_t_plus_24h"] = result[column].shift(-24)
 
     return result

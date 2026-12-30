@@ -6,4 +6,10 @@ __pycache__/
 .coverage
 htmlcov/
 artifacts/
+reports/training/evaluation_models/
+data/processed/latest_features.csv
+data/processed/features_from_store.csv
+data/processed/training_from_feature_store.csv
+data/processed/lahore_features_2026-10-01_2026-12-30.csv
+data/raw/lahore_hourly_2026-10-01_2026-12-30.csv
 

@@ -89,11 +89,8 @@ def load_champion_scores(path: str | Path) -> tuple[pd.DataFrame, dict[str, str]
     if not required.issubset(scores.columns):
         raise ValueError(f"Champion table must contain {sorted(required)}")
     champions = dict(zip(scores["metric"], scores["model"], strict=True))
-    if champions != EXPECTED_CHAMPIONS:
-        raise ValueError(
-            "Champion selection differs from the reviewed Kaggle results: "
-            f"{champions}"
-        )
+    if set(champions) != set(TARGET_MAP):
+        raise ValueError("Champion selection must cover all eight metrics")
     return scores, champions
 
 
@@ -131,10 +128,16 @@ def finalize_champion_bundle(
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
 
-    champion_scores, champions = load_champion_scores(
-        report_path / "best_models_by_metric.csv"
-    )
     features = numeric_feature_columns(frame)
+    from .evaluation import evaluate, fit_families
+    champion_scores, protocol = evaluate(frame, features, report_path)
+    champions = dict(zip(champion_scores.metric, champion_scores.model))
+    # Retain the validation holdout so tomorrow's incumbent can be compared
+    # on the same rolling windows without training on the evaluation labels.
+    evaluation_frame = frame.copy()
+    frame = frame.iloc[:protocol['training_rows']].copy()
+    fit_families(frame, features, destination)
+    frame[features].iloc[::max(1,len(frame)//512)].to_csv(destination/'training_reference.csv',index=False)
     targets = list(TARGET_MAP.values())
     x = frame[features].astype(np.float32)
     y = frame[targets].astype(np.float32)
@@ -192,6 +195,8 @@ def finalize_champion_bundle(
         "target_map": TARGET_MAP,
         "champions": champions,
         "validation_metrics": champion_scores.to_dict(orient="records"),
+        "evaluation_protocol": protocol,
+        "schema_version": 2,
         "ridge": {
             "artifacts": ["feature_scaler.joblib", "ridge_multioutput.joblib"],
             "alpha": 10.0,
@@ -204,6 +209,41 @@ def finalize_champion_bundle(
             if model == "Naive_24h"
         },
     }
+    incumbent_dir = Path('artifacts/incumbent')
+    if (incumbent_dir/'manifest.json').exists():
+        from .forecast import forecast_next_day
+        from .evaluation import score
+        start = len(evaluation_frame)-protocol['validation_rows']
+        predictions=[]
+        accepted=[]
+        incumbent_manifest=json.loads((incumbent_dir/'manifest.json').read_text())
+        incumbent_cutoff=pd.Timestamp(incumbent_manifest['training_end_utc'])+pd.Timedelta(hours=24)
+        for block in range(start,len(evaluation_frame),24):
+            origin=pd.Timestamp(evaluation_frame.timestamp_utc.iloc[block+23])
+            if origin<incumbent_cutoff:
+                continue
+            predictions.append(forecast_next_day(evaluation_frame.iloc[:block+24],incumbent_dir))
+            accepted.extend(range(block,block+24))
+        if not predictions:
+            raise ValueError('No matured holdout window exists after the incumbent training cutoff; retry when new observations arrive')
+        predicted=pd.concat(predictions,ignore_index=True)
+        incumbent_scores=[]
+        candidate_scores=[]
+        validation_predictions=pd.read_csv(report_path/'validation_predictions.csv')
+        for metric in TARGET_MAP:
+            actual=evaluation_frame.iloc[accepted][TARGET_MAP[metric]].to_numpy()
+            incumbent_scores.append({'metric':metric,**score(actual,predicted[metric].to_numpy(),metric)})
+            pred=validation_predictions.iloc[np.asarray(accepted)-start][f'{champions[metric]}_{metric}'].to_numpy()
+            candidate_scores.append({'metric':metric,**score(actual,pred,metric)})
+        pd.DataFrame(incumbent_scores).to_csv(report_path/'incumbent_validation_metrics.csv',index=False)
+        comparison=pd.DataFrame(candidate_scores).merge(pd.DataFrame(incumbent_scores),on='metric',suffixes=('_candidate','_incumbent'))
+        comparison.to_csv(report_path/'promotion_comparison.csv',index=False)
+        ratios=comparison.rmse_candidate/np.maximum(comparison.rmse_incumbent,1e-8)
+        manifest['promotion_gate']={'eligible':bool(ratios.mean()<1.0),'mean_rmse_ratio':float(ratios.mean()),
+                                    'comparison_rows':len(accepted),
+                                    'reason':'identical matured windows after incumbent training cutoff; candidate selection reported separately'}
+    else:
+        manifest['promotion_gate']={'eligible':True,'reason':'bootstrap: no incumbent bundle'}
     (destination / "manifest.json").write_text(
         json.dumps(manifest, indent=2), encoding="utf-8"
     )

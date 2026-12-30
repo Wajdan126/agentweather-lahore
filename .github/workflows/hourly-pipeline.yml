@@ -7,11 +7,16 @@ on:
 
 permissions:
   contents: write
+  issues: write
+
+concurrency:
+  group: agentweather-production
+  cancel-in-progress: false
 
 jobs:
   ingest-features-and-agents:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
       AQICN_API_TOKEN: ${{ secrets.AQICN_API_TOKEN }}
@@ -30,54 +35,49 @@ jobs:
           cache: pip
       - name: Install project dependencies
         run: python -m pip install -r ci/requirements-full.txt
-      - name: Ingest live weather and air quality
-        run: python scripts/smoke_test_ingestion.py
       - name: Refresh hourly feature data
-        shell: bash
-        run: |
-          start_date=$(date -u -d '90 days ago' +%F)
-          end_date=$(date -u -d 'yesterday' +%F)
-          python scripts/backfill_features.py --start-date "$start_date" --end-date "$end_date"
+        run: python scripts/refresh_live_features.py
       - name: Upload refreshed feature groups
         run: python scripts/upload_hopsworks.py
+      - name: Read inference history from Hopsworks
+        run: python scripts/fetch_live_features.py
       - name: Download the registered champion bundle
         run: python scripts/download_models.py
-      - name: Generate the next 24-hour forecast
-        shell: bash
-        run: |
-          features_path=$(ls -t data/processed/lahore_features_*.csv | head -n 1)
-          test -n "$features_path"
-          python scripts/forecast_next_day.py --features "$features_path"
       - name: Compute recent model errors
         run: python scripts/compute_recent_errors.py
       - name: Run the four-agent workflow
         run: >-
           python scripts/run_agents.py
+          --features data/processed/features_from_store.csv
           --training-features data/processed/training.csv
           --live-features data/processed/forecast_input.csv
           --recent-errors data/processed/recent_forecast_errors.json
+      - name: Build dashboard packet and production SHAP explanations
+        run: python scripts/build_dashboard_snapshot.py
       - name: Retrain and promote when drift is detected
         shell: bash
         run: |
-          if [ -s artifacts/agent_logs/drift_log.jsonl ]; then
+          if python -c "import json,sys; sys.exit(not json.load(open('artifacts/agent_logs/run_summary.json'))['retrain_requested'])"; then
             echo "Drift detected; running an extra validation-gated training run."
-            python scripts/finalize_models.py --training-path data/processed/training.csv
+            echo "::warning::AgentWeather drift detected. See drift log and retraining results."
+            gh issue list --state open --search '"AgentWeather drift detected" in:title' --json number --jq '.[0].number' > /tmp/drift_issue
+            if [ ! -s /tmp/drift_issue ]; then
+              gh issue create --title "AgentWeather drift detected" --body "The Drift Agent requested retraining. Inspect this workflow's drift log and validation results: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            fi
+            python scripts/download_models.py --output-dir artifacts/incumbent
+            python scripts/fetch_training_features.py
+            python scripts/finalize_models.py --training-path data/processed/training_from_feature_store.csv
             python scripts/register_models.py
           else
             echo "No drift detected; no extra training run required."
           fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Upload agent audit logs
         run: python scripts/upload_agent_logs.py
       - name: Publish latest dashboard snapshot
         shell: bash
         run: |
-          mkdir -p data/processed/dashboard_snapshot
-          cp artifacts/forecasts/next_24_hours.csv data/processed/dashboard_snapshot/forecast.csv
-          cp artifacts/agent_logs/agent_calls.jsonl data/processed/dashboard_snapshot/agent_calls.jsonl
-          cp artifacts/agent_logs/alerts.json data/processed/dashboard_snapshot/alerts.json
-          cp artifacts/agent_logs/drift_log.jsonl data/processed/dashboard_snapshot/drift_log.jsonl
-          cp artifacts/agent_logs/weather_report.txt data/processed/dashboard_snapshot/weather_report.txt
-          cp artifacts/agent_logs/failure_log.jsonl data/processed/dashboard_snapshot/failure_log.jsonl
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/processed/dashboard_snapshot
@@ -88,6 +88,7 @@ jobs:
             git push
           fi
       - name: Upload pipeline evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: hourly-agentweather-evidence

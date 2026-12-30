@@ -21,6 +21,8 @@ def main() -> int:
     load_dotenv()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--forecast", type=Path, default=Path("artifacts/forecasts/next_24_hours.csv"))
+    parser.add_argument('--features', type=Path)
+    parser.add_argument('--bundle-dir',type=Path,default=Path('artifacts/production/agentweather_champions'))
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts/agent_logs"))
     parser.add_argument("--training-features", type=Path, default=None)
     parser.add_argument("--live-features", type=Path, default=None)
@@ -28,13 +30,16 @@ def main() -> int:
     parser.add_argument(
         "--validation-metrics",
         type=Path,
-        default=Path("reports/training/best_models_by_metric.csv"),
+        default=Path("artifacts/production/agentweather_champions/best_models_by_metric.csv"),
     )
     args = parser.parse_args()
 
-    if not args.forecast.exists():
+    if not args.features and not args.forecast.exists():
         raise FileNotFoundError(f"Forecast file not found: {args.forecast}")
     training = pd.read_csv(args.training_features) if args.training_features else None
+    reference = args.bundle_dir/'training_reference.csv'
+    if reference.exists():
+        training = pd.read_csv(reference)
     live = pd.read_csv(args.live_features) if args.live_features else None
     recent_errors = {}
     if args.recent_errors and args.recent_errors.exists():
@@ -46,8 +51,16 @@ def main() -> int:
             validation_metrics = dict(
                 zip(validation_frame["metric"], validation_frame["rmse"], strict=True)
             )
+    def produce_forecast():
+        from agentweather.forecast import forecast_next_day
+        result = forecast_next_day(pd.read_csv(args.features),args.bundle_dir)
+        args.forecast.parent.mkdir(parents=True,exist_ok=True)
+        result.to_csv(args.forecast,index=False)
+        return result
     summary = run_agent_graph(
-        pd.read_csv(args.forecast),
+        None if args.features else pd.read_csv(args.forecast),
+        forecast_builder=produce_forecast if args.features else None,
+        checkpoint_path='data/processed/dashboard_snapshot/state.json',
         output_dir=args.output_dir,
         training_features=training,
         live_features=live,

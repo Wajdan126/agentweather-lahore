@@ -177,8 +177,8 @@ def run_backfill(
             "a separate data-platform request. Open-Meteo is used for the MVP backfill."
         ),
         "imputation": (
-            "Linear interpolation for gaps up to 6 hours, then hour-of-day median, "
-            "then overall median. Missingness flags are retained."
+            "Past-only forward fill for gaps up to 6 hours, then expanding hour-of-day median, "
+            "then expanding overall median. Missingness flags are retained."
         ),
         "target_definition": "Each target is the observed metric 24 hours ahead.",
         "rows": {

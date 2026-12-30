@@ -36,7 +36,12 @@ def main() -> int:
     if config.host:
         login_kwargs["host"] = config.host
     project = hopsworks.login(**login_kwargs)
-    model = project.get_model_registry().get_model("agentweather_champions", args.version)
+    registry = project.get_model_registry()
+    if args.version is None:
+        models = registry.get_models('agentweather_champions')
+        model = max(models, key=lambda m: m.version) if models else None
+    else:
+        model = registry.get_model("agentweather_champions", args.version)
     if model is None:
         raise RuntimeError("Hopsworks model 'agentweather_champions' was not found")
 

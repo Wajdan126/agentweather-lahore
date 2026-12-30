@@ -22,6 +22,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install test dependencies
-        run: python -m pip install numpy pandas joblib scikit-learn==1.6.1 statsmodels==0.15.0 pytest
+        run: python -m pip install numpy pandas joblib scikit-learn==1.6.1 statsmodels==0.15.0 pytest langgraph
       - name: Run test suite
         run: python -m pytest -q

@@ -66,6 +66,19 @@ def forecast_next_day(features: pd.DataFrame, bundle_dir: str | Path) -> pd.Data
             result[metric] = ridge_predictions[:, manifest["ridge"]["output_order"].index(metric)]
         elif model == "Naive_24h":
             result[metric] = latest[metric].to_numpy()
+        elif model == "RandomForest":
+            forest = joblib.load(bundle / "random_forest.joblib")
+            result[metric] = forest.predict(x)[:, list(TARGET_MAP).index(metric)]
+        elif model == "LSTM":
+            import tensorflow as tf
+            from .evaluation import sequence
+            network = tf.keras.models.load_model(bundle / "lstm.keras", compile=False)
+            target_scaler = joblib.load(bundle / "target_scaler.joblib")
+            values = scaler.transform(history[manifest['feature_columns']].astype(np.float32))
+            if len(values)<47:
+                raise ValueError('LSTM inference needs 47 hours of feature history')
+            prediction = target_scaler.inverse_transform(network.predict(sequence(values,np.arange(len(values)-24,len(values))),verbose=0))
+            result[metric] = prediction[:,list(TARGET_MAP).index(metric)]
         elif model == "SARIMAX":
             newer = history.loc[update_hours, metric].to_numpy(dtype=float)
             if not np.isfinite(newer).all():

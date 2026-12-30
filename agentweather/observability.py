@@ -17,17 +17,17 @@ LOG_SPECS = {
     "forecast_ledger": {
         "file": "forecast_ledger.jsonl",
         "group": "lahore_forecast_ledger",
-        "columns": ["timestamp_utc", "issued_at_utc", "metric", "forecast"],
+        "columns": ["timestamp_utc", "issued_at_utc", "metric", "forecast", "state_snapshot"],
     },
     "agent_calls": {
         "file": "agent_calls.jsonl",
         "group": "lahore_agent_calls",
-        "columns": ["timestamp_utc", "agent", "status", "latency_ms", "prompt", "response", "error"],
+        "columns": ["timestamp_utc", "agent", "status", "latency_ms", "prompt", "response", "error", "provider", "model", "llm_status"],
     },
     "alerts": {
         "file": "alerts.json",
         "group": "lahore_alerts",
-        "columns": ["timestamp_utc", "metric", "severity", "threshold", "value", "audiences", "message"],
+        "columns": ["timestamp_utc", "metric", "severity", "threshold", "value", "audiences", "message", "advice_general_public", "advice_sensitive_groups", "advice_outdoor_workers"],
     },
     "drift_log": {
         "file": "drift_log.jsonl",
@@ -117,14 +117,7 @@ def prepare_log_groups(log_dir: str | Path = "artifacts/agent_logs") -> list[Log
             item = {column: row.get(column) for column in spec["columns"]}
             if item["timestamp_utc"] is None:
                 raise ValueError(f"{kind} contains a row without timestamp_utc")
-            # Hopsworks online string features are limited to 100 characters.
-            # Keep the complete prompt/response in the local JSONL evidence,
-            # but bound the copy sent to the online audit Feature Group.
-            if kind in {"agent_calls", "failure_log"}:
-                for column in ("prompt", "response", "error"):
-                    value = item.get(column)
-                    if value is not None:
-                        item[column] = str(value)[:ONLINE_STRING_LIMIT]
+            # Version 2 uses offline storage so full audit strings are retained.
             item["city"] = "Lahore"
             item["event_id"] = _event_id(kind, item)
             normalized.append(item)
@@ -153,7 +146,7 @@ def write_log_manifest(groups: list[LogGroupUpload], output_path: str | Path) ->
                 "features": len(group.frame.columns),
                 "primary_key": ["city", "event_id"],
                 "event_time": "timestamp_utc",
-                "online_enabled": True,
+                "online_enabled": False,
             }
             for group in groups
         ]
@@ -187,18 +180,18 @@ def upload_agent_logs(
     feature_store = project.get_feature_store()
     counts: dict[str, int] = {}
     for group in groups:
-        if group.frame.empty and group.name == "lahore_failure_log":
+        if group.frame.empty:
             # Do not ask Hopsworks to infer a schema from an empty frame. The
             # group is created automatically on the first recorded failure.
             counts[group.name] = 0
             continue
         feature_group = feature_store.get_or_create_feature_group(
             name=group.name,
-            version=1,
+            version=2,
             description=group.description,
             primary_key=["city", "event_id"],
             event_time="timestamp_utc",
-            online_enabled=True,
+            online_enabled=False,
             # Hudi is supported by the Python engine without requiring the
             # optional local Delta Lake wheel.
             time_travel_format="HUDI",

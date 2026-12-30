@@ -201,6 +201,15 @@ def upload_to_hopsworks(
     """Create/upsert feature groups and upload Step 2 data to Hopsworks."""
 
     uploads = prepare_feature_groups(data_dir)
+    live_path = Path(data_dir)/'processed/dashboard_snapshot/live_history.json'
+    if live_path.exists():
+        rows = json.loads(live_path.read_text(encoding='utf-8'))
+        live = pd.DataFrame([{'city':'Lahore','source':r['source'],
+                              'timestamp_utc':pd.Timestamp(r['timestamp_utc']),
+                              'collected_at_utc':r['collected_at_utc'],
+                              'payload':json.dumps(r['payload'])} for r in rows])
+        if not live.empty:
+            uploads.append(FeatureGroupUpload('lahore_live_api_records',1,'Unmodified normalized live OpenWeather/AQICN payloads with source timestamps.',live,False))
     manifest_path = write_manifest(uploads, Path(data_dir) / "processed" / "hopsworks_manifest.json")
 
     project = _login(config, hopsworks_module)
@@ -212,7 +221,7 @@ def upload_to_hopsworks(
             name=upload.name,
             version=upload.version,
             description=upload.description,
-            primary_key=["city"],
+            primary_key=["city", "source"] if upload.name=='lahore_live_api_records' else ["city"],
             event_time="timestamp_utc",
             online_enabled=upload.online_enabled,
             # Hudi is supported by the Python engine without requiring the

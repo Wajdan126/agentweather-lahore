@@ -6,12 +6,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: agentweather-production
+  cancel-in-progress: false
 
 jobs:
   train-and-validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
       AQICN_API_TOKEN: ${{ secrets.AQICN_API_TOKEN }}
@@ -29,22 +33,31 @@ jobs:
       - name: Install project dependencies
         run: python -m pip install -r ci/requirements-full.txt
       - name: Build the latest training data
-        shell: bash
-        run: |
-          start_date=$(date -u -d '90 days ago' +%F)
-          end_date=$(date -u -d 'yesterday' +%F)
-          python scripts/backfill_features.py --start-date "$start_date" --end-date "$end_date"
+        run: python scripts/refresh_live_features.py
       - name: Upload refreshed features to Hopsworks
         run: python scripts/upload_hopsworks.py
       - name: Fetch training features from Hopsworks
         run: python scripts/fetch_training_features.py
+      - name: Download incumbent for a fair validation comparison
+        run: python scripts/download_models.py --output-dir artifacts/incumbent
       - name: Finalize champion models
         run: python scripts/finalize_models.py --training-path data/processed/training_from_feature_store.csv
       - name: Validate the model registry bundle
         run: python scripts/register_models.py --dry-run
       - name: Register the champion bundle in Hopsworks
         run: python scripts/register_models.py
+      - name: Publish fresh evaluation evidence
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/training/*.csv reports/training/evaluation_protocol.json data/processed/dashboard_snapshot/live_history.json data/processed/dashboard_snapshot/data_status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish fresh chronological evaluation [skip ci]"
+            git push
+          fi
       - name: Upload training evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: daily-agentweather-training-evidence
