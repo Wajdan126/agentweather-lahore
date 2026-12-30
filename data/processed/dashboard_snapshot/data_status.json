@@ -1,8 +1,8 @@
 {
   "openweather": "success",
   "aqicn": "success",
-  "latest_observation_utc": "2026-12-30T01:00:00+00:00",
-  "live_records": 3,
+  "latest_observation_utc": "2026-12-30T03:00:00+00:00",
+  "live_records": 5,
   "priority": "OpenWeather/AQICN at source hour; Open-Meteo/CAMS supplements UV, rain probability, pollutants and gaps",
   "historical_kind": "Archived forecasts and CAMS model estimates, not station ground truth"
 }
