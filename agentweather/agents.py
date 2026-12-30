@@ -237,6 +237,8 @@ def weather_report_agent(state: AgentState) -> dict[str, Any]:
         f"Lahore weather report for {pd.Timestamp(first.forecast_for_utc):%Y-%m-%d %H:%M} to {pd.Timestamp(last.forecast_for_utc):%Y-%m-%d %H:%M} UTC.",
         f"Temperatures range from {temperature.min():.1f}°C to {temperature.max():.1f}°C.",
         f"Peak rain probability is {rain_peak:.0f}% and peak UV index is {uv_peak:.1f}.",
+        f"AQI ranges from {forecast.aqi.min():.0f} to {forecast.aqi.max():.0f}; humidity ranges from {forecast.humidity_pct.min():.0f}% to {forecast.humidity_pct.max():.0f}%.",
+        f"Peak wind speed is {forecast.wind_speed_mps.max():.1f} m/s; the final-hour direction is {forecast.wind_direction_deg.iloc[-1]:.0f} degrees.",
     ]
     if alerts:
         lines.append(f"There are {len(alerts)} threshold alerts. Check the alert panel before outdoor activity.")
@@ -252,6 +254,10 @@ def weather_report_agent(state: AgentState) -> dict[str, Any]:
         f"Temperature: {temperature.min():.1f} to {temperature.max():.1f} C\n"
         f"Peak rain probability: {rain_peak:.0f}%\n"
         f"Peak UV index: {uv_peak:.1f}\n"
+        f"AQI range: {forecast.aqi.min():.0f} to {forecast.aqi.max():.0f}\n"
+        f"Humidity range: {forecast.humidity_pct.min():.0f}% to {forecast.humidity_pct.max():.0f}%\n"
+        f"Precipitation maximum: {forecast.precipitation_mm.max():.1f} mm per hour\n"
+        f"Peak wind speed: {forecast.wind_speed_mps.max():.1f} m/s; final-hour direction: {forecast.wind_direction_deg.iloc[-1]:.0f} degrees\n"
         f"Alerts: {len(alerts)}\n"
         f"Alert messages: {[item['message'] for item in alerts[:8]] or ['none']}"
     )

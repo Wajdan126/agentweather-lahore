@@ -189,3 +189,18 @@ def test_storage_retry_restarts_transient_failures_without_repeating_permanent_f
     permanent=code.replace('connection reset by peer','invalid schema')
     assert run([sys.executable,'-c',permanent,str(marker)],attempts=3,delay=0)==1
     assert marker.read_text()=='1'
+
+
+def test_ingestion_timeout_and_missing_aqicn_payload_are_recoverable(monkeypatch):
+    from agentweather import ingestion
+    from agentweather.config import Settings
+    def timeout(*args,**kwargs):
+        raise TimeoutError('Simulated API outage')
+    monkeypatch.setattr(ingestion,'urlopen',timeout)
+    with pytest.raises(ingestion.IngestionError,match='connection failed'):
+        ingestion._get_json('https://example.invalid',{})
+    monkeypatch.setattr(ingestion,'_get_json',lambda *args,**kwargs:{'status':'ok'})
+    settings=Settings(city_name='Lahore',latitude=31.5204,longitude=74.3587,timezone='Asia/Karachi',
+                      aqicn_station_id='A541198',openweather_api_key='test',aqicn_api_token='test')
+    with pytest.raises(ingestion.IngestionError,match='missing required fields'):
+        ingestion.fetch_aqicn(settings)

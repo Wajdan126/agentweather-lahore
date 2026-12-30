@@ -25,11 +25,16 @@ def _get_json(url: str, params: dict[str, Any], timeout: int = 20) -> dict[str, 
     request = Request(request_url, headers={"User-Agent": "AgentWeather/0.1"})
     try:
         with urlopen(request, timeout=timeout) as response:
-            return json.loads(response.read().decode("utf-8"))
+            payload=json.loads(response.read().decode("utf-8"))
+            if not isinstance(payload,dict):
+                raise IngestionError('API returned a non-object JSON response.')
+            return payload
     except HTTPError as exc:
         raise IngestionError(f"API request failed with HTTP {exc.code}.") from exc
     except URLError as exc:
         raise IngestionError(f"API request failed: {exc.reason}") from exc
+    except OSError as exc:
+        raise IngestionError(f"API connection failed: {type(exc).__name__}") from exc
     except json.JSONDecodeError as exc:
         raise IngestionError("API returned invalid JSON.") from exc
 
@@ -80,6 +85,7 @@ def fetch_aqicn(settings: Settings) -> dict[str, Any]:
     if payload.get("status") != "ok":
         raise IngestionError(f"AQICN returned status: {payload.get('status', 'unknown')}")
 
+    data=None
     try:
         data = payload["data"]
         iaqi = data.get("iaqi", {})

@@ -25,6 +25,8 @@ def main():
         try:
             payload = fetch(settings)
             stamp = pd.Timestamp(payload.get("source_timestamp_utc", payload.get("source_timestamp_local")))
+            if pd.isna(stamp):
+                raise IngestionError(f'{source} returned an invalid observation timestamp')
             if stamp.tzinfo is None:
                 stamp = stamp.tz_localize(settings.timezone)
             stamp = stamp.tz_convert("UTC").floor("h")
@@ -33,7 +35,7 @@ def main():
             history.append({"source": source, "timestamp_utc": stamp.isoformat(),
                             "collected_at_utc": pd.Timestamp.now(tz="UTC").isoformat(), "payload": payload})
             status[source] = "success"
-        except IngestionError as exc:
+        except (IngestionError,ValueError,TypeError) as exc:
             status[source] = str(exc)
     history = [r for r in history if pd.Timestamp(r["timestamp_utc"]) >= now-pd.Timedelta(days=90)]
     history = list({(r["source"], r["timestamp_utc"]): r for r in history}.values())
