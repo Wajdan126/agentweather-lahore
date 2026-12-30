@@ -2,14 +2,14 @@
   {
     "source": "openweather",
     "timestamp_utc": "2026-12-30T01:00:00+00:00",
-    "collected_at_utc": "2026-12-30T01:15:14.047756+00:00",
+    "collected_at_utc": "2026-12-30T01:36:24.948160+00:00",
     "payload": {
       "source": "openweather",
-      "source_timestamp_utc": "2026-12-30T01:15:13+00:00",
+      "source_timestamp_utc": "2026-12-30T01:36:24+00:00",
       "temperature_c": 5.99,
       "humidity_pct": 87.0,
-      "wind_speed_mps": 1.03,
-      "wind_direction_deg": 340.0,
+      "wind_speed_mps": 1.54,
+      "wind_direction_deg": 270.0,
       "precipitation_mm_1h": 0.0,
       "weather_description": "mist"
     }
@@ -24,6 +24,23 @@
       "aqi": 325.0,
       "pm25": 325.0,
       "pm10": 178.0,
+      "o3": null,
+      "no2": null,
+      "so2": null,
+      "co": null,
+      "station_name": "Ravi Road"
+    }
+  },
+  {
+    "source": "aqicn",
+    "timestamp_utc": "2026-12-30T00:00:00+00:00",
+    "collected_at_utc": "2026-12-30T01:36:25.844546+00:00",
+    "payload": {
+      "source": "aqicn",
+      "source_timestamp_local": "2026-12-30T00:46:56Z",
+      "aqi": 266.0,
+      "pm25": 266.0,
+      "pm10": 142.0,
       "o3": null,
       "no2": null,
       "so2": null,
