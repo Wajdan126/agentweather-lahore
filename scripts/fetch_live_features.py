@@ -10,6 +10,10 @@ frame=store.get_feature_group(name='lahore_engineered_features',version=1).selec
 frame=frame.drop(columns=['city'],errors='ignore')
 frame['timestamp_utc']=pd.to_datetime(frame.timestamp_utc,utc=True)
 frame=frame.sort_values('timestamp_utc').drop_duplicates('timestamp_utc',keep='last')
+local=pd.read_csv('data/processed/latest_features.csv')
+local['timestamp_utc']=pd.to_datetime(local.timestamp_utc,utc=True)
+complete=local.drop(columns=[c for c in local if c.startswith('target_')]).dropna()
+frame=frame.loc[frame.timestamp_utc.between(complete.timestamp_utc.min(),complete.timestamp_utc.max())]
 frame.to_csv('data/processed/features_from_store.csv',index=False)
 expected=pd.read_csv('data/processed/latest_features.csv').timestamp_utc.iloc[-1]
 if frame.timestamp_utc.max()!=pd.Timestamp(expected):

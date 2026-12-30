@@ -95,6 +95,13 @@ def fetch_training_features_from_hopsworks(
     if "city" in frame.columns:
         frame = frame.drop(columns=["city"])
     frame = frame.sort_values("timestamp_utc").drop_duplicates("timestamp_utc")
+    window_path=Path(output_path).parent/'training.csv'
+    if window_path.exists():
+        # The store retains historical runs; train on this refresh's window.
+        bounds=pd.to_datetime(pd.read_csv(window_path,usecols=['timestamp_utc']).timestamp_utc,utc=True)
+        frame=frame.loc[frame.timestamp_utc.between(bounds.min(),bounds.max())]
+        if len(frame)!=len(bounds):
+            raise ValueError('Feature Store training window is incomplete or stale')
     if frame.isna().any().any():
         missing = frame.columns[frame.isna().any()].tolist()
         raise ValueError(f"Hopsworks training features contain missing values in {missing}")
