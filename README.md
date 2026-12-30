@@ -155,9 +155,10 @@ error reaches 1.5 times its validation error.
 
 The Weather Report Agent has an optional Groq integration. Set `GROQ_API_KEY`
 and, optionally, `GROQ_MODEL` in `.env` or in the CI/Streamlit secret settings
-to use the free-tier API. If the key is absent, invalid, rate-limited, or times
+to use the selected Groq model. If the key is absent, invalid, rate-limited, or times
 out, the deterministic report is used and the failed call is recorded in
-`failure_log.jsonl`; no paid SDK or paid model is required.
+`failure_log.jsonl`. The default model is `openai/gpt-oss-20b`; model access and
+pricing depend on the Groq account plan.
 
 ## Step 7: Dashboard
 
@@ -186,7 +187,8 @@ The repository includes three GitHub Actions workflows:
 
 Configure `OPENWEATHER_API_KEY`, `AQICN_API_TOKEN`, and `HOPSWORKS_API_KEY` as
 repository secrets before enabling the scheduled workflows. `GROQ_API_KEY` is
-optional; add it only if you want the free-tier report call in the hourly run.
+optional; add it when Groq model access is enabled for the account. Override the
+default with the `GROQ_MODEL` repository variable if needed.
 
 ## Step 9: Agent log Feature Groups
 

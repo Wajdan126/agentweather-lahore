@@ -62,7 +62,7 @@ One LangGraph contains four ordered nodes with shared state:
    writes audience-specific alerts for the general public, sensitive groups,
    and outdoor workers.
 3. **Weather Report Agent** produces a news-style summary from the forecast
-   and alerts. It can call Groq's free tier when `GROQ_API_KEY` is configured;
+   and alerts. It can call the configured Groq model when `GROQ_API_KEY` is configured;
    a deterministic fallback is used if the key is absent or the call fails.
 4. **Drift Agent** checks live-feature drift against training distributions and
    compares recent forecast error with normal validation error. It requests an

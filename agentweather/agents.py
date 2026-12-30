@@ -223,7 +223,8 @@ def _groq_report(prompt: str, fallback_report: str) -> tuple[str, dict[str, Any]
     """
 
     api_key = os.getenv("GROQ_API_KEY", "").strip()
-    model = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant").strip()
+    # Default to the model currently available in the project's Groq account.
+    model = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip()
     if not api_key or api_key.lower().startswith(("replace_", "your_")):
         return fallback_report, {
             "provider": "groq",
