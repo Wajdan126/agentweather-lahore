@@ -123,8 +123,8 @@ def register_champion_bundle(
         name="agentweather_champions",
         metrics=bundle.metrics,
         description=(
-            "Lahore 24-hour forecast champion bundle: seasonal-naive, Ridge, "
-            "and SARIMAX models selected by chronological validation RMSE."
+            "Lahore 24-hour bundle: persistence, Ridge, Random Forest, SARIMAX and LSTM "
+            "evaluated with purged chronological windows; promotion uses a matched incumbent comparison."
         ),
     )
     registered = model.save(str(bundle.path), keep_original_files=True)
