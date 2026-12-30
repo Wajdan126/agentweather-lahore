@@ -24,7 +24,8 @@ with the Lahore timezone. The dashboard exposes publication and observation time
 
 1. `refresh_live_features.py` collects OpenWeather and AQICN station A541198,
    retains source timestamps and payloads, and merges those readings into a
-   90-day hourly history. Live readings take priority for the fields they supply.
+   90-day hourly history. A station reading takes priority from its source hour,
+   carries forward for at most six hours, and is superseded by a newer reading.
 2. Open-Meteo archived forecasts and CAMS model estimates supplement history,
    gaps, UV, rain probability and pollutant concentrations. They are explicitly
    distinguished from measured station observations. No paid historical API is needed.
@@ -37,7 +38,9 @@ with the Lahore timezone. The dashboard exposes publication and observation time
    its forecast callback; Alert, Weather Report and Drift nodes share graph state.
    The checkpoint is persisted in the Forecast Ledger and restored on the next run.
 6. Full forecasts, prompts, responses, latency, failures, alerts and drift decisions
-   are stored without string truncation in offline Hopsworks audit groups (version 2).
+   are stored without string truncation in offline Hopsworks audit groups.
+   Forecast Ledger v3 records bundle identity, registry version, issue time, leads
+   and that model's validation RMSE; the other audit groups use version 2.
 7. One atomic dashboard packet contains the forecast, report, audit views, historical
    EDA, validation tables and genuine SHAP explanations for each production champion.
 
@@ -50,6 +53,9 @@ Candidates are selected dynamically by per-metric RMSE. The incumbent is scored
 on the same matured windows after its training cutoff; promotion requires a mean
 per-metric RMSE ratio below 1. Holdout data remain excluded from fitting so later
 comparisons remain possible. All scores and the promotion comparison are exported.
+The statistical candidate uses stationary seasonal autoregression without a
+moving-average term. Non-converged statistical fits are excluded from selection.
+Older registered artifacts retain their original configuration for fair comparisons.
 
 The original Kaggle notebook and executed notebook remain as development history.
 Use [the corrected notebook](notebooks/agentweather_corrected_training.ipynb) to
@@ -100,23 +106,38 @@ streamlit run app.py
 python -m pytest -q
 ```
 
-The active dashboard checks for a new publication every 60 seconds and rerenders
-automatically when one appears. It uses a 60-second cache. The Refresh
+The active dashboard checks publications and refreshes its freshness display every
+60 seconds. It uses a 60-second cache. The Refresh
 button clears the cache. A local packet is used only on a network failure, and a
 visible warning identifies stale forecasts. API credentials are not needed in Streamlit.
 
 ## Automation
 
-- Hourly: live ingestion, feature upload/readback, registered-model download,
+- Hourly: primary schedule at minute 17 and recovery check at minute 47 UTC;
+  snapshots less than 60 minutes old skip redundant scheduled work. Live ingestion,
+  feature upload/readback, registered-model download,
   four agents, real champion SHAP, lossless audit upload and snapshot publication.
-- Daily: fresh ingestion, Feature Store training readback, all model families,
-  fresh validation and incumbent comparison, conditional registry promotion.
+- Daily at 00:43 UTC: fresh ingestion, Feature Store training readback, all model
+  families, fresh validation and incumbent comparison, conditional registry
+  promotion. Figures, statistical-fit diagnostics and metadata are regenerated
+  and published alongside the matching CSV results.
 - Drift: data shift >=3 baseline standard deviations or recent RMSE >=1.5x
   validation RMSE opens a repository issue for the team and triggers extra training.
 - Push/PR: automated regression tests, including the real LangGraph execution path.
 
+Node failures are written immediately. Pipeline failure handlers also upload audit
+records after an earlier step fails. Forecast publication precedes drift retraining,
+so failed extra training cannot discard a successfully verified forecast.
+Reports are reused only for identical forecast facts and alerts. Model drift uses
+one complete, matured run per metric, with all leads 1–24 and the same bundle's
+validation RMSE. A new ledger needs 24 hours to mature; this is labelled
+`insufficient_history`, while data-drift checks remain active.
+
 Configure the four API secrets in GitHub Actions. Hourly/daily workflows serialize
-production access. GitHub scheduling can be delayed; freshness is visible on the app.
+production access. GitHub scheduling can be delayed or dropped during high load;
+the recovery tick reduces missed updates but cannot provide an exact-time SLA.
+See [GitHub's schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+Freshness and the latest station reading are visible on the app.
 Manual workflow dispatch is available for verification.
 
 ## Interpretation

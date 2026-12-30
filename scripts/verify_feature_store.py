@@ -1,37 +1,50 @@
-"""Read back persisted audit records, full LLM strings and the graph checkpoint."""
+"""Read back this run's exact audit events, full strings and restorable checkpoint."""
 import json
 import sys
+import os
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from agentweather.hopsworks_store import HopsworksConfig,_login
+from agentweather.hopsworks_store import HopsworksConfig, _login
+from agentweather.observability import prepare_log_groups
+
 
 def main():
-    project=_login(HopsworksConfig.from_env())
-    store=project.get_feature_store()
-    evidence={'verified_at_utc':pd.Timestamp.now(tz='UTC').isoformat(),'groups':{}}
-    frames={}
-    for name,version in [('lahore_live_api_records',1),('lahore_forecast_ledger',2),('lahore_agent_calls',2),('lahore_alerts',2)]:
-        group=store.get_feature_group(name=name,version=version)
-        if group is None and name=='lahore_alerts':
-            evidence['groups'][name]={'version':version,'rows':0,'status':'no_alert_events'}
-            continue
-        if group is None: raise RuntimeError(f'Missing persisted group {name} v{version}')
-        frame=group.select_all().read()
-        if frame.empty: raise RuntimeError(f'Empty persisted group {name}')
-        evidence['groups'][name]={'version':version,'rows':len(frame)}
-        frames[name]=frame
-    calls=frames['lahore_agent_calls']
-    evidence['max_prompt_characters']=int(calls.prompt.str.len().max())
-    evidence['max_response_characters']=int(calls.response.str.len().max())
-    assert evidence['max_prompt_characters']>100, 'Full report prompts were not preserved'
-    assert evidence['max_response_characters']>100, 'Full responses were not preserved'
-    ledger=frames['lahore_forecast_ledger']
-    checkpoints=[json.loads(value) for value in ledger.state_snapshot.dropna() if value]
-    checkpoint=max(checkpoints,key=lambda item:item['last_run_utc'])
-    evidence['ledger_checkpoint_utc']=checkpoint['last_run_utc']
-    evidence['ledger_previous_run_utc']=checkpoint.get('previous_run_utc')
-    evidence['checkpoint_restorable']=True
-    Path('docs/feature_store_verification.json').write_text(json.dumps(evidence,indent=2),encoding='utf-8')
-    print(json.dumps(evidence,indent=2))
-if __name__=='__main__': main()
+    project = _login(HopsworksConfig.from_env())
+    try:
+        store = project.get_feature_store()
+        evidence = {'verified_at_utc':pd.Timestamp.now(tz='UTC').isoformat(), 'workflow_run_id':os.getenv('GITHUB_RUN_ID'), 'groups':{}}
+        for expected in prepare_log_groups():
+            version = 3 if expected.name == 'lahore_forecast_ledger' else 2
+            if expected.frame.empty:
+                evidence['groups'][expected.name] = {'version':version,'current_run_rows':0,'status':'no_events'}
+                continue
+            persisted = store.get_feature_group(name=expected.name, version=version).select_all().read()
+            matches = persisted.loc[persisted.event_id.isin(expected.frame.event_id)].drop_duplicates('event_id')
+            assert set(matches.event_id) == set(expected.frame.event_id), f'Missing current-run events: {expected.name}'
+            evidence['groups'][expected.name] = {'version':version,'current_run_rows':len(matches),'persisted_rows':len(persisted)}
+            if expected.name == 'lahore_agent_calls':
+                actual = matches.set_index('event_id')
+                for row in expected.frame.itertuples():
+                    assert actual.loc[row.event_id,'prompt'] == row.prompt
+                    assert actual.loc[row.event_id,'response'] == row.response
+                evidence['max_prompt_characters'] = int(matches.prompt.str.len().max())
+                evidence['max_response_characters'] = int(matches.response.str.len().max())
+            if expected.name == 'lahore_forecast_ledger':
+                assert matches.model_bundle_id.str.len().eq(64).all()
+                assert matches.groupby('metric').timestamp_utc.nunique().eq(24).all()
+                checkpoints = [json.loads(value) for value in matches.state_snapshot.fillna('') if value]
+                assert checkpoints, 'Current run checkpoint did not persist'
+                state = max(checkpoints,key=lambda value:value['last_run_utc'])
+                evidence.update(ledger_checkpoint_utc=state['last_run_utc'],
+                                ledger_previous_run_utc=state.get('previous_run_utc'), checkpoint_restorable=True)
+        raw = store.get_feature_group(name='lahore_live_api_records',version=1).select_all().read()
+        evidence['groups']['lahore_live_api_records'] = {'version':1,'persisted_rows':len(raw)}
+        Path('docs/feature_store_verification.json').write_text(json.dumps(evidence,indent=2),encoding='utf-8')
+        print(json.dumps(evidence,indent=2))
+    finally:
+        project.close()
+
+
+if __name__ == '__main__':
+    main()

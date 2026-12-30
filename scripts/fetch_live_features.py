@@ -20,8 +20,9 @@ if frame.timestamp_utc.max()!=pd.Timestamp(expected):
     raise RuntimeError('Feature Store history has not caught up with the live upload')
 print(f'Read {len(frame)} rows from Hopsworks through {frame.timestamp_utc.max()}')
 import json
-try:
-    ledger_group=store.get_feature_group(name='lahore_forecast_ledger',version=2)
+for ledger_version in (3, 2):
+  try:
+    ledger_group=store.get_feature_group(name='lahore_forecast_ledger',version=ledger_version)
     ledger=ledger_group.select_all().read() if ledger_group is not None else pd.DataFrame()
     saved=ledger.loc[ledger.state_snapshot.fillna('').ne('')].sort_values('issued_at_utc') if not ledger.empty else pd.DataFrame()
     if not saved.empty:
@@ -29,11 +30,12 @@ try:
         state=max((json.loads(value) for value in saved.state_snapshot),key=lambda value:value['last_run_utc'])
         Path('data/processed/dashboard_snapshot/state.json').write_text(json.dumps(state,indent=2),encoding='utf-8')
         print('Restored prior graph state from Hopsworks Forecast Ledger')
+        break
     else:
         print('Forecast Ledger v2 will be initialized by this run')
-except Exception as exc:
+  except Exception as exc:
     message=str(exc).lower()
     if any(word in message for word in ['not found','does not exist','could not find']):
-        print('Forecast Ledger v2 will be initialized by this run')
+        print(f'Forecast Ledger v{ledger_version} not initialized yet')
     else:
         raise

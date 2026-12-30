@@ -12,18 +12,24 @@
 | Statistical, classical ML, LSTM | `evaluation.py`, fresh `model_metrics.csv` |
 | Chronological split, baseline, RMSE/MAE/R2 | `evaluation_protocol.json`, 24h purge and shared target blocks |
 | Model Registry, improve before promotion | `promotion_comparison.csv`, manifest gate, `model_registry.py` |
-| Four LangGraph nodes with persistent shared state | `agents.py`, state snapshot in ledger v2, next-run restoration |
+| Four LangGraph nodes with persistent shared state | `agents.py`, state snapshot in ledger v3, legacy v2 restoration supported |
 | Forecast node uses latest model/features | `run_agents.py` forecast builder, highest registry version |
 | Alerts for all categories and three audiences | fixed rules and hazard-specific advice; boundary tests |
 | Daily/new-alert news report, optional LLM, fallbacks | weather-report node and full Groq audit |
 | Data and model drift, team alert, extra training | common-feature checks, matched RMSE, GitHub issue + retraining step |
-| Every forecast/call/failure/drift logged | lossless offline audit groups v2; workflow artifacts |
-| Hourly/daily GitHub Actions | active schedules, manual dispatch, serialized production group |
+| Every forecast/call/failure/drift logged | ledger v3; other lossless audit groups v2; immediate node persistence and pipeline-failure handlers |
+| Hourly/daily GitHub Actions | minute-17 primary/minute-47 recovery, freshness guard; daily 00:43 UTC; serialized production group |
 | Public deployed dashboard | linked from README; latest atomic packet, freshness warning |
 | EDA before modelling | historical statistics/correlation and pre-fit plot, dashboard historical views |
 | SHAP/LIME model explanations | actual champion SHAP for all eight metrics in dashboard packet |
 | Repo URL only with report/dashboard links | README submission links and `docs/final_report.md` |
 | Tests and evidence | `tests/`, fresh validation CSVs, Actions run artifacts |
+
+Full-horizon model-drift scores use one matured run with 24 unique hours and the
+same bundle's validation baseline. A new ledger reports warming-up status until
+those observations exist. GitHub scheduling has no exact-time SLA; recovery and
+visible freshness address delays without hiding them. Training figures and metadata
+are regenerated with every evaluation publication.
 
 Persisted Feature Store readback evidence is recorded in
 [`feature_store_verification.json`](feature_store_verification.json): source

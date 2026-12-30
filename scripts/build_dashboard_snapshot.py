@@ -11,6 +11,7 @@ import shap
 import argparse
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from agentweather.model_training import TARGET_MAP, forecast_sarimax_artifact
+from agentweather.provenance import bundle_identity
 
 def main():
     parser=argparse.ArgumentParser()
@@ -96,6 +97,25 @@ def main():
             'explanations':explanations,'eda':eda,'model_metrics':metrics.to_dict('records'),
             'champions':manifest['champions'],'protocol':manifest.get('evaluation_protocol',{}),
             'data_status':json.loads((out/'data_status.json').read_text())}
+    bundle_id, version = bundle_identity(bundle)
+    packet['model_bundle'] = {'id':bundle_id, 'registry_version':version}
+    packet['pipeline_status'] = {'status':'success'}
+    packet['report_context'] = {'issued_at_utc':packet['forecast'][0]['issued_at_utc'],
+                                'start_utc':packet['forecast'][0]['forecast_for_utc'],
+                                'end_utc':packet['forecast'][-1]['forecast_for_utc']}
+    live_history = json.loads((out/'live_history.json').read_text(encoding='utf-8'))
+    packet['latest_source_observations'] = {
+        source:max((row for row in live_history if row['source']==source),
+                   key=lambda row:pd.Timestamp(row['timestamp_utc']), default=None)
+        for source in ('openweather','aqicn')}
+    station = packet['latest_source_observations']['aqicn']
+    aqi = pd.DataFrame(packet['forecast']).aqi
+    packet['quality'] = {'input_aqi':float(features.aqi.iloc[-1]),
+                         'forecast_aqi_range':[float(aqi.min()),float(aqi.max())]}
+    if station:
+        age = (pd.Timestamp.now(tz='UTC')-pd.Timestamp(station['timestamp_utc'])).total_seconds()/3600
+        packet['quality'].update(station_aqi=float(station['payload']['aqi']), station_age_hours=age,
+            large_aqi_drop_flag=bool(age<=6 and station['payload']['aqi']>=150 and float(aqi.head(3).mean())<0.4*station['payload']['aqi']))
     for name in ['agent_calls','drift_log','failure_log']:
         packet[name]=[json.loads(line) for line in (out/f'{name}.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     monitoring=Path('data/processed/recent_forecast_errors.status.json')

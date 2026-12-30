@@ -47,6 +47,7 @@ def main() -> int:
     if args.recent_errors and args.recent_errors.exists():
         recent_errors = json.loads(args.recent_errors.read_text(encoding="utf-8"))
     validation_metrics = {}
+    monitoring_details = {}
     if args.validation_metrics.exists():
         validation_frame = pd.read_csv(args.validation_metrics)
         if {"metric", "rmse"}.issubset(validation_frame.columns):
@@ -59,6 +60,11 @@ def main() -> int:
         args.forecast.parent.mkdir(parents=True,exist_ok=True)
         result.to_csv(args.forecast,index=False)
         return result
+    if args.recent_errors:
+        status_file = args.recent_errors.with_suffix('.status.json')
+        if status_file.exists():
+            monitoring_details = json.loads(status_file.read_text()).get('per_metric', {})
+            validation_metrics.update({metric:row['validation_rmse'] for metric,row in monitoring_details.items()})
     summary = run_agent_graph(
         None if args.features else pd.read_csv(args.forecast),
         forecast_builder=produce_forecast if args.features else None,
@@ -68,6 +74,7 @@ def main() -> int:
         live_features=live,
         validation_metrics=validation_metrics,
         recent_errors=recent_errors,
+        monitoring_details=monitoring_details,
     )
     print(f"Processed {summary.forecast_rows} forecast rows")
     print(f"Alerts: {summary.alert_count}; drift events: {summary.drift_count}")

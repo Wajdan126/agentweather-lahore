@@ -10,8 +10,10 @@ sequential runner preserves the exact node order and state contract.
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import time
+import uuid
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -51,6 +53,10 @@ class AgentState(TypedDict, total=False):
     forecast_builder: Callable
     report_date: str
     drift_checks: list[dict[str, Any]]
+    audit_dir: str
+    run_id: str
+    report_signature: str
+    monitoring_details: dict[str, Any]
 
 
 @dataclass(frozen=True)
@@ -119,7 +125,18 @@ def _call(node: str, state: AgentState, fn: Callable[[AgentState], dict[str, Any
                 }
             )
     state.setdefault("agent_calls", []).append(call)
+    audit = Path(state['audit_dir']) if state.get('audit_dir') else None
     if error:
+        state.setdefault('failure_log', []).append(dict(call))
+    if audit:
+        # Persist at each node boundary, including failures that abort the graph.
+        _append_jsonl(audit/'agent_calls.jsonl', [call])
+        if error or (isinstance(llm_call, dict) and llm_call.get('status') == 'failed'):
+            _append_jsonl(audit/'failure_log.jsonl', [state['failure_log'][-1]])
+        _append_jsonl(audit/'drift_log.jsonl', update.get('drift_events', []))
+    if error:
+        if audit and state.get('ledger'):
+            _append_jsonl(audit/'forecast_ledger.jsonl', state['ledger'])
         raise RuntimeError(error) from None
     update['agent_calls'] = state['agent_calls']
     update['failure_log'] = state.get('failure_log', [])
@@ -142,6 +159,13 @@ def forecast_agent(state: AgentState) -> dict[str, Any]:
             "issued_at_utc": row.issued_at_utc.isoformat(),
             "metric": metric,
             "forecast": float(getattr(row, metric)),
+            "run_id": state.get('run_id', ''),
+            "recorded_at_utc": pd.Timestamp.now(tz='UTC').isoformat(),
+            "lead_hours": int((row.forecast_for_utc-row.issued_at_utc).total_seconds()/3600),
+            "model_bundle_id": forecast.attrs.get('model_bundle_id', ''),
+            "model_version": str(forecast.attrs.get('model_version', 'unregistered')),
+            "model_family": forecast.attrs.get('champions', {}).get(metric, 'unknown'),
+            "validation_rmse": forecast.attrs.get('validation_rmse', {}).get(metric),
         }
         for row in forecast.itertuples(index=False)
         for metric in METRICS
@@ -206,9 +230,6 @@ def weather_report_agent(state: AgentState) -> dict[str, Any]:
     alerts = state.get("alerts", [])
     previous = state.get('previous_state', {})
     today = pd.Timestamp.now(tz='UTC').date().isoformat()
-    signature = sorted({(a['metric'],a['severity']) for a in alerts})
-    if previous.get('report_date') == today and previous.get('alert_signature') == [list(x) for x in signature] and previous.get('report') and previous.get('report_provider_status')=='success':
-        return {'report':previous['report'],'report_date':today}
     temperature = forecast["temperature_c"].astype(float)
     rain_peak = float(forecast["precipitation_probability_pct"].max())
     uv_peak = float(forecast["uv_index"].max())
@@ -234,8 +255,13 @@ def weather_report_agent(state: AgentState) -> dict[str, Any]:
         f"Alerts: {len(alerts)}\n"
         f"Alert messages: {[item['message'] for item in alerts[:8]] or ['none']}"
     )
+    signature = hashlib.sha256((forecast.to_json(date_format='iso', orient='records')+
+                                json.dumps(alerts, sort_keys=True)).encode()).hexdigest()
+    if (previous.get('report_date') == today and previous.get('report_signature') == signature
+            and previous.get('report') and previous.get('report_provider_status') == 'success'):
+        return {'report': previous['report'], 'report_date': today, 'report_signature': signature}
     report, llm_call = _groq_report(prompt, fallback_report)
-    return {"report": report, "_llm_call": llm_call, 'report_date':today}
+    return {"report": report, "_llm_call": llm_call, 'report_date':today, 'report_signature': signature}
 
 
 def _groq_report(prompt: str, fallback_report: str) -> tuple[str, dict[str, Any]]:
@@ -284,7 +310,14 @@ def _groq_report(prompt: str, fallback_report: str) -> tuple[str, dict[str, Any]
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             payload = json.loads(response.read().decode("utf-8"))
-        content = payload["choices"][0]["message"]["content"].strip()
+        if not isinstance(payload, dict) or not isinstance(payload.get('choices'), list) or not payload['choices']:
+            raise ValueError('Groq returned no choices')
+        choice = payload['choices'][0]
+        message = choice.get('message') if isinstance(choice, dict) else None
+        content = message.get('content') if isinstance(message, dict) else None
+        if not isinstance(content, str):
+            raise ValueError('Groq returned non-text content')
+        content = content.strip()
         content = '\n'.join(line.rstrip() for line in content.splitlines())
         if not content:
             raise ValueError("Groq returned an empty response")
@@ -297,7 +330,7 @@ def _groq_report(prompt: str, fallback_report: str) -> tuple[str, dict[str, Any]
             "response": content,
             "error": None,
         }
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, KeyError, ValueError, json.JSONDecodeError) as exc:
+    except (OSError, KeyError, IndexError, TypeError, ValueError, AttributeError) as exc:
         detail = exc.read().decode('utf-8',errors='replace')[:1500] if isinstance(exc,urllib.error.HTTPError) else str(exc)
         return fallback_report, {
             "provider": "groq",
@@ -348,15 +381,19 @@ def drift_agent(state: AgentState) -> dict[str, Any]:
     if "recent_errors" in state:
         recent_errors = state["recent_errors"]
         for metric, error in recent_errors.items():
-            baseline = float(validation.get(metric, 0.0))
-            checks.append({'metric':metric,'type':'model','score':float(error)/baseline if baseline>0 else None,'threshold':1.5})
-            if baseline > 0 and float(error) / baseline >= 1.5:
+            if metric not in validation:
+                continue
+            baseline = float(validation[metric])
+            ratio = float(error)/max(baseline, 1e-8)
+            checks.append({'metric':metric,'type':'model','score':ratio,'threshold':1.5,
+                           'forecast_identity':state.get('monitoring_details', {}).get(metric, {})})
+            if ratio >= 1.5:
                 events.append(
                     {
                         "timestamp_utc": pd.Timestamp.now(tz="UTC").isoformat(),
                         "metric": metric,
                         "drift_type": "model",
-                        "score": float(error) / baseline,
+                        "score": ratio,
                         "threshold": 1.5,
                         "action_taken": "request_training",
                     }
@@ -409,9 +446,16 @@ def run_agent_graph(
     recent_errors: Mapping[str, float] | None = None,
     forecast_builder: Callable | None = None,
     checkpoint_path: str | Path | None = None,
+    monitoring_details: dict[str, Any] | None = None,
 ) -> AgentRunSummary:
     """Run the four agents and persist all required audit logs."""
     checkpoint = Path(checkpoint_path) if checkpoint_path else Path(output_dir)/'state.json'
+    destination = Path(output_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+    for name in ('forecast_ledger', 'agent_calls', 'failure_log', 'drift_log'):
+        (destination/f'{name}.jsonl').touch(exist_ok=True)
+    if not (destination/'alerts.json').exists():
+        (destination/'alerts.json').write_text('[]', encoding='utf-8')
     previous = json.loads(checkpoint.read_text(encoding='utf-8')) if checkpoint.exists() else {}
     state: AgentState = {
         "forecast": forecast,
@@ -423,11 +467,13 @@ def run_agent_graph(
         "failure_log": [],
         'previous_state':previous,
         'forecast_builder':forecast_builder,
+        'audit_dir':str(destination),
+        'run_id':uuid.uuid4().hex,
+        'monitoring_details':monitoring_details or {},
     }
     result = _run_graph(state)
-    destination = Path(output_dir)
-    destination.mkdir(parents=True,exist_ok=True)
     saved = {'report':result['report'],'report_date':result.get('report_date',previous.get('report_date')),
+             'report_signature':result.get('report_signature'),
              'report_provider_status':result.get('_llm_call',{}).get('status',previous.get('report_provider_status')),
              'alert_signature':[list(x) for x in sorted({(a['metric'],a['severity']) for a in result.get('alerts',[])})],
              'alerts':result.get('alerts',[]),'drift_events':result.get('drift_events',[]),
@@ -439,9 +485,6 @@ def run_agent_graph(
     checkpoint.write_text(json.dumps(saved,indent=2),encoding='utf-8')
     (destination/'run_summary.json').write_text(json.dumps(saved,indent=2),encoding='utf-8')
     _append_jsonl(destination / "forecast_ledger.jsonl", result["ledger"])
-    _append_jsonl(destination / "agent_calls.jsonl", result["agent_calls"])
-    _append_jsonl(destination / "failure_log.jsonl", result.get("failure_log", []))
-    _append_jsonl(destination / "drift_log.jsonl", result.get("drift_events", []))
     (destination / "alerts.json").write_text(
         json.dumps(result.get("alerts", []), indent=2, default=str), encoding="utf-8"
     )

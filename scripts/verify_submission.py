@@ -16,6 +16,10 @@ def verify(path='data/processed/dashboard_snapshot/dashboard_data.json'):
     assert origin.nunique()==1
     assert times.tolist()==list(pd.date_range(origin.iloc[0]+pd.Timedelta(hours=1),periods=24,freq='h'))
     assert (pd.Timestamp.now(tz='UTC')-origin.iloc[0]).total_seconds()<3*3600, 'Forecast is stale'
+    assert pd.Timestamp.now(tz='UTC')>=origin.iloc[0], 'Forecast origin cannot be in the future'
+    assert len(packet.get('model_bundle',{}).get('id',''))==64, 'Missing production bundle identity'
+    assert packet.get('report_context',{}).get('issued_at_utc')==frame.issued_at_utc.iloc[0], 'Report context is outdated'
+    assert {'forecast','alert','weather_report','drift'}.issubset({r['agent'] for r in packet['agent_calls']})
     for metric in metrics:
         explanation=packet['explanations'][metric]
         assert explanation['method']=='SHAP'

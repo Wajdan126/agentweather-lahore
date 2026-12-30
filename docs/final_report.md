@@ -34,8 +34,10 @@ AQICN endpoint; a future station dataset would strengthen scientific validation.
 
 Fusion uses one UTC hourly row, preserving the source hour rather than assigning
 all readings to the collection time. Retained OpenWeather/AQICN values overwrite
-their corresponding supplemental fields at the same hour. Other fields remain
-supplemental. Readings more than six hours from collection time are rejected and
+their corresponding supplemental fields from that hour forward for at most six
+hours, until superseded by a newer reading. This is a bounded causal carry, not
+six newly measured observations. Other fields remain supplemental. Readings more
+than six hours from collection time are rejected and
 the source failure is recorded in collection status. The current-hour supplemental
 timeline is truncated before engineering, so no future observations enter features.
 
@@ -115,9 +117,13 @@ Precipitation and wind direction remained negative on that holdout. Such values
 are reported directly; a negative R2 means the prediction is worse than the
 evaluation's constant reference under that score.
 
-Some SARIMAX fits reach the bounded iteration count with convergence warnings.
-They remain visible in execution logs, and finite out-of-sample errors determine
-selection. More station observations, seasonal coverage, hyperparameter search,
+The revised statistical candidate is SARIMAX(1,0,0)x(1,0,0,24), with stationarity
+constraints and up to 100 fitting iterations. It avoids the moving-average
+innovation amplification observed when a station spike was immediately followed
+by a lower supplemental estimate. Non-converged fits remain in the score evidence
+but are ineligible for champion selection. Artifact files retain their order and
+constraints; older artifacts retain their legacy configuration. More station
+observations, seasonal coverage, hyperparameter search,
 and longer prospective evaluation are needed for reliable operational use.
 Wind forecasting still predicts a scalar angle even though evaluation and features
 are circular; vector-component models are a useful future improvement.
@@ -131,8 +137,9 @@ generates the forecast and writes the local forecast artifact. It then produces
 192 ledger rows: 24 timestamps times eight outputs.
 
 The Alert node applies fixed thresholds. The Weather Report node writes one
-news-style report daily and after a new hazard signature; successful same-day
-reports may be reused when the hazard set is unchanged. Failed provider calls
+news-style report daily and after forecast or alert facts change; successful same-day
+reports are reused only when a fingerprint of all forecast facts and alerts matches.
+New alert times or values and a changed forecast window invalidate the cache. Failed provider calls
 use a deterministic report and are retried on subsequent runs. The Drift node
 logs feature and error checks and requests retraining when a threshold is crossed.
 
@@ -184,9 +191,13 @@ deviations. This simple detector is auditable, but is not a comprehensive
 distribution test and can react to seasonal change. Constant features use an
 explicit denominator fallback.
 
-Model drift joins matured ledger predictions to observations by target timestamp,
-sorts them, takes the latest 24 matched results per metric, and compares recent
-RMSE with validation RMSE. Wind errors are circular in both places. A ratio >=1.5
+Model drift selects the latest fully matured complete run per metric, grouped by
+bundle fingerprint, issue time and run identifier. It requires 24 unique target
+hours with leads exactly 1–24, rejects incomplete/overlapping mixtures, and joins
+observations one-to-one. Each run carries its own registered version and validation
+RMSE, so recent RMSE is compared with the matching model's baseline even after a
+new version is deployed. Legacy rows without model identity are excluded rather
+than guessed. Wind errors are circular in both places. A ratio >=1.5
 requests training. Missing history or failed monitoring is displayed as unavailable
 or insufficient history; it is not silently reported as no drift.
 
@@ -197,12 +208,16 @@ the same measured promotion gate. Healthy runs leave the current model in place.
 
 ## Logging, dashboard and automation
 
-Version-2 offline Hopsworks groups preserve the complete forecast ledger,
-agent-call log, alerts, drift events and failure log without 100-character
+Forecast Ledger v3 and version-2 offline Hopsworks groups preserve the complete
+forecasts, agent-call log, alerts, drift events and failure log without 100-character
 truncation. Audit groups use city/event identifiers and event timestamps. Repeated
 identical logical records are deduplicated before upsert. Empty event streams do
 not fabricate failures or drift events. Complete local evidence is also retained
 as workflow artifacts.
+Node call/failure records are flushed at each node boundary, before an exception
+can abort the graph. A successful checkpoint is never replaced by a failed run.
+Workflow failure handlers persist pipeline/retraining failures as well. The latest
+forecast is audited, verified and published before extra drift-triggered training.
 
 The public app reads one atomic packet from the repository with a 60-second cache
 and an explicit Refresh button. It labels the publication time, forecast origin,
@@ -220,10 +235,21 @@ fixed seed and a documented reference background.
 
 GitHub Actions provides hourly ingestion/inference, daily complete evaluation,
 drift-triggered training, and push/PR regression tests. A shared concurrency group
-serializes production workflows. Scheduling can be delayed by the hosting service;
+serializes production workflows. The primary tick is minute 17 of each hour and a
+minute-47 recovery tick reruns stale work, skipping publications less than 60 minutes
+old. Daily training is scheduled at 00:43 UTC. Scheduling can be delayed or dropped
+by the hosting service, so these free services provide no exact-time SLA;
 the dashboard's freshness indicator makes delays visible. The architecture runs
 on managed Hopsworks, GitHub Actions and Streamlit services with no always-on
 user-managed server.
+Every training publication now includes matching CSVs, regenerated figures, fit
+diagnostics and metadata. The dashboard separates latest station observations
+from forecasts and flags large AQI drops for inspection without altering predictions.
+
+The identity-aware ledger starts a new monitoring history. Model-error monitoring
+is explicitly labelled as warming up until a 24-hour run has matured; data-drift
+checks continue throughout this period. This avoids claiming an unmeasured healthy
+model immediately after migration.
 
 ## Reproducibility and issues resolved
 

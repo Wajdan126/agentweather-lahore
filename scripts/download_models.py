@@ -50,6 +50,7 @@ def main() -> int:
     manifest = args.output_dir / "manifest.json"
     if not manifest.exists():
         raise RuntimeError(f"Downloaded model bundle is missing {manifest}")
+    (args.output_dir/'registry_metadata.json').write_text(json.dumps({'name':model.name, 'version':model.version}), encoding='utf-8')
     print(json.dumps({"model": model.name, "version": model.version, "path": downloaded}, indent=2))
     return 0
 

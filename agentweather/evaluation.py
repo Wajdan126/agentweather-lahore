@@ -95,8 +95,13 @@ def evaluate(frame, features, report_dir, include_lstm=True):
     sarimax = np.zeros((val_count,8))
     stamps = pd.to_datetime(frame.timestamp_utc,utc=True)
     cutoff = pd.Timestamp(train.timestamp_utc.iloc[-1])+pd.Timedelta(hours=24)
+    from .model_training import fit_sarimax
+    statistical_status = {}
     for j,metric in enumerate(METRICS):
-        fitted = SARIMAX(train[f'target_{metric}_t_plus_24h'].to_numpy(),order=(1,0,1),seasonal_order=(1,0,0,24),trend='c',enforce_stationarity=False,enforce_invertibility=False).fit(disp=False,maxiter=40)
+        fitted = fit_sarimax(train[f'target_{metric}_t_plus_24h'].to_numpy())
+        statistical_status[metric] = {'converged':bool(fitted.mle_retvals.get('converged', False)),
+                                     'order':list(fitted.model.order), 'seasonal_order':list(fitted.model.seasonal_order),
+                                     'min_ar_root':float(min(abs(fitted.arroots)))}
         for block in range(0,val_count,24):
             origin = stamps.iloc[split+block+23]
             new = frame.loc[(stamps>cutoff)&(stamps<=origin),metric].to_numpy()
@@ -112,12 +117,16 @@ def evaluate(frame, features, report_dir, include_lstm=True):
         pred[:,[3,4]]=np.clip(pred[:,[3,4]],0,100)
         pred[:,7]%=360
         for j,metric in enumerate(METRICS):
-            rows.append({'model':name,'metric':metric,**score(frame.iloc[positions][f'target_{metric}_t_plus_24h'].to_numpy(),pred[:,j],metric)})
+            eligible = name != 'SARIMAX' or statistical_status[metric]['converged']
+            rows.append({'model':name,'metric':metric,'eligible':eligible,**score(frame.iloc[positions][f'target_{metric}_t_plus_24h'].to_numpy(),pred[:,j],metric)})
     scores = pd.DataFrame(rows)
-    best = scores.loc[scores.groupby('metric').rmse.idxmin()].reset_index(drop=True)
+    eligible_scores = scores.loc[scores.eligible]
+    best = scores.loc[eligible_scores.groupby('metric').rmse.idxmin()].reset_index(drop=True)
     scores.to_csv(report_dir/'model_metrics.csv',index=False)
+    (report_dir/'sarimax_status.json').write_text(json.dumps(statistical_status,indent=2))
     best.to_csv(report_dir/'best_models_by_metric.csv',index=False)
     metadata={'protocol':'purged chronological; 24-hour blocks, shared issue times; circular wind-direction errors',
+              'feature_columns':features,
               'training_rows':len(train),'validation_rows':val_count,'purge_hours':24,
               'training_label_end_utc':(pd.Timestamp(train.timestamp_utc.iloc[-1])+pd.Timedelta(hours=24)).isoformat(),
               'first_validation_feature_utc':pd.Timestamp(frame.timestamp_utc.iloc[split]).isoformat(),

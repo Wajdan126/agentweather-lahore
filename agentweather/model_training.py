@@ -38,8 +38,14 @@ EXPECTED_CHAMPIONS = {
     "wind_speed_mps": "SARIMAX",
 }
 
-SARIMAX_ORDER = (1, 0, 1)
+SARIMAX_ORDER = (1, 0, 0)
 SARIMAX_SEASONAL_ORDER = (1, 0, 0, 24)
+
+
+def fit_sarimax(endog):
+    """Stable seasonal autoregression avoids amplifying mixed-source spikes with an MA term."""
+    return SARIMAX(endog, order=SARIMAX_ORDER, seasonal_order=SARIMAX_SEASONAL_ORDER,
+                   trend='c', enforce_stationarity=True, enforce_invertibility=True).fit(disp=False, maxiter=100)
 
 
 @dataclass(frozen=True)
@@ -102,15 +108,18 @@ def forecast_sarimax_artifact(
     with np.load(path) as artifact:
         endog = artifact["endog"]
         params = artifact["params"]
+        order = tuple(artifact['order'].astype(int)) if 'order' in artifact else (1, 0, 1)
+        seasonal_order = tuple(artifact['seasonal_order'].astype(int)) if 'seasonal_order' in artifact else SARIMAX_SEASONAL_ORDER
+        constrained = bool(artifact['constrained'].item()) if 'constrained' in artifact else False
     if newer_observations is not None:
         endog = np.concatenate((endog, newer_observations))
     model = SARIMAX(
         endog,
-        order=SARIMAX_ORDER,
-        seasonal_order=SARIMAX_SEASONAL_ORDER,
+        order=order,
+        seasonal_order=seasonal_order,
         trend="c",
-        enforce_stationarity=False,
-        enforce_invertibility=False,
+        enforce_stationarity=constrained,
+        enforce_invertibility=constrained,
     )
     fitted = model.filter(params)
     return np.asarray(fitted.forecast(steps=steps), dtype=float)
@@ -121,7 +130,7 @@ def finalize_champion_bundle(
     report_dir: str | Path = "reports/training",
     output_dir: str | Path = "artifacts/production/agentweather_champions",
 ) -> FinalTrainingSummary:
-    """Retrain selected models on all available rows and write a compact bundle."""
+    """Fit selected families on the purged training partition and retain the holdout."""
 
     frame = load_training_frame(training_path)
     report_path = Path(report_dir)
@@ -153,19 +162,16 @@ def finalize_champion_bundle(
             continue
         target = TARGET_MAP[metric]
         endog = frame[target].to_numpy(dtype=float)
-        fitted = SARIMAX(
-            endog,
-            order=SARIMAX_ORDER,
-            seasonal_order=SARIMAX_SEASONAL_ORDER,
-            trend="c",
-            enforce_stationarity=False,
-            enforce_invertibility=False,
-        ).fit(disp=False, maxiter=40)
+        fitted = fit_sarimax(endog)
+        if not fitted.mle_retvals.get('converged', False):
+            raise ValueError(f'Production SARIMAX did not converge for {metric}')
         artifact_name = f"sarimax_{metric}.npz"
         np.savez_compressed(
             destination / artifact_name,
             endog=endog,
             params=np.asarray(fitted.params, dtype=float),
+            order=np.asarray(SARIMAX_ORDER), seasonal_order=np.asarray(SARIMAX_SEASONAL_ORDER),
+            constrained=np.asarray(True),
         )
         sarimax_details[metric] = {
             "artifact": artifact_name,
@@ -173,6 +179,7 @@ def finalize_champion_bundle(
             "aic_full_data": float(fitted.aic),
             "order": list(SARIMAX_ORDER),
             "seasonal_order": list(SARIMAX_SEASONAL_ORDER),
+            "converged": bool(fitted.mle_retvals.get('converged',False)),
         }
 
     shutil.copy2(
@@ -196,7 +203,7 @@ def finalize_champion_bundle(
         "champions": champions,
         "validation_metrics": champion_scores.to_dict(orient="records"),
         "evaluation_protocol": protocol,
-        "schema_version": 2,
+        "schema_version": 3,
         "ridge": {
             "artifacts": ["feature_scaler.joblib", "ridge_multioutput.joblib"],
             "alpha": 10.0,

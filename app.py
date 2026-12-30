@@ -28,7 +28,10 @@ def watch_publication():
     generation=latest.get('generated_at_utc')
     previous=st.session_state.get('published_generation')
     st.session_state['published_generation']=generation
-    if previous is not None and generation!=previous:
+    minute=int(time.time()//60)
+    previous_minute=st.session_state.get('freshness_minute',minute)
+    st.session_state['freshness_minute']=minute
+    if previous is not None and (generation!=previous or minute!=previous_minute):
         st.rerun()
 watch_publication()
 if st.button('Refresh latest forecast'):
@@ -46,6 +49,17 @@ st.caption(f'{source}. Pipeline published {packet["generated_at_utc"]}.')
 age=(pd.Timestamp.now(tz='UTC')-issued).total_seconds()/3600
 if age>3:
     st.warning(f'Forecast input is {age:.1f} hours old. The hourly pipeline may be delayed; check freshness before using it.')
+if packet.get('pipeline_status',{}).get('status')=='degraded':
+    st.warning('The forecast was published successfully, but a later pipeline step failed. See Agent activity and the workflow run.')
+station=packet.get('latest_source_observations',{}).get('aqicn')
+if station:
+    stamp=pd.Timestamp(station['timestamp_utc'])
+    station_age=(pd.Timestamp.now(tz='UTC')-stamp).total_seconds()/3600
+    st.caption(f'Latest station AQI: {station["payload"]["aqi"]:.0f} · observed {stamp.tz_convert("Asia/Karachi"):%d %b %H:%M} PKT · {station_age:.1f} hours old. Forecast values below are predictions.')
+    if station_age<=6 and float(station['payload']['aqi'])>=150:
+        st.warning('The latest station observation exceeds the project AQI hazard threshold. Forecast alerts describe future conditions separately.')
+if packet.get('quality',{}).get('large_aqi_drop_flag'):
+    st.warning('AQI quality check: the model predicts a large drop from the latest station reading. Treat the forecast cautiously and inspect data provenance.')
 cols=st.columns(4)
 cols[0].metric('Temperature',f'{forecast.temperature_c.min():.1f}–{forecast.temperature_c.max():.1f} °C')
 cols[1].metric('Peak AQI',f'{forecast.aqi.max():.0f}')
@@ -63,7 +77,8 @@ with tabs[0]:
     st.download_button('Download 24-hour forecast CSV',forecast.to_csv(index=False),'lahore_forecast.csv')
     with st.expander('Data sources and collection status'):
         st.json(packet['data_status'])
-        st.write('Live OpenWeather and AQICN readings take priority at their source hour. Open-Meteo archived forecasts and CAMS estimates supplement historical gaps, UV, rain probability and pollutant concentrations. These are not all station observations.')
+        st.json(packet.get('model_bundle',{}))
+        st.write('Live OpenWeather and AQICN readings take priority from their source hour and carry forward for at most six hours. Open-Meteo archived forecasts and CAMS estimates supplement remaining gaps, UV, rain probability and pollutant concentrations. These are not all station observations.')
 with tabs[1]:
     st.subheader('News-style weather report')
     st.write(packet['report'])
@@ -74,6 +89,8 @@ with tabs[2]:
     st.dataframe(pd.DataFrame(packet['agent_calls']),hide_index=True,width='stretch')
     st.subheader('Drift events and monitoring')
     st.json(packet.get('monitoring',{}))
+    if packet.get('monitoring',{}).get('status')=='insufficient_history':
+        st.info('Model-error monitoring is warming up: a complete 24-hour forecast must mature before it can be compared with observations. Data-drift checks still run.')
     if packet['drift_log']: st.dataframe(pd.DataFrame(packet['drift_log']),hide_index=True)
     else: st.info('No threshold crossings were logged in this run. Monitoring availability is shown above.')
     st.subheader('Failed agent calls')

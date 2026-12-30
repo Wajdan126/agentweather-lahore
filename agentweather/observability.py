@@ -17,7 +17,9 @@ LOG_SPECS = {
     "forecast_ledger": {
         "file": "forecast_ledger.jsonl",
         "group": "lahore_forecast_ledger",
-        "columns": ["timestamp_utc", "issued_at_utc", "metric", "forecast", "state_snapshot"],
+        "columns": ["timestamp_utc", "issued_at_utc", "metric", "forecast", "state_snapshot",
+                    "run_id", "recorded_at_utc", "lead_hours", "model_bundle_id", "model_version",
+                    "model_family", "validation_rmse"],
     },
     "agent_calls": {
         "file": "agent_calls.jsonl",
@@ -50,7 +52,7 @@ LOG_SPECS = {
     },
 }
 
-NUMERIC_LOG_COLUMNS = {"forecast", "latency_ms", "threshold", "value", "score"}
+NUMERIC_LOG_COLUMNS = {"forecast", "latency_ms", "threshold", "value", "score", "lead_hours", "validation_rmse"}
 ONLINE_STRING_LIMIT = 100
 
 
@@ -109,8 +111,7 @@ def prepare_log_groups(log_dir: str | Path = "artifacts/agent_logs") -> list[Log
     }
     for kind, spec in LOG_SPECS.items():
         source = root / spec["file"]
-        if not source.exists():
-            raise FileNotFoundError(f"Agent log is missing: {source}")
+        # Early pipeline failures may occur before some streams have any events.
         rows = _read_rows(source)
         normalized: list[dict[str, Any]] = []
         for row in rows:
@@ -186,7 +187,7 @@ def upload_agent_logs(
             continue
         feature_group = feature_store.get_or_create_feature_group(
             name=group.name,
-            version=2,
+            version=3 if group.name == 'lahore_forecast_ledger' else 2,
             description=group.description,
             primary_key=["city", "event_id"],
             event_time="timestamp_utc",

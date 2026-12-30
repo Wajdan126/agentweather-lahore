@@ -11,6 +11,7 @@ from agentweather.backfill import run_backfill
 from agentweather.config import Settings
 from agentweather.ingestion import fetch_openweather, fetch_aqicn, IngestionError
 from agentweather.features import engineer_features, impute_hourly, split_training_and_forecast
+from agentweather.fusion import fuse_live_readings
 
 def main():
     now = pd.Timestamp.now(tz="UTC").floor("h")
@@ -46,18 +47,10 @@ def main():
     frame = frame[[c for c in frame if not c.endswith("_was_missing")]]
     frame["timestamp_utc"] = pd.to_datetime(frame.timestamp_utc, utc=True)
     frame = frame.loc[frame.timestamp_utc <= now].set_index("timestamp_utc")
-    mapping = {"temperature_c":"temperature_c", "humidity_pct":"humidity_pct",
-               "wind_speed_mps":"wind_speed_mps", "wind_direction_deg":"wind_direction_deg",
-               "precipitation_mm_1h":"precipitation_mm", "aqi":"aqi"}
-    for row in history:
-        stamp = pd.Timestamp(row["timestamp_utc"])
-        if stamp not in frame.index:
-            continue
-        for key, dest in mapping.items():
-            if key in row["payload"]:
-                frame.loc[stamp, dest] = row["payload"][key]
-                original_flags.loc[stamp,f'{dest}_was_missing']=0
-    frame = impute_hourly(frame.reset_index())
+    frame, overrides = fuse_live_readings(frame.reset_index(), history)
+    for metric in overrides:
+        original_flags.loc[overrides.index[overrides[metric]], f'{metric}_was_missing'] = 0
+    frame = impute_hourly(frame)
     for column in original_flags:
         frame[column]=original_flags.loc[frame.timestamp_utc,column].to_numpy(dtype='int8')
     featured = engineer_features(frame)
@@ -68,7 +61,9 @@ def main():
     inference.to_csv(artifacts.forecast_path, index=False)
     featured.to_csv("data/processed/latest_features.csv", index=False)
     status.update({"latest_observation_utc": now.isoformat(), "live_records":len(history),
-                   "priority":"OpenWeather/AQICN at source hour; Open-Meteo/CAMS supplements UV, rain probability, pollutants and gaps",
+                   "priority":"Recent OpenWeather/AQICN readings carry forward causally for at most 6 hours; then supplemental estimates",
+                   "station_carry_forward_hours":6,
+                   "latest_source_times":{source:max((r['timestamp_utc'] for r in history if r['source']==source),default=None) for source in ('openweather','aqicn')},
                    "historical_kind":"Archived forecasts and CAMS model estimates, not station ground truth"})
     (snapshot/"data_status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
     print(json.dumps(status, indent=2))

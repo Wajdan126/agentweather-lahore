@@ -2,7 +2,7 @@ name: Daily AgentWeather training
 
 on:
   schedule:
-    - cron: "30 0 * * *"
+    - cron: "43 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,6 +31,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install project dependencies
+        id: deps
         run: python -m pip install -r ci/requirements-full.txt
       - name: Build the latest training data
         run: python scripts/refresh_live_features.py
@@ -41,13 +42,23 @@ jobs:
       - name: Download incumbent for a fair validation comparison
         run: python scripts/download_models.py --output-dir artifacts/incumbent
       - name: Finalize champion models
-        run: python scripts/finalize_models.py --training-path data/processed/training_from_feature_store.csv
+        run: python scripts/finalize_models.py --training-path data/processed/training_from_feature_store.csv --output-dir artifacts/candidate
       - name: Validate the model registry bundle
-        run: python scripts/register_models.py --dry-run
+        run: python scripts/register_models.py --bundle-dir artifacts/candidate --dry-run
       - name: Register the champion bundle in Hopsworks
-        run: python scripts/register_models.py
+        run: python scripts/register_models.py --bundle-dir artifacts/candidate
+      - name: Regenerate all figures and matching training metadata
+        run: python scripts/render_training_evidence.py
       - name: Publish fresh evaluation evidence
         run: python scripts/publish_outputs.py --training
+      - name: Record failed training steps
+        if: failure() && steps.deps.outcome == 'success'
+        run: python scripts/record_pipeline_failure.py --stage daily_training
+        env:
+          PIPELINE_STEPS: ${{ toJSON(steps) }}
+      - name: Persist failed training audit
+        if: failure() && steps.deps.outcome == 'success'
+        run: python scripts/upload_agent_logs.py
       - name: Upload training evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -55,6 +66,9 @@ jobs:
           name: daily-agentweather-training-evidence
           path: |
             reports/training/*.csv
-            artifacts/production/agentweather_champions/manifest.json
-            artifacts/production/agentweather_champions/summary.json
+            reports/training/*.json
+            reports/training/*.png
+            artifacts/candidate/manifest.json
+            artifacts/candidate/summary.json
+            artifacts/agent_logs/*
           if-no-files-found: error

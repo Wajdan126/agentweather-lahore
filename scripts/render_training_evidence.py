@@ -1,5 +1,6 @@
 """Render current evaluation figures and metadata, replacing superseded report plots."""
 import json
+import joblib
 from pathlib import Path
 import pandas as pd
 import matplotlib
@@ -12,6 +13,10 @@ protocol=json.loads((root/'evaluation_protocol.json').read_text())
 protocol['models']=sorted(scores.model.unique())
 protocol['scores']=scores.to_dict('records')
 (root/'training_metadata.json').write_text(json.dumps(protocol,indent=2))
+forest_path=root/'evaluation_models/random_forest.joblib'
+if forest_path.exists():
+    model=joblib.load(forest_path)
+    pd.DataFrame({'feature':protocol['feature_columns'],'importance':model.feature_importances_}).sort_values('importance',ascending=False).to_csv(root/'random_forest_feature_importance.csv',index=False)
 axes=scores.pivot(index='metric',columns='model',values='rmse').plot.bar(subplots=True,figsize=(13,15),legend=False)
 axes[0].figure.tight_layout(); axes[0].figure.savefig(root/'model_rmse_comparison.png',dpi=120); plt.close(axes[0].figure)
 correlation=pd.read_csv(root/'historical_correlations.csv',index_col=0)
@@ -26,8 +31,7 @@ for ax,row in zip(axes,best.itertuples()):
     ax.plot(pd.to_datetime(pred.forecast_for_utc),pred[f'{row.model}_{row.metric}'],label=row.model)
     ax.set_title(row.metric); ax.legend()
 fig.tight_layout(); fig.savefig(root/'best_model_validation_forecasts.png',dpi=120); plt.close(fig)
-history_path=Path('artifacts/candidate/lstm_history.json')
-if not history_path.exists(): history_path=Path('artifacts/production/agentweather_champions/lstm_history.json')
+history_path=root/'evaluation_models/lstm_history.json'
 if history_path.exists():
     history=json.loads(history_path.read_text()); fig,ax=plt.subplots()
     ax.plot(history['loss'],label='training'); ax.plot(history['val_loss'],label='internal training-only early stopping')

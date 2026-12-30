@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from .model_training import TARGET_MAP, forecast_sarimax_artifact
+from .provenance import bundle_identity
 
 
 DEFAULT_BUNDLE = Path("artifacts/production/agentweather_champions")
@@ -94,4 +95,8 @@ def forecast_next_day(features: pd.DataFrame, bundle_dir: str | Path) -> pd.Data
     result[list(NONNEGATIVE)] = result[list(NONNEGATIVE)].clip(lower=0)
     result[list(PERCENTAGES)] = result[list(PERCENTAGES)].clip(lower=0, upper=100)
     result["wind_direction_deg"] %= 360
-    return result[["issued_at_utc", "forecast_for_utc", "lead_hours", *metrics]]
+    result = result[["issued_at_utc", "forecast_for_utc", "lead_hours", *metrics]]
+    bundle_id, version = bundle_identity(bundle)
+    result.attrs.update(model_bundle_id=bundle_id, model_version=version, champions=manifest['champions'],
+                        validation_rmse={row['metric']:row['rmse'] for row in manifest.get('validation_metrics', [])})
+    return result
