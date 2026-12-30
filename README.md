@@ -100,7 +100,8 @@ streamlit run app.py
 python -m pytest -q
 ```
 
-The dashboard fetches the latest public packet with a 60-second cache. The Refresh
+The active dashboard checks for a new publication every 60 seconds and rerenders
+automatically when one appears. It uses a 60-second cache. The Refresh
 button clears the cache. A local packet is used only on a network failure, and a
 visible warning identifies stale forecasts. API credentials are not needed in Streamlit.
 

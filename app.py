@@ -22,6 +22,15 @@ def load_packet():
 st.set_page_config(page_title='AgentWeather Lahore',page_icon='🌦️',layout='wide')
 st.title('AgentWeather — Lahore')
 st.caption('Hourly weather and air-quality forecasts · Asia/Karachi · experimental project')
+@st.fragment(run_every='60s')
+def watch_publication():
+    latest,_=load_packet()
+    generation=latest.get('generated_at_utc')
+    previous=st.session_state.get('published_generation')
+    st.session_state['published_generation']=generation
+    if previous is not None and generation!=previous:
+        st.rerun()
+watch_publication()
 if st.button('Refresh latest forecast'):
     load_packet.clear(); st.rerun()
 packet,source=load_packet()
