@@ -159,7 +159,7 @@ ALERT_RULES: tuple[tuple[str, str, float, str], ...] = (
     ("temperature_c", "high", 40.0, "Extreme heat is expected"),
     ("precipitation_probability_pct", "high", 70.0, "High probability of rain"),
     ("precipitation_mm", "high", 25.0, "Heavy hourly precipitation is expected"),
-    ("humidity_pct", "high", 85.0, "Very high humidity may increase heat stress"),
+    ("humidity_pct", "high", 85.0, "Very high humidity is expected; assess it alongside temperature"),
     ("uv_index", "high", 8.0, "Very high UV exposure is expected"),
     ("wind_speed_mps", "high", 15.0, "Strong winds are expected"),
 )
