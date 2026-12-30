@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   ingest-features-and-agents:
@@ -68,6 +68,25 @@ jobs:
           fi
       - name: Upload agent audit logs
         run: python scripts/upload_agent_logs.py
+      - name: Publish latest dashboard snapshot
+        shell: bash
+        run: |
+          mkdir -p data/processed/dashboard_snapshot
+          cp artifacts/forecasts/next_24_hours.csv data/processed/dashboard_snapshot/forecast.csv
+          cp artifacts/agent_logs/agent_calls.jsonl data/processed/dashboard_snapshot/agent_calls.jsonl
+          cp artifacts/agent_logs/alerts.json data/processed/dashboard_snapshot/alerts.json
+          cp artifacts/agent_logs/drift_log.jsonl data/processed/dashboard_snapshot/drift_log.jsonl
+          cp artifacts/agent_logs/weather_report.txt data/processed/dashboard_snapshot/weather_report.txt
+          cp artifacts/agent_logs/failure_log.jsonl data/processed/dashboard_snapshot/failure_log.jsonl
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/dashboard_snapshot
+          if git diff --cached --quiet; then
+            echo "Dashboard snapshot is unchanged."
+          else
+            git commit -m "Update dashboard snapshot [skip ci]"
+            git push
+          fi
       - name: Upload pipeline evidence
         uses: actions/upload-artifact@v4
         with:
