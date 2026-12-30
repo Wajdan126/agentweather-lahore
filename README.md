@@ -121,6 +121,8 @@ visible warning identifies stale forecasts. API credentials are not needed in St
   families, fresh validation and incumbent comparison, conditional registry
   promotion. Figures, statistical-fit diagnostics and metadata are regenerated
   and published alongside the matching CSV results.
+  `verify_training_evidence.py` checks their evaluation timestamp and file hashes
+  before publication.
 - Drift: data shift >=3 baseline standard deviations or recent RMSE >=1.5x
   validation RMSE opens a repository issue for the team and triggers extra training.
 - Push/PR: automated regression tests, including the real LangGraph execution path.

@@ -68,6 +68,21 @@ def _login(config: HopsworksConfig, hopsworks_module: Any | None = None) -> Any:
     return hopsworks_module.login(**login_kwargs)
 
 
+def validate_readback(actual: pd.DataFrame, expected: pd.DataFrame) -> None:
+    """Verify values as well as timestamps after materialization, tolerating float serialization."""
+    if not set(expected).issubset(actual):
+        raise ValueError('Feature Store readback is missing expected columns')
+    left=actual[list(expected)].copy()
+    right=expected.copy()
+    for frame in (left,right):
+        frame['timestamp_utc']=pd.to_datetime(frame.timestamp_utc,utc=True)
+    try:
+        pd.testing.assert_frame_equal(left.sort_values('timestamp_utc').reset_index(drop=True),
+            right.sort_values('timestamp_utc').reset_index(drop=True), check_dtype=False, check_exact=False,rtol=1e-7,atol=1e-8)
+    except AssertionError as exc:
+        raise ValueError('Feature Store readback differs from the freshly uploaded values') from exc
+
+
 def fetch_training_features_from_hopsworks(
     config: HopsworksConfig,
     output_path: str | Path = "data/processed/training_from_feature_store.csv",
@@ -102,6 +117,7 @@ def fetch_training_features_from_hopsworks(
         frame=frame.loc[frame.timestamp_utc.between(bounds.min(),bounds.max())]
         if len(frame)!=len(bounds):
             raise ValueError('Feature Store training window is incomplete or stale')
+        validate_readback(frame,pd.read_csv(window_path))
     if frame.isna().any().any():
         missing = frame.columns[frame.isna().any()].tolist()
         raise ValueError(f"Hopsworks training features contain missing values in {missing}")

@@ -50,6 +50,8 @@ jobs:
         run: python scripts/register_models.py --bundle-dir artifacts/candidate
       - name: Regenerate all figures and matching training metadata
         run: python scripts/render_training_evidence.py
+      - name: Verify matching figures, CSVs and metadata
+        run: python scripts/verify_training_evidence.py
       - name: Publish fresh evaluation evidence
         run: python scripts/publish_outputs.py --training
       - name: Record failed training steps

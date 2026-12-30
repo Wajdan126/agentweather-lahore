@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from agentweather.hopsworks_store import HopsworksConfig, _login
+from agentweather.hopsworks_store import HopsworksConfig, _login, validate_readback
 project=_login(HopsworksConfig.from_env())
 store=project.get_feature_store()
 frame=store.get_feature_group(name='lahore_engineered_features',version=1).select_all().read()
@@ -14,6 +14,7 @@ local=pd.read_csv('data/processed/latest_features.csv')
 local['timestamp_utc']=pd.to_datetime(local.timestamp_utc,utc=True)
 complete=local.drop(columns=[c for c in local if c.startswith('target_')]).dropna()
 frame=frame.loc[frame.timestamp_utc.between(complete.timestamp_utc.min(),complete.timestamp_utc.max())]
+validate_readback(frame,complete)
 frame.to_csv('data/processed/features_from_store.csv',index=False)
 expected=pd.read_csv('data/processed/latest_features.csv').timestamp_utc.iloc[-1]
 if frame.timestamp_utc.max()!=pd.Timestamp(expected):

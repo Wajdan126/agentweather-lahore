@@ -1,13 +1,17 @@
 """Render current evaluation figures and metadata, replacing superseded report plots."""
 import json
 import joblib
+import hashlib
+import argparse
 from pathlib import Path
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path('reports/training')
+parser=argparse.ArgumentParser()
+parser.add_argument('--report-dir',type=Path,default=Path('reports/training'))
+root=parser.parse_args().report_dir
 scores=pd.read_csv(root/'model_metrics.csv')
 protocol=json.loads((root/'evaluation_protocol.json').read_text())
 protocol['models']=sorted(scores.model.unique())
@@ -36,4 +40,9 @@ if history_path.exists():
     history=json.loads(history_path.read_text()); fig,ax=plt.subplots()
     ax.plot(history['loss'],label='training'); ax.plot(history['val_loss'],label='internal training-only early stopping')
     ax.legend(); ax.set_title('LSTM training history'); fig.tight_layout(); fig.savefig(root/'lstm_learning_curve.png',dpi=120); plt.close(fig)
+else:
+    raise FileNotFoundError('Fresh evaluation LSTM history is required to publish matching training evidence')
+evidence_files=[p for p in root.iterdir() if p.is_file() and p.suffix in {'.csv','.json','.png'} and p.name!='evidence_manifest.json']
+(root/'evidence_manifest.json').write_text(json.dumps({'evaluated_at_utc':protocol['evaluated_at_utc'],
+    'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(evidence_files)}},indent=2))
 print('Rendered current model comparison, validation forecasts, correlations, LSTM history and metadata')

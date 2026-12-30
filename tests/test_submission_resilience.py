@@ -147,3 +147,12 @@ def test_pipeline_failure_handler_keeps_forecast_and_records_degraded_status(tmp
     assert packet['pipeline_status']['status'] == 'degraded'
     assert packet['pipeline_status']['failed_steps'] == ['retraining']
     assert len(packet['failure_log']) == 1
+
+
+def test_readback_checks_values_even_when_latest_timestamp_matches():
+    from agentweather.hopsworks_store import validate_readback
+    expected=pd.DataFrame({'timestamp_utc':pd.date_range('2026-12-30',periods=3,freq='h',tz='UTC'), 'aqi':[314.,329.,329.]})
+    validate_readback(expected.copy(),expected)
+    stale=expected.copy(); stale.loc[1,'aqi']=160.
+    with pytest.raises(ValueError,match='freshly uploaded values'):
+        validate_readback(stale,expected)

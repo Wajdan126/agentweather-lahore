@@ -93,6 +93,7 @@ jobs:
             python scripts/finalize_models.py --training-path data/processed/training_from_feature_store.csv --output-dir artifacts/candidate
             python scripts/register_models.py --bundle-dir artifacts/candidate
             python scripts/render_training_evidence.py
+            python scripts/verify_training_evidence.py
             python scripts/publish_outputs.py --training
           else
             echo "No drift detected; no extra training run required."
