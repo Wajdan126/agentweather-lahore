@@ -1,0 +1,26 @@
+{
+  "verified_at_utc": "2026-12-30T01:52:28.186757+00:00",
+  "groups": {
+    "lahore_live_api_records": {
+      "version": 1,
+      "rows": 3
+    },
+    "lahore_forecast_ledger": {
+      "version": 2,
+      "rows": 192
+    },
+    "lahore_agent_calls": {
+      "version": 2,
+      "rows": 4
+    },
+    "lahore_alerts": {
+      "version": 2,
+      "rows": 26
+    }
+  },
+  "max_prompt_characters": 873,
+  "max_response_characters": 14531,
+  "ledger_checkpoint_utc": "2026-12-30T01:43:02.892218+00:00",
+  "ledger_previous_run_utc": "2026-12-30T01:23:13.167693+00:00",
+  "checkpoint_restorable": true
+}

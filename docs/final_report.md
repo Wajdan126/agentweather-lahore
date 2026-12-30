@@ -244,3 +244,17 @@ user-managed server.
 Run `python -m pytest -q` for regression checks, then inspect the latest hourly
 and daily workflow evidence and the public app. Tests cannot guarantee marks or
 future API availability, but they exercise the corrected contracts and failure paths.
+
+## Verified cloud evidence
+
+- [Corrected hourly run](https://github.com/Wajdan126/agentweather-lahore/actions/runs/52655732105)
+  completed ingestion, Feature Store readback, inference, four agents, champion
+  SHAP, packet validation, audit submission and publication.
+- A subsequent direct readback detected and repaired one asynchronous ledger
+  materialization failure caused by the free-tier CPU quota. Uploads now wait
+  sequentially, and the hourly workflow includes a persisted-audit verification
+  step rather than accepting queued writes as completed storage.
+- [Feature Store readback evidence](feature_store_verification.json) confirms
+  192 persisted forecasts, full 873-character prompts, response records up to
+  14,531 characters, and the saved checkpoint. A subsequent invocation restored
+  the graph state from that ledger successfully.

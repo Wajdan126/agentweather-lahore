@@ -25,6 +25,10 @@
 | Repo URL only with report/dashboard links | README submission links and `docs/final_report.md` |
 | Tests and evidence | `tests/`, fresh validation CSVs, Actions run artifacts |
 
+Persisted Feature Store readback evidence is recorded in
+[`feature_store_verification.json`](feature_store_verification.json): source
+records, 192 ledger rows, complete prompts/responses and the restorable checkpoint.
+
 The original executed Kaggle notebook is historical development evidence. Current
 evaluation results supersede its initial unpurged split. Supplemental historical
 forecasts/model estimates, negative R2 and bounded-iteration fit warnings are
