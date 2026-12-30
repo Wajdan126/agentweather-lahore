@@ -235,6 +235,9 @@ user-managed server.
 - The graph restores checkpoint state and preserves model-error inputs.
 - Recent and validation errors both use RMSE; unavailable monitoring is explicit.
 - Full audit strings are stored offline instead of truncated for online columns.
+- Writes wait for materialization to finish, avoiding concurrent Spark jobs that
+  exceeded the free-tier CPU quota during initial integration. A readback check
+  validates persisted full prompts, responses and the ledger checkpoint.
 - SHAP explains actual champions instead of a non-deployed Random Forest fallback.
 - Separate audience guidance, drift notification and a fresh dashboard packet are implemented.
 

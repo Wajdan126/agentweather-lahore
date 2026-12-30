@@ -26,7 +26,7 @@ try:
     saved=ledger.loc[ledger.state_snapshot.fillna('').ne('')].sort_values('issued_at_utc') if not ledger.empty else pd.DataFrame()
     if not saved.empty:
         # The ledger is authoritative; the committed checkpoint is a bootstrap cache.
-        state=json.loads(saved.state_snapshot.iloc[-1])
+        state=max((json.loads(value) for value in saved.state_snapshot),key=lambda value:value['last_run_utc'])
         Path('data/processed/dashboard_snapshot/state.json').write_text(json.dumps(state,indent=2),encoding='utf-8')
         print('Restored prior graph state from Hopsworks Forecast Ledger')
     else:

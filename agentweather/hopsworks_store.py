@@ -236,7 +236,7 @@ def upload_to_hopsworks(
             time_travel_format="HUDI",
             statistics_config=True,
         )
-        feature_group.insert(upload.frame, operation="upsert")
+        feature_group.insert(upload.frame, operation="upsert", wait=True)
         row_counts[upload.name] = len(upload.frame)
 
     return UploadSummary(

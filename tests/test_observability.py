@@ -69,7 +69,8 @@ def test_upload_agent_logs_upserts_four_feature_groups(tmp_path):
     calls = []
 
     class Group:
-        def insert(self, frame, operation):
+        def insert(self, frame, operation, wait=False):
+            assert wait is True
             calls.append((len(frame), operation))
 
     class Store:

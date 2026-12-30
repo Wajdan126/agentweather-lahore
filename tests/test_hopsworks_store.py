@@ -18,7 +18,7 @@ class FakeFeatureGroup:
     def __init__(self):
         self.inserted = []
 
-    def insert(self, frame, operation):
+    def insert(self, frame, operation, wait=False):
         self.inserted.append((frame.copy(), operation))
 
 

@@ -77,6 +77,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Upload agent audit logs
         run: python scripts/upload_agent_logs.py
+      - name: Verify persisted full audit records and checkpoint
+        run: python scripts/verify_feature_store.py
       - name: Publish latest dashboard snapshot
         run: python scripts/publish_outputs.py
       - name: Upload pipeline evidence

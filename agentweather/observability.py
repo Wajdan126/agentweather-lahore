@@ -197,6 +197,6 @@ def upload_agent_logs(
             statistics_config=True,
         )
         if not group.frame.empty:
-            feature_group.insert(group.frame, operation="upsert")
+            feature_group.insert(group.frame, operation="upsert", wait=True)
         counts[group.name] = len(group.frame)
     return LogUploadSummary(config.project, counts, manifest)
