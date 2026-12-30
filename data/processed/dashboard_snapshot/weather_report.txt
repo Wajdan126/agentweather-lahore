@@ -1,3 +1,3 @@
-**Lahore Weather Report – 2026‑12‑30 12:00 to 2026‑12‑31 11:00 UTC**
+**Lahore Weather Report – 2026‑12‑30 20:00 to 2026‑12‑31 19:00 UTC**
 
-The forecast calls for temperatures ranging from 6.0 °C to 15.2 °C, with a peak rain probability of 3 %. The UV index is expected to peak at 3.2. Air quality alerts are in effect, with the AQI classified as unhealthy for the general public. No additional weather warnings are issued for this period.
+The forecast for Lahore shows temperatures ranging from 6.0 °C to 15.0 °C during the 24‑hour window. Rain probability peaks at only 3 %, indicating a very low chance of precipitation. The UV index is expected to reach a maximum of 3.2, which is moderate. No weather alerts are in effect for this period.

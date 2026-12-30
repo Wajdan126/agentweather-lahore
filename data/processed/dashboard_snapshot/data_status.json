@@ -1,8 +1,8 @@
 {
   "openweather": "success",
-  "aqicn": "AQICN response is missing required fields (available fields: ['aqi', 'attributions', 'city', 'dominentpol', 'iaqi', 'idx', 'time'], aqi: '-').",
-  "latest_observation_utc": "2026-12-30T11:00:00+00:00",
-  "live_records": 8,
+  "aqicn": "success",
+  "latest_observation_utc": "2026-12-30T19:00:00+00:00",
+  "live_records": 10,
   "priority": "OpenWeather/AQICN at source hour; Open-Meteo/CAMS supplements UV, rain probability, pollutants and gaps",
   "historical_kind": "Archived forecasts and CAMS model estimates, not station ground truth"
 }
