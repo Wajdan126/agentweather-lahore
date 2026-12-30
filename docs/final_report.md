@@ -250,6 +250,10 @@ future API availability, but they exercise the corrected contracts and failure p
 - [Corrected hourly run](https://github.com/Wajdan126/agentweather-lahore/actions/runs/52655732105)
   completed ingestion, Feature Store readback, inference, four agents, champion
   SHAP, packet validation, audit submission and publication.
+- [Corrected daily run](https://github.com/Wajdan126/agentweather-lahore/actions/runs/52655942248)
+  completed fresh Feature Store training, all model-family evaluation, validation
+  and publication. It retained registry version 7 because the new candidate did
+  not pass the matched-window improvement gate (`promoted: false`).
 - A subsequent direct readback detected and repaired one asynchronous ledger
   materialization failure caused by the free-tier CPU quota. Uploads now wait
   sequentially, and the hourly workflow includes a persisted-audit verification
