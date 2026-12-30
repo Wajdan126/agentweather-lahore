@@ -43,7 +43,11 @@ jobs:
       - name: Download the registered champion bundle
         run: python scripts/download_models.py
       - name: Generate the next 24-hour forecast
-        run: python scripts/forecast_next_day.py --features data/processed/forecast_input.csv
+        shell: bash
+        run: |
+          features_path=$(ls -t data/processed/lahore_features_*.csv | head -n 1)
+          test -n "$features_path"
+          python scripts/forecast_next_day.py --features "$features_path"
       - name: Compute recent model errors
         run: python scripts/compute_recent_errors.py
       - name: Run the four-agent workflow
