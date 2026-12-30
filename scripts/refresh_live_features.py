@@ -39,6 +39,9 @@ def main():
     path.write_text(json.dumps(history, indent=2), encoding="utf-8")
     artifacts = run_backfill(settings, (now-timedelta(days=90)).date(), now.date())
     frame = pd.read_csv(artifacts.raw_path)
+    original_flags=frame[['timestamp_utc',*[c for c in frame if c.endswith('_was_missing')]]].copy()
+    original_flags['timestamp_utc']=pd.to_datetime(original_flags.timestamp_utc,utc=True)
+    original_flags=original_flags.set_index('timestamp_utc')
     # Recreate missingness flags; exclude hours that have not happened yet.
     frame = frame[[c for c in frame if not c.endswith("_was_missing")]]
     frame["timestamp_utc"] = pd.to_datetime(frame.timestamp_utc, utc=True)
@@ -53,7 +56,10 @@ def main():
         for key, dest in mapping.items():
             if key in row["payload"]:
                 frame.loc[stamp, dest] = row["payload"][key]
+                original_flags.loc[stamp,f'{dest}_was_missing']=0
     frame = impute_hourly(frame.reset_index())
+    for column in original_flags:
+        frame[column]=original_flags.loc[frame.timestamp_utc,column].to_numpy(dtype='int8')
     featured = engineer_features(frame)
     train, inference = split_training_and_forecast(featured)
     frame.to_csv(artifacts.raw_path, index=False)

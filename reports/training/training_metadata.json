@@ -1,199 +1,298 @@
 {
-  "city": "Lahore",
-  "forecast_horizon_hours": 24,
-  "data_path": "/kaggle/input/datasets/wajdanrasool/agentweather/training.csv",
-  "rows": 2112,
-  "training_rows": 1689,
-  "validation_rows": 423,
-  "split_type": "chronological_80_20",
-  "sequence_length_hours": 24,
-  "features": [
-    "temperature_c",
-    "humidity_pct",
-    "precipitation_mm",
-    "precipitation_probability_pct",
-    "uv_index",
-    "wind_speed_mps",
-    "wind_direction_deg",
-    "aqi",
-    "pm25_ug_m3",
-    "pm10_ug_m3",
-    "ozone_ug_m3",
-    "nitrogen_dioxide_ug_m3",
-    "sulphur_dioxide_ug_m3",
-    "carbon_monoxide_ug_m3",
-    "temperature_c_was_missing",
-    "humidity_pct_was_missing",
-    "precipitation_mm_was_missing",
-    "precipitation_probability_pct_was_missing",
-    "uv_index_was_missing",
-    "wind_speed_mps_was_missing",
-    "wind_direction_deg_was_missing",
-    "aqi_was_missing",
-    "pm25_ug_m3_was_missing",
-    "pm10_ug_m3_was_missing",
-    "ozone_ug_m3_was_missing",
-    "nitrogen_dioxide_ug_m3_was_missing",
-    "sulphur_dioxide_ug_m3_was_missing",
-    "carbon_monoxide_ug_m3_was_missing",
-    "hour",
-    "day_of_week",
-    "month",
-    "day_of_year",
-    "hour_sin",
-    "hour_cos",
-    "day_of_year_sin",
-    "day_of_year_cos",
-    "wind_direction_sin",
-    "wind_direction_cos",
-    "rain_occurrence",
-    "aqi_lag_1h",
-    "aqi_lag_3h",
-    "aqi_lag_6h",
-    "aqi_lag_24h",
-    "aqi_rolling_mean_3h",
-    "aqi_rolling_mean_6h",
-    "aqi_rolling_mean_24h",
-    "aqi_change_1h",
-    "aqi_change_24h",
-    "temperature_c_lag_1h",
-    "temperature_c_lag_3h",
-    "temperature_c_lag_6h",
-    "temperature_c_lag_24h",
-    "temperature_c_rolling_mean_3h",
-    "temperature_c_rolling_mean_6h",
-    "temperature_c_rolling_mean_24h",
-    "temperature_c_change_1h",
-    "temperature_c_change_24h",
-    "precipitation_mm_lag_1h",
-    "precipitation_mm_lag_3h",
-    "precipitation_mm_lag_6h",
-    "precipitation_mm_lag_24h",
-    "precipitation_mm_rolling_mean_3h",
-    "precipitation_mm_rolling_mean_6h",
-    "precipitation_mm_rolling_mean_24h",
-    "precipitation_mm_change_1h",
-    "precipitation_mm_change_24h",
-    "precipitation_probability_pct_lag_1h",
-    "precipitation_probability_pct_lag_3h",
-    "precipitation_probability_pct_lag_6h",
-    "precipitation_probability_pct_lag_24h",
-    "precipitation_probability_pct_rolling_mean_3h",
-    "precipitation_probability_pct_rolling_mean_6h",
-    "precipitation_probability_pct_rolling_mean_24h",
-    "precipitation_probability_pct_change_1h",
-    "precipitation_probability_pct_change_24h",
-    "humidity_pct_lag_1h",
-    "humidity_pct_lag_3h",
-    "humidity_pct_lag_6h",
-    "humidity_pct_lag_24h",
-    "humidity_pct_rolling_mean_3h",
-    "humidity_pct_rolling_mean_6h",
-    "humidity_pct_rolling_mean_24h",
-    "humidity_pct_change_1h",
-    "humidity_pct_change_24h",
-    "uv_index_lag_1h",
-    "uv_index_lag_3h",
-    "uv_index_lag_6h",
-    "uv_index_lag_24h",
-    "uv_index_rolling_mean_3h",
-    "uv_index_rolling_mean_6h",
-    "uv_index_rolling_mean_24h",
-    "uv_index_change_1h",
-    "uv_index_change_24h",
-    "wind_speed_mps_lag_1h",
-    "wind_speed_mps_lag_3h",
-    "wind_speed_mps_lag_6h",
-    "wind_speed_mps_lag_24h",
-    "wind_speed_mps_rolling_mean_3h",
-    "wind_speed_mps_rolling_mean_6h",
-    "wind_speed_mps_rolling_mean_24h",
-    "wind_speed_mps_change_1h",
-    "wind_speed_mps_change_24h",
-    "wind_direction_deg_lag_1h",
-    "wind_direction_deg_lag_3h",
-    "wind_direction_deg_lag_6h",
-    "wind_direction_deg_lag_24h",
-    "wind_direction_deg_rolling_mean_3h",
-    "wind_direction_deg_rolling_mean_6h",
-    "wind_direction_deg_rolling_mean_24h",
-    "wind_direction_deg_change_1h",
-    "wind_direction_deg_change_24h"
+  "protocol": "purged chronological; 24-hour blocks, shared issue times; circular wind-direction errors",
+  "training_rows": 1922,
+  "validation_rows": 168,
+  "purge_hours": 24,
+  "training_label_end_utc": "2026-12-22T01:00:00+00:00",
+  "first_validation_feature_utc": "2026-12-22T02:00:00+00:00",
+  "evaluated_at_utc": "2026-12-30T01:20:51.392941+00:00",
+  "models": [
+    "LSTM",
+    "Naive_24h",
+    "RandomForest",
+    "Ridge",
+    "SARIMAX"
   ],
-  "target_map": {
-    "aqi": "target_aqi_t_plus_24h",
-    "temperature_c": "target_temperature_c_t_plus_24h",
-    "precipitation_mm": "target_precipitation_mm_t_plus_24h",
-    "precipitation_probability_pct": "target_precipitation_probability_pct_t_plus_24h",
-    "humidity_pct": "target_humidity_pct_t_plus_24h",
-    "uv_index": "target_uv_index_t_plus_24h",
-    "wind_speed_mps": "target_wind_speed_mps_t_plus_24h",
-    "wind_direction_deg": "target_wind_direction_deg_t_plus_24h"
-  },
-  "best_models": [
+  "scores": [
     {
-      "model": "Naive_24h",
+      "model": "Ridge",
       "metric": "aqi",
-      "rmse": 31.463213538139616,
-      "mae": 24.22222222222222,
-      "r2": -0.5450499172363845
-    },
-    {
-      "model": "Naive_24h",
-      "metric": "humidity_pct",
-      "rmse": 9.545709369967563,
-      "mae": 6.524822695035461,
-      "r2": 0.4592094694478004
-    },
-    {
-      "model": "SARIMAX",
-      "metric": "precipitation_mm",
-      "rmse": 0.18489080783768624,
-      "mae": 0.06095111639649546,
-      "r2": -0.011723681191155189
-    },
-    {
-      "model": "SARIMAX",
-      "metric": "precipitation_probability_pct",
-      "rmse": 20.931818363904835,
-      "mae": 10.109418456541249,
-      "r2": -0.03135471030645931
+      "rmse": 61.33221941372911,
+      "mae": 47.37828472682408,
+      "r2": 0.1712935994800476
     },
     {
       "model": "Ridge",
       "metric": "temperature_c",
-      "rmse": 1.4850694268373539,
-      "mae": 1.1031397815009945,
-      "r2": 0.7515897329896986
+      "rmse": 2.220380413967169,
+      "mae": 1.8093163987568448,
+      "r2": 0.6068729671193143
+    },
+    {
+      "model": "Ridge",
+      "metric": "precipitation_mm",
+      "rmse": 0.8678173583411344,
+      "mae": 0.2562661145736153,
+      "r2": -0.0625003336095257
+    },
+    {
+      "model": "Ridge",
+      "metric": "precipitation_probability_pct",
+      "rmse": 35.78485163263891,
+      "mae": 20.42582156686556,
+      "r2": -0.1815675493863011
+    },
+    {
+      "model": "Ridge",
+      "metric": "humidity_pct",
+      "rmse": 9.08702705241456,
+      "mae": 7.228403840746198,
+      "r2": 0.4509555187677349
     },
     {
       "model": "Ridge",
       "metric": "uv_index",
-      "rmse": 0.3608948547129492,
-      "mae": 0.14501978137285998,
-      "r2": 0.9110212841437777
+      "rmse": 0.3024313676960189,
+      "mae": 0.1621578841691925,
+      "r2": 0.9370993486338304
+    },
+    {
+      "model": "Ridge",
+      "metric": "wind_speed_mps",
+      "rmse": 0.7290555034379932,
+      "mae": 0.584695088551158,
+      "r2": -0.1141017428553932
+    },
+    {
+      "model": "Ridge",
+      "metric": "wind_direction_deg",
+      "rmse": 106.90279567752302,
+      "mae": 93.86777428218296,
+      "r2": -0.6286713595249032
+    },
+    {
+      "model": "RandomForest",
+      "metric": "aqi",
+      "rmse": 80.50369109864431,
+      "mae": 63.9272935196084,
+      "r2": -0.4277590388589407
+    },
+    {
+      "model": "RandomForest",
+      "metric": "temperature_c",
+      "rmse": 4.122109965195901,
+      "mae": 3.243029038448684,
+      "r2": -0.3549313127266069
+    },
+    {
+      "model": "RandomForest",
+      "metric": "precipitation_mm",
+      "rmse": 0.8665804022449114,
+      "mae": 0.2358970824804074,
+      "r2": -0.0594735916389854
+    },
+    {
+      "model": "RandomForest",
+      "metric": "precipitation_probability_pct",
+      "rmse": 31.550986535214584,
+      "mae": 17.825447980118348,
+      "r2": 0.0814855357341909
+    },
+    {
+      "model": "RandomForest",
+      "metric": "humidity_pct",
+      "rmse": 10.347209403712991,
+      "mae": 8.800949891709278,
+      "r2": 0.2881141425051873
+    },
+    {
+      "model": "RandomForest",
+      "metric": "uv_index",
+      "rmse": 0.9210595364650784,
+      "mae": 0.7387464745882605,
+      "r2": 0.416585951241171
+    },
+    {
+      "model": "RandomForest",
+      "metric": "wind_speed_mps",
+      "rmse": 0.7860027296218427,
+      "mae": 0.6430379513422098,
+      "r2": -0.2949463527754932
+    },
+    {
+      "model": "RandomForest",
+      "metric": "wind_direction_deg",
+      "rmse": 113.58096220639572,
+      "mae": 102.08193919803662,
+      "r2": -0.8385117957857748
+    },
+    {
+      "model": "Naive_24h",
+      "metric": "aqi",
+      "rmse": 99.82618823306264,
+      "mae": 86.375,
+      "r2": -1.1953931682147183
+    },
+    {
+      "model": "Naive_24h",
+      "metric": "temperature_c",
+      "rmse": 1.7222875499642634,
+      "mae": 1.295892857142857,
+      "r2": 0.7634682432238538
+    },
+    {
+      "model": "Naive_24h",
+      "metric": "precipitation_mm",
+      "rmse": 1.2044065916853983,
+      "mae": 0.425,
+      "r2": -1.0465325525421951
+    },
+    {
+      "model": "Naive_24h",
+      "metric": "precipitation_probability_pct",
+      "rmse": 43.57396557797415,
+      "mae": 24.535714285714285,
+      "r2": -0.751920058633764
+    },
+    {
+      "model": "Naive_24h",
+      "metric": "humidity_pct",
+      "rmse": 9.599417145004663,
+      "mae": 7.470238095238095,
+      "r2": 0.3872919059314098
+    },
+    {
+      "model": "Naive_24h",
+      "metric": "uv_index",
+      "rmse": 0.3463672012405882,
+      "mae": 0.1220238095238095,
+      "r2": 0.917496001551622
+    },
+    {
+      "model": "Naive_24h",
+      "metric": "wind_speed_mps",
+      "rmse": 0.8888335052190596,
+      "mae": 0.6807142857142857,
+      "r2": -0.6559396414984695
+    },
+    {
+      "model": "Naive_24h",
+      "metric": "wind_direction_deg",
+      "rmse": 89.97559192835101,
+      "mae": 72.46428571428571,
+      "r2": -0.1537315220677662
+    },
+    {
+      "model": "LSTM",
+      "metric": "aqi",
+      "rmse": 72.60540675998233,
+      "mae": 61.01961213066464,
+      "r2": -0.1613450078960385
+    },
+    {
+      "model": "LSTM",
+      "metric": "temperature_c",
+      "rmse": 4.649599910670157,
+      "mae": 3.718044815517607,
+      "r2": -0.7238890123945048
+    },
+    {
+      "model": "LSTM",
+      "metric": "precipitation_mm",
+      "rmse": 0.8680336434657112,
+      "mae": 0.2341745143883253,
+      "r2": -0.0630300110850448
+    },
+    {
+      "model": "LSTM",
+      "metric": "precipitation_probability_pct",
+      "rmse": 35.4862685895062,
+      "mae": 19.14425675158522,
+      "r2": -0.1619321907434341
+    },
+    {
+      "model": "LSTM",
+      "metric": "humidity_pct",
+      "rmse": 12.064558271636376,
+      "mae": 10.113241218385244,
+      "r2": 0.0321975004656861
+    },
+    {
+      "model": "LSTM",
+      "metric": "uv_index",
+      "rmse": 0.863412649468052,
+      "mae": 0.6932046114245342,
+      "r2": 0.4873295451064227
+    },
+    {
+      "model": "LSTM",
+      "metric": "wind_speed_mps",
+      "rmse": 0.8338416462450683,
+      "mae": 0.6781314956858046,
+      "r2": -0.4573733802605484
+    },
+    {
+      "model": "LSTM",
+      "metric": "wind_direction_deg",
+      "rmse": 105.75456609286752,
+      "mae": 92.95396334784373,
+      "r2": -0.5938725419153505
     },
     {
       "model": "SARIMAX",
-      "metric": "wind_direction_deg",
-      "rmse": 125.89116905844705,
-      "mae": 120.07719272881424,
-      "r2": -0.012235145900375777
+      "metric": "aqi",
+      "rmse": 60.30416974944363,
+      "mae": 45.11327024942964,
+      "r2": 0.1988422891474154
+    },
+    {
+      "model": "SARIMAX",
+      "metric": "temperature_c",
+      "rmse": 1.5674682386206351,
+      "mae": 1.1896761158577984,
+      "r2": 0.8040814165089407
+    },
+    {
+      "model": "SARIMAX",
+      "metric": "precipitation_mm",
+      "rmse": 0.852293217234373,
+      "mae": 0.2366265784687712,
+      "r2": -0.0248267999874185
+    },
+    {
+      "model": "SARIMAX",
+      "metric": "precipitation_probability_pct",
+      "rmse": 23.686085489547605,
+      "mae": 13.487403513903876,
+      "r2": 0.4823375088028393
+    },
+    {
+      "model": "SARIMAX",
+      "metric": "humidity_pct",
+      "rmse": 8.542925320434378,
+      "mae": 6.447834666409449,
+      "r2": 0.5147370785934795
+    },
+    {
+      "model": "SARIMAX",
+      "metric": "uv_index",
+      "rmse": 0.344881729651554,
+      "mae": 0.1420013360222534,
+      "r2": 0.9182021569741428
     },
     {
       "model": "SARIMAX",
       "metric": "wind_speed_mps",
-      "rmse": 0.5720806661517718,
-      "mae": 0.46110229589788765,
-      "r2": -0.04703115691404558
+      "rmse": 0.6497874268492237,
+      "mae": 0.5300657474178093,
+      "r2": 0.1149938766983282
+    },
+    {
+      "model": "SARIMAX",
+      "metric": "wind_direction_deg",
+      "rmse": 106.97414242041202,
+      "mae": 93.06898443626945,
+      "r2": -0.6308460299247742
     }
-  ],
-  "versions": {
-    "python": "3.13.16",
-    "numpy": "2.1.3",
-    "pandas": "2.3.3",
-    "scikit_learn": "1.6.1",
-    "statsmodels": "0.15.0",
-    "tensorflow": "2.21.0"
-  }
+  ]
 }

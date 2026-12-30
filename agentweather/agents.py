@@ -285,6 +285,7 @@ def _groq_report(prompt: str, fallback_report: str) -> tuple[str, dict[str, Any]
         with urllib.request.urlopen(request, timeout=20) as response:
             payload = json.loads(response.read().decode("utf-8"))
         content = payload["choices"][0]["message"]["content"].strip()
+        content = '\n'.join(line.rstrip() for line in content.splitlines())
         if not content:
             raise ValueError("Groq returned an empty response")
         return content, {

@@ -1,219 +1,126 @@
 # AgentWeather — Lahore
 
-AgentWeather is an end-to-end weather and air-quality forecasting project for Lahore, Pakistan.
+Hourly weather and air-quality forecasting for Lahore, Pakistan (31.5204 N,
+74.3587 E; Asia/Karachi), with Hopsworks, four LangGraph agents and a public dashboard.
 
 ## Submission links
 
-- Public dashboard: <https://agentweather-lahore-7gsfcdwn32dpmzayww5gr2.streamlit.app/>
-- Final report: [docs/final_report.md](docs/final_report.md)
-- GitHub repository: <https://github.com/Wajdan126/agentweather-lahore>
+- [Public dashboard](https://agentweather-lahore-7gsfcdwn32dpmzayww5gr2.streamlit.app/)
+- [Final project report](docs/final_report.md)
+- [Requirements and evidence checklist](docs/compliance.md)
+- [Repository](https://github.com/Wajdan126/agentweather-lahore)
+- [Automation and run evidence](https://github.com/Wajdan126/agentweather-lahore/actions)
 
-## Project location
+Submit the repository URL only. The dashboard and report are linked here.
 
-- City: Lahore
-- Latitude: `31.5204`
-- Longitude: `74.3587`
-- Timezone: `Asia/Karachi`
-- AQICN station: `A541198` (Ravi Road, Lahore)
+## Forecast outputs
 
-## First milestone: verify data access
+The six requested categories produce eight hourly numbers for the next 24 hours:
+AQI, temperature (C), precipitation (mm and probability %), humidity (%), UV,
+and wind (m/s and direction degrees). Timestamps are stored in UTC and displayed
+with the Lahore timezone. The dashboard exposes publication and observation times.
 
-The ingestion smoke test retrieves current weather from OpenWeather and current air quality from AQICN, normalizes both responses, and prints one combined hourly JSON record.
+## Data and architecture
 
-1. Create local environment configuration:
+1. `refresh_live_features.py` collects OpenWeather and AQICN station A541198,
+   retains source timestamps and payloads, and merges those readings into a
+   90-day hourly history. Live readings take priority for the fields they supply.
+2. Open-Meteo archived forecasts and CAMS model estimates supplement history,
+   gaps, UV, rain probability and pollutant concentrations. They are explicitly
+   distinguished from measured station observations. No paid historical API is needed.
+3. Past-only imputation, missingness flags, calendar/cyclic features, lags,
+   rolling means and changes are computed by the same feature functions.
+   Labels are shifted +24 hours; the newest 24 rows are inference-only.
+4. Raw readings, observations, engineered features and training frames are
+   uploaded to Hopsworks. Inference history and daily training data are read back.
+5. The Forecast Agent loads features and the latest registered bundle through
+   its forecast callback; Alert, Weather Report and Drift nodes share graph state.
+   The checkpoint is persisted in the Forecast Ledger and restored on the next run.
+6. Full forecasts, prompts, responses, latency, failures, alerts and drift decisions
+   are stored without string truncation in offline Hopsworks audit groups (version 2).
+7. One atomic dashboard packet contains the forecast, report, audit views, historical
+   EDA, validation tables and genuine SHAP explanations for each production champion.
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+## Training and promotion
 
-2. Replace these two placeholders in `.env` with your credentials:
+Every daily run evaluates seasonal persistence, Ridge, Random Forest, SARIMAX
+and LSTM. Evaluation uses a chronological holdout, a 24-hour purge, and common
+24-hour forecast windows. Wind-direction scores use circular angular errors.
+Candidates are selected dynamically by per-metric RMSE. The incumbent is scored
+on the same matured windows after its training cutoff; promotion requires a mean
+per-metric RMSE ratio below 1. Holdout data remain excluded from fitting so later
+comparisons remain possible. All scores and the promotion comparison are exported.
 
-   - `OPENWEATHER_API_KEY`
-   - `AQICN_API_TOKEN`
+The original Kaggle notebook and executed notebook remain as development history.
+Use [the corrected notebook](notebooks/agentweather_corrected_training.ipynb) to
+rerun the current evaluator on Kaggle or locally.
+The authoritative corrected training path is `scripts/finalize_models.py` and
+`agentweather/evaluation.py`; current evidence lives in `reports/training/`.
 
-3. Run the smoke test:
+## Local setup
 
-   ```powershell
-   python scripts/smoke_test_ingestion.py
-   ```
-
-The script exits with a helpful message if a key is missing or an API request fails. It never prints API keys. The `.env` file is excluded from Git.
-
-## Run automated tests
-
-The tests use representative API responses and do not require network access or credentials:
+Use Python 3.12. Install the complete runtime for training and pipelines:
 
 ```powershell
-python -m unittest discover -s tests -v
+python -m pip install -r ci/requirements-full.txt
+Copy-Item .env.example .env
 ```
 
-## Step 2: historical backfill and features
-
-Run the default 90-day hourly backfill:
-
-```powershell
-python scripts/backfill_features.py
-```
-
-Or provide an explicit period:
+Fill `.env` with `OPENWEATHER_API_KEY`, `AQICN_API_TOKEN`, `HOPSWORKS_API_KEY`,
+`HOPSWORKS_PROJECT`, `HOPSWORKS_HOST`, and optionally `GROQ_API_KEY`/`GROQ_MODEL`.
+Never commit `.env`. Hopsworks upload uses Linux GitHub runners because of its
+native Windows adapter limitations.
 
 ```powershell
-python scripts/backfill_features.py --start-date 2026-09-01 --end-date 2026-11-30
-```
-
-Outputs are written under `data/` and include aligned/imputed observations,
-all engineered features, model-ready training rows with 24-hour-ahead targets,
-the newest 24 forecast-only rows, and JSON metadata documenting provenance and
-the missing-value strategy.
-
-Live ingestion uses OpenWeather and AQICN. The MVP historical backfill uses
-Open-Meteo archived forecasts and CAMS Global air-quality data because AQICN's
-free historical download is daily; hourly raw history requires a separate
-data-platform request.
-
-## Step 3: Hopsworks Feature Store
-
-Validate the prepared feature groups without making a network request:
-
-```powershell
+python scripts/refresh_live_features.py
 python scripts/upload_hopsworks.py --dry-run
-```
-
-After adding `HOPSWORKS_PROJECT` and `HOPSWORKS_API_KEY` to `.env`, install the
-Hopsworks SDK version matching the deployment and upload:
-
-```powershell
-pip install "hopsworks[python]==5.2.5"
 python scripts/upload_hopsworks.py
-```
-
-On Windows, use the manual `Hopsworks Feature Upload` GitHub Actions workflow;
-the native Hopsworks Delta adapter currently provides a prebuilt Linux wheel.
-
-See [docs/hopsworks_setup.md](docs/hopsworks_setup.md) for scopes, schemas, and
-the three feature groups created by this step.
-
-## Step 4: Model training
-
-Use the GPU-ready Kaggle notebook at
-[`notebooks/agentweather_training_kaggle.ipynb`](notebooks/agentweather_training_kaggle.ipynb).
-Add `data/processed/training.csv` as a Kaggle input, enable a T4 GPU, and run
-all cells. The notebook compares the 24-hour naive baseline, Ridge, Random
-Forest, SARIMAX, and LSTM models with a chronological validation split and
-exports a ZIP containing models, metrics, plots, and predictions.
-
-The reviewed, executed notebook is stored at
-[`notebooks/agentweather_training_kaggle_executed.ipynb`](notebooks/agentweather_training_kaggle_executed.ipynb),
-with evaluation tables and plots in [`reports/training`](reports/training).
-Finalize the selected models on all available rows with:
-
-```powershell
-python scripts/finalize_models.py
-```
-
-The compact production bundle is written under
-`artifacts/production/agentweather_champions` for Model Registry upload.
-
-Validate and register the champion bundle with:
-
-```powershell
+python scripts/fetch_training_features.py
+python scripts/download_models.py --output-dir artifacts/incumbent
+python scripts/finalize_models.py --training-path data/processed/training_from_feature_store.csv
 python scripts/register_models.py --dry-run
 python scripts/register_models.py
-```
-
-## Step 5: Generate a 24-hour forecast
-
-After generating the champion bundle, run the forecast against the included
-historical snapshot:
-
-```powershell
-python scripts/forecast_next_day.py
-```
-
-The output is `artifacts/forecasts/next_24_hours.csv`, with 24 hourly rows and
-8 values per hour. It starts one hour after the latest input observation. The
-included snapshot is for a historical demonstration. Pass `--features` to supply
-a newer hourly feature CSV. Provide at least the latest 24 consecutive hours
-plus any observations between the bundle's training cutoff and the forecast
-issue time.
-
-Ridge and seasonal persistence use the row exactly 24 hours before each target.
-SARIMAX updates its fitted state with newer observations and forecasts 24 steps
-from the latest hour. Input timestamps and forecast timestamps are in UTC.
-
-## Step 6: Agentic reasoning and audit logs
-
-Run the four-agent workflow after a forecast is generated:
-
-```powershell
-python scripts/run_agents.py
-```
-
-The workflow uses LangGraph when it is installed and a deterministic local
-fallback otherwise. It runs a Forecast Agent, Alert Agent, Weather Report Agent,
-and Drift Agent in one ordered graph. Outputs are written to
-`artifacts/agent_logs`: the forecast ledger, agent-call log, fixed-rule alerts,
-drift events, a failure log, and a news-style report. The Alert Agent checks
-every forecast metric against explicit thresholds for the public, sensitive
-groups, and outdoor workers. The Drift Agent requests retraining when live
-feature means move three standard deviations from training or recent model
-error reaches 1.5 times its validation error.
-
-The Weather Report Agent has an optional Groq integration. Set `GROQ_API_KEY`
-and, optionally, `GROQ_MODEL` in `.env` or in the CI/Streamlit secret settings
-to use the selected Groq model. If the key is absent, invalid, rate-limited, or times
-out, the deterministic report is used and the failed call is recorded in
-`failure_log.jsonl`. The default model is `openai/gpt-oss-20b`; model access and
-pricing depend on the Groq account plan.
-
-## Step 7: Dashboard
-
-Install the dashboard dependencies and launch the local dashboard:
-
-```powershell
-pip install -r ci/requirements-full.txt
-streamlit run app.py
-```
-
-The dashboard shows all eight forecast values, the news-style report, fixed-rule
-alerts, agent-call status and latency, drift events, and the reviewed feature
-importance explanation. It reads the same generated artifacts used by the
-workflow, so it can be deployed to Streamlit Community Cloud after the
-repository is connected.
-
-## Step 8: Automated CI/CD
-
-The repository includes three GitHub Actions workflows:
-
-- `tests.yml` runs the full test suite on every push and pull request.
-- `hourly-pipeline.yml` runs live ingestion, rebuilds the latest 90-day feature
-  window, uploads the feature groups, and stores run evidence every hour.
-- `daily-training.yml` rebuilds training data, finalizes the champion bundle,
-  validates the registry package, and stores training evidence every day.
-
-Configure `OPENWEATHER_API_KEY`, `AQICN_API_TOKEN`, and `HOPSWORKS_API_KEY` as
-repository secrets before enabling the scheduled workflows. `GROQ_API_KEY` is
-optional; add it when Groq model access is enabled for the account. Override the
-default with the `GROQ_MODEL` repository variable if needed.
-
-## Step 9: Agent log Feature Groups
-
-After running the forecast and agent workflow, validate the five audit streams:
-
-```powershell
-python scripts/upload_agent_logs.py --dry-run
-```
-
-Upload them to Hopsworks with the configured project credentials:
-
-```powershell
+python scripts/fetch_live_features.py
+python scripts/download_models.py
+python scripts/compute_recent_errors.py
+python scripts/run_agents.py --features data/processed/features_from_store.csv --training-features data/processed/training.csv --live-features data/processed/forecast_input.csv --recent-errors data/processed/recent_forecast_errors.json
+python scripts/build_dashboard_snapshot.py
 python scripts/upload_agent_logs.py
 ```
 
-This creates or upserts `lahore_forecast_ledger`, `lahore_agent_calls`,
-`lahore_alerts`, `lahore_drift_log`, and `lahore_failure_log` using `city` and
-`event_id` as the primary key and `timestamp_utc` as event time. The daily
-training workflow reads its training frame back from the
-`lahore_training_features` group, and the hourly workflow triggers an extra
-validation-gated training run when the Drift Agent requests it.
+For a first-ever registry bootstrap, omit the incumbent download. This submission's
+registry already exists. For offline training only, use the supplied `training.csv`:
+`python scripts/finalize_models.py --training-path data/processed/training.csv`.
 
+## Dashboard and tests
+
+```powershell
+python -m pip install -r requirements.txt
+streamlit run app.py
+python -m pytest -q
+```
+
+The dashboard fetches the latest public packet with a 60-second cache. The Refresh
+button clears the cache. A local packet is used only on a network failure, and a
+visible warning identifies stale forecasts. API credentials are not needed in Streamlit.
+
+## Automation
+
+- Hourly: live ingestion, feature upload/readback, registered-model download,
+  four agents, real champion SHAP, lossless audit upload and snapshot publication.
+- Daily: fresh ingestion, Feature Store training readback, all model families,
+  fresh validation and incumbent comparison, conditional registry promotion.
+- Drift: data shift >=3 baseline standard deviations or recent RMSE >=1.5x
+  validation RMSE opens a repository issue for the team and triggers extra training.
+- Push/PR: automated regression tests, including the real LangGraph execution path.
+
+Configure the four API secrets in GitHub Actions. Hourly/daily workflows serialize
+production access. GitHub scheduling can be delayed; freshness is visible on the app.
+Manual workflow dispatch is available for verification.
+
+## Interpretation
+
+This is an experimental forecast, not an official warning service. Performance is
+reported honestly, including negative R2 and statistical convergence limitations.
+See the final report for data provenance, alert policy, drift logic, model quality,
+Groq fallbacks, issues and fixes.

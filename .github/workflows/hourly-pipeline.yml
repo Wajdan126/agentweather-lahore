@@ -54,14 +54,16 @@ jobs:
           --recent-errors data/processed/recent_forecast_errors.json
       - name: Build dashboard packet and production SHAP explanations
         run: python scripts/build_dashboard_snapshot.py
+      - name: Verify submission packet contract
+        run: python scripts/verify_submission.py
       - name: Retrain and promote when drift is detected
         shell: bash
         run: |
           if python -c "import json,sys; sys.exit(not json.load(open('artifacts/agent_logs/run_summary.json'))['retrain_requested'])"; then
             echo "Drift detected; running an extra validation-gated training run."
             echo "::warning::AgentWeather drift detected. See drift log and retraining results."
-            gh issue list --state open --search '"AgentWeather drift detected" in:title' --json number --jq '.[0].number' > /tmp/drift_issue
-            if [ ! -s /tmp/drift_issue ]; then
+            issue_count=$(gh issue list --state open --search '"AgentWeather drift detected" in:title' --json number --jq length)
+            if [ "$issue_count" = "0" ]; then
               gh issue create --title "AgentWeather drift detected" --body "The Drift Agent requested retraining. Inspect this workflow's drift log and validation results: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             fi
             python scripts/download_models.py --output-dir artifacts/incumbent

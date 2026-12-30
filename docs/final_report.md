@@ -1,124 +1,243 @@
-# AgentWeather — Lahore Final Project Report
+# AgentWeather — Lahore: final project report
 
-## Executive summary
+## Purpose and deliverables
 
-AgentWeather is an end-to-end hourly forecasting system for Lahore, Pakistan.
-It collects weather and air-quality observations, aligns and imputes them,
-creates time-based features, trains several model families, generates a
-24-hour forecast, runs four LangGraph agents, and presents the result in a
-public Streamlit dashboard.
+AgentWeather forecasts Lahore's AQI, temperature, precipitation amount and
+probability, humidity, UV index, wind speed and wind direction for the next 24
+hourly timestamps. The city is Lahore, Pakistan (31.5204 N, 74.3587 E), timezone
+Asia/Karachi. Data are stored in UTC; the app labels local time explicitly.
 
 - Repository: https://github.com/Wajdan126/agentweather-lahore
 - Dashboard: https://agentweather-lahore-7gsfcdwn32dpmzayww5gr2.streamlit.app/
-- Forecast city: Lahore (`31.5204, 74.3587`, `Asia/Karachi`)
-- Forecast metrics: AQI, temperature, precipitation amount, precipitation
-  probability, humidity, UV index, wind speed, and wind direction
+- Requirement mapping: [compliance.md](compliance.md)
+- Automation evidence: https://github.com/Wajdan126/agentweather-lahore/actions
 
-## Data sources and preparation
+The portal submission is the repository URL only. These links and the full setup
+instructions are also in the repository README.
 
-Live ingestion uses OpenWeather for weather observations and AQICN station
-`A541198` (Ravi Road, Lahore) for air quality. The historical MVP backfill
-uses Open-Meteo archived forecast data and CAMS Global air-quality data because
-the free AQICN historical endpoint provides daily rather than hourly history.
-Every row is normalized to UTC and aligned to one hourly timestamp.
+## Data sources, provenance and fusion
 
-Missing values are handled in a documented order: time interpolation for short
-gaps (up to six hours), forward/backward filling where appropriate, the median
-for the same hour of day, and the overall metric median as the final fallback.
-The pipeline records provenance and the imputation strategy in its metadata.
-Time features include hour, day of week, month, cyclic hour encodings, and
-derived rolling/rate-of-change features. Targets are produced by shifting each
-metric 24 hours ahead; the newest 24 rows are retained for forecast-only use.
+OpenWeather provides live temperature, humidity, precipitation amount and wind.
+AQICN station A541198 provides the AQI and station metadata. Each normalized raw
+payload is retained with its source and collection timestamps in a separate
+Hopsworks raw-record group. AQICN pollutant subindices are not mislabelled as
+mass concentrations; supplemental CAMS concentration fields retain their units.
 
-## Training and evaluation
+Open-Meteo archived weather forecasts and CAMS Global air-quality estimates build
+the initial hourly historical dataset and supplement fields not supplied by the
+free live endpoints, particularly UV and rain probability. Archived forecasts
+and model estimates are not ground-truth station observations. Validation scores
+therefore assess this mixed-source project dataset, not independent official
+station forecast skill. This is a substantive limitation, not an undisclosed
+substitution. Free hourly station history is not available from the configured
+AQICN endpoint; a future station dataset would strengthen scientific validation.
 
-The training notebook evaluates a 24-hour seasonal-naive baseline, Ridge,
-Random Forest, SARIMAX, and multi-output LSTM models with a chronological
-train/validation split. Each metric is evaluated with RMSE, MAE, and R². The
-production bundle contains only the champion model for each metric and the
-shared feature scaler.
+Fusion uses one UTC hourly row, preserving the source hour rather than assigning
+all readings to the collection time. Retained OpenWeather/AQICN values overwrite
+their corresponding supplemental fields at the same hour. Other fields remain
+supplemental. Readings more than six hours from collection time are rejected and
+the source failure is recorded in collection status. The current-hour supplemental
+timeline is truncated before engineering, so no future observations enter features.
 
-| Metric | Champion | RMSE | MAE | R² |
-|---|---|---:|---:|---:|
-| AQI | Naive_24h | 31.463 | 24.222 | -0.545 |
-| Humidity (%) | Naive_24h | 9.546 | 6.525 | 0.459 |
-| Precipitation (mm) | SARIMAX | 0.185 | 0.061 | -0.012 |
-| Rain probability (%) | SARIMAX | 20.932 | 10.109 | -0.031 |
-| Temperature (°C) | Ridge | 1.485 | 1.103 | 0.752 |
-| UV index | Ridge | 0.361 | 0.145 | 0.911 |
-| Wind direction (°) | SARIMAX | 125.891 | 120.077 | -0.012 |
-| Wind speed (m/s) | SARIMAX | 0.572 | 0.461 | -0.047 |
+Current API records survive fresh runners through the published history cache
+and are also uploaded to Hopsworks. Features and daily training rows are read
+back from the Feature Store. The inference read checks that its latest timestamp
+matches the uploaded current-hour data; stale readback fails visibly.
 
-The naive baseline is retained where it outperformed the learned models. This
-avoids replacing a production model with a worse validation result.
+## Missing values and features
 
-## Agentic reasoning layer
+Imputation is causal: carry the last available value forward for up to six hours,
+then use expanding hour-of-day medians and expanding overall medians. No future
+row is used to fill an earlier gap. Leading gaps without a historical value cause
+validation failure instead of fabricated data. Missingness indicators are retained.
 
-One LangGraph contains four ordered nodes with shared state:
+Features include hour, weekday, month, day of year, cyclic calendar values,
+wind sine/cosine, rain occurrence, 1/3/6/24-hour lags, 3/6/24-hour rolling means,
+and 1/24-hour changes. Wind means and changes use circular angles. Historical EDA
+is generated before fitting and includes per-output statistics, missingness,
+correlations, time series and daily patterns. The dashboard publishes these
+historical views, not just statistics of its predictions.
 
-1. **Forecast Agent** loads the latest features and champion bundle, creates
-   the 24-hour forecast, and writes the forecast ledger.
-2. **Alert Agent** applies fixed hazard thresholds to all eight metrics and
-   writes audience-specific alerts for the general public, sensitive groups,
-   and outdoor workers.
-3. **Weather Report Agent** produces a news-style summary from the forecast
-   and alerts. It can call the configured Groq model when `GROQ_API_KEY` is configured;
-   a deterministic fallback is used if the key is absent or the call fails.
-4. **Drift Agent** checks live-feature drift against training distributions and
-   compares recent forecast error with normal validation error. It requests an
-   extra validation-gated training run when a threshold is crossed.
+Each supervised target is the corresponding series at t+24 hours. Complete
+labelled rows are used for training; the newest 24 rows remain inference-only.
+The same feature functions serve historical and live processing.
 
-The generated evidence contains four agent calls, 33 fixed-rule alerts, 192
-forecast-ledger rows, and zero drift events for the included snapshot. LLM
-calls are optional; prompts, responses, latency, status, and failed-call
-details are represented in the agent-call/failure logs. The report and alert
-nodes have deterministic fallbacks.
+## Training, fair evaluation and selection
 
-## Dashboard, explainability, and monitoring
+Every training run fits and evaluates seasonal-naive persistence, Ridge,
+Random Forest, SARIMAX and a 24-hour sequence LSTM. Random seeds are fixed.
+Predictor/target scalers are fitted on training rows only. LSTM early stopping
+uses an internal training-only tail; outer validation does not train its weights.
 
-The public Streamlit dashboard shows the hourly forecast table and chart,
-weather report, alerts, agent activity and latency, drift events, and model
-explanations. SHAP is used when available; otherwise the dashboard falls back
-to the reviewed Random Forest feature-importance table so the explanation tab
-remains usable in the lightweight deployment environment.
+The outer chronological holdout covers up to 168 labelled hours. A 24-hour purge
+separates training feature rows from validation feature rows so all training
+labels are available before the validation period. All families are evaluated
+on the same 24-hour target blocks and issue times. SARIMAX updates its state with
+observations available by each issue time, without fitting on future observations.
+Persistence uses the value exactly 24 hours before the target timestamp.
 
-Forecast, agent-call, alert, drift, and failure logs are prepared as five
-Hopsworks Feature Groups with `city` and `event_id` keys and `timestamp_utc`
-event time. The online audit schema limits long prompt/response strings to 100
-characters; complete values remain in the downloadable JSONL evidence.
+All outputs receive RMSE, MAE and R2. Wind errors use the shortest angular distance;
+wind R2 uses a circular center in its denominator. This angular score is identified
+explicitly rather than compared with old ordinary-degree scores.
 
-## Automation and reproducibility
+Per-output champions are chosen dynamically by fresh validation RMSE. The
+production bundle contains the artifacts needed by whichever family wins. Its
+training cutoff, feature schema, reference distribution, scores and evaluation
+protocol are recorded in the manifest. Holdout labels stay excluded from fitting,
+allowing a fair incumbent comparison on later runs.
 
-GitHub Actions runs tests on pushes and pull requests, schedules hourly
-ingestion/feature processing, and schedules daily training and artifact
-validation. The repository keeps the full training dependencies separate from
-the lightweight Streamlit dependencies, allowing the public dashboard to
-start quickly while CI retains the complete ML stack.
+Promotion evaluates the incumbent and candidate on identical matured windows
+after the incumbent training cutoff. It averages per-output RMSE ratios rather
+than averaging incompatible physical units. A ratio below 1 is required; otherwise
+the current model stays deployed. If no uncontaminated matured comparison window
+exists, training reports that condition instead of claiming a measured improvement.
+Model retrieval explicitly selects the highest registered promoted version.
 
-## Current integration status
+The corrected initial evaluation is in `reports/training/model_metrics.csv`,
+`best_models_by_metric.csv`, `validation_predictions.csv` and `evaluation_protocol.json`.
+The promotion comparison is in `promotion_comparison.csv`. On December 30 the
+candidate's mean per-output RMSE ratio was 0.893 on the 24-hour matured comparison
+window, and Hopsworks registered it as version 7. This narrow comparison is evidence
+of a measured gate, not a claim of universal improvement on every metric.
 
-The model-registry bundle and all agent-log groups pass validation, and the
-test suite passes locally (`16 passed`). Daily training now uploads the latest feature data,
-reads the training frame back from the Hopsworks Feature Store, and promotes a
-new registry version only when its mean validation RMSE improves on the
-current champion. The hourly workflow computes recent forecast errors, checks
-both data and model drift, and runs an extra training/promotion step when drift
-is detected. A Groq 403 response is recorded in the failure log and the
-deterministic weather-report fallback keeps the workflow operational.
+The original Kaggle notebook and executed notebook are retained as development
+history. Their original scores are superseded by the corrected evaluation above.
+The reproducible current implementation is `scripts/finalize_models.py` backed
+by `agentweather/evaluation.py`.
 
-## Issues, fixes, and agent performance
+## Model performance and limitations
 
-- AQICN does not provide the required free hourly historical history, so the
-  backfill uses Open-Meteo weather archives and CAMS Global air-quality data;
-  live observations still use OpenWeather and AQICN.
-- Hopsworks online string columns reject long LLM prompts and responses; the
-  online copy is bounded to 100 characters while the full local evidence is
-  preserved.
-- Alert quality is auditable through fixed thresholds, audience labels, and
-  alert counts in `alerts.json` and the `lahore_alerts` Feature Group.
-- Data drift uses a 3-standard-deviation threshold and model drift uses recent
-  absolute forecast error at 1.5 times the validation RMSE. Both events are
-  written with score, threshold, and action fields.
-- Groq calls record provider, model, prompt, response, latency, status, and
-  errors. Invalid or rate-limited calls fall back to the deterministic report.
+The corrected initial holdout selected SARIMAX for AQI, humidity, precipitation,
+rain probability, temperature and wind speed; Ridge for UV; persistence for wind
+direction. The saved tables, rather than an embedded stale table, are authoritative.
+For example the corrected temperature R2 was approximately 0.804 and UV R2 0.937.
+Precipitation and wind direction remained negative on that holdout. Such values
+are reported directly; a negative R2 means the prediction is worse than the
+evaluation's constant reference under that score.
 
+Some SARIMAX fits reach the bounded iteration count with convergence warnings.
+They remain visible in execution logs, and finite out-of-sample errors determine
+selection. More station observations, seasonal coverage, hyperparameter search,
+and longer prospective evaluation are needed for reliable operational use.
+Wind forecasting still predicts a scalar angle even though evaluation and features
+are circular; vector-component models are a useful future improvement.
+
+## Four-agent LangGraph and persistent state
+
+The runtime installs LangGraph and runs Forecast -> Alert -> Weather Report ->
+Drift as four nodes with one shared state. The Forecast node invokes a builder
+that loads current Feature Store history and the selected registered model,
+generates the forecast and writes the local forecast artifact. It then produces
+192 ledger rows: 24 timestamps times eight outputs.
+
+The Alert node applies fixed thresholds. The Weather Report node writes one
+news-style report daily and after a new hazard signature; successful same-day
+reports may be reused when the hazard set is unchanged. Failed provider calls
+use a deterministic report and are retried on subsequent runs. The Drift node
+logs feature and error checks and requests retraining when a threshold is crossed.
+
+The Forecast Ledger stores a JSON checkpoint on its final row, including prior
+run time, report, report date/provider status, alert signature, alerts, drift events
+and retraining decision. The next run restores it from Hopsworks. A committed
+checkpoint is a bootstrap/recovery cache, not a replacement for the ledger.
+
+## Alert policy and quality
+
+AQI >=150/200, temperature >=40 C or <=0 C, hourly precipitation >=25 mm,
+rain probability >=70%, humidity >=85%, UV >=8 and wind speed >=15 m/s trigger
+project rules. These are explicit screening rules, not official local warnings.
+Wind direction is forecast and evaluated; speed determines the wind hazard.
+Humidity advice must be interpreted with temperature rather than implying that
+all high-humidity weather is dangerous heat.
+
+Each alert has separate hazard-specific advice for the general public, sensitive
+groups and outdoor workers. AQI advice concerns exposure, UV advice concerns
+shade/protection, precipitation advice concerns flooding/slips, and wind advice
+concerns exposed work and loose objects. Audience advice is fixed and auditable;
+LLM text cannot change thresholds.
+
+Automated tests cover threshold boundaries across all hazard categories and
+check distinct audience advice. Alert counts are per forecast hour and rule, so
+several alerts may represent one prolonged event. This is functional rule testing;
+precision/recall against independent human-labelled hazard events is not yet
+available and is not claimed.
+
+## LLM integration and failures
+
+Groq uses `openai/gpt-oss-20b`, a completion allowance sufficient for its response,
+and low reasoning effort. Only the final report content is stored, not provider
+reasoning traces. Prompts contain forecast facts, the forecast window and fixed
+alert messages. Prompts, returned report/fallback, latency, model, provider status
+and errors are audited. Timeout, rate limit, invalid credentials, empty responses
+and malformed payloads have deterministic fallbacks.
+
+Earlier HTTP 403 and empty-completion failures remain in development evidence.
+The corrected direct report call succeeded on December 30. Runtime calls can
+still fail due to provider/account limits; this is why failure logging and fallback
+behaviour are part of the implementation.
+
+## Drift monitoring and notification
+
+Data drift compares common numeric live features with the registered model's
+training reference, using an absolute mean shift of three baseline standard
+deviations. This simple detector is auditable, but is not a comprehensive
+distribution test and can react to seasonal change. Constant features use an
+explicit denominator fallback.
+
+Model drift joins matured ledger predictions to observations by target timestamp,
+sorts them, takes the latest 24 matched results per metric, and compares recent
+RMSE with validation RMSE. Wind errors are circular in both places. A ratio >=1.5
+requests training. Missing history or failed monitoring is displayed as unavailable
+or insufficient history; it is not silently reported as no drift.
+
+Threshold crossings are logged with time, metric, drift type, score, threshold and
+action. The hourly workflow emits a warning, opens a repository issue for the team
+if one is not already open, and runs extra training from Feature Store data using
+the same measured promotion gate. Healthy runs leave the current model in place.
+
+## Logging, dashboard and automation
+
+Version-2 offline Hopsworks groups preserve the complete forecast ledger,
+agent-call log, alerts, drift events and failure log without 100-character
+truncation. Audit groups use city/event identifiers and event timestamps. Repeated
+identical logical records are deduplicated before upsert. Empty event streams do
+not fabricate failures or drift events. Complete local evidence is also retained
+as workflow artifacts.
+
+The public app reads one atomic packet from the repository with a 60-second cache
+and an explicit Refresh button. It labels the publication time, forecast origin,
+source status and stale-data condition. Forecast charts, report, activity, failed
+calls, drift/monitoring status, historical EDA, model metrics and explanations are
+available in separate tabs. No API secrets are exposed to Streamlit visitors.
+
+Every production output has a genuine SHAP explanation tied to its champion:
+Linear SHAP for Ridge, Tree SHAP for Random Forest, exact one-feature SHAP for
+persistence, and permutation SHAP for SARIMAX observation history or grouped LSTM
+time steps. Explanations target the 24-hour-ahead raw model output. Physical
+clipping/angle wrapping occur afterward and are labelled. The sum of the base
+value and contributions is exported; approximate permutation explanations use a
+fixed seed and a documented reference background.
+
+GitHub Actions provides hourly ingestion/inference, daily complete evaluation,
+drift-triggered training, and push/PR regression tests. A shared concurrency group
+serializes production workflows. Scheduling can be delayed by the hosting service;
+the dashboard's freshness indicator makes delays visible. The architecture runs
+on managed Hopsworks, GitHub Actions and Streamlit services with no always-on
+user-managed server.
+
+## Reproducibility and issues resolved
+
+- Live API values now enter feature engineering instead of only being printed.
+- Inference advances through the current hour and reads back from Hopsworks.
+- Daily training recalculates scores instead of reusing the Kaggle table.
+- All model families share forecast windows and a 24-hour purge.
+- Registry lookup selects the actual latest promoted version.
+- The graph restores checkpoint state and preserves model-error inputs.
+- Recent and validation errors both use RMSE; unavailable monitoring is explicit.
+- Full audit strings are stored offline instead of truncated for online columns.
+- SHAP explains actual champions instead of a non-deployed Random Forest fallback.
+- Separate audience guidance, drift notification and a fresh dashboard packet are implemented.
+
+Run `python -m pytest -q` for regression checks, then inspect the latest hourly
+and daily workflow evidence and the public app. Tests cannot guarantee marks or
+future API availability, but they exercise the corrected contracts and failure paths.

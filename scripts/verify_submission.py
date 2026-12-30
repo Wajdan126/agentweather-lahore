@@ -1,0 +1,29 @@
+"""Fail clearly if a published dashboard packet violates the submission contract."""
+import json
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+def verify(path='data/processed/dashboard_snapshot/dashboard_data.json'):
+    packet=json.loads(Path(path).read_text(encoding='utf-8'))
+    metrics={'aqi','temperature_c','precipitation_mm','precipitation_probability_pct','humidity_pct','uv_index','wind_speed_mps','wind_direction_deg'}
+    frame=pd.DataFrame(packet['forecast'])
+    assert len(frame)==24, 'Need exactly 24 forecast rows'
+    assert set(packet['champions'])==metrics
+    assert np.isfinite(frame[list(metrics)].to_numpy(float)).all()
+    times=pd.to_datetime(frame.forecast_for_utc,utc=True)
+    origin=pd.to_datetime(frame.issued_at_utc,utc=True)
+    assert origin.nunique()==1
+    assert times.tolist()==list(pd.date_range(origin.iloc[0]+pd.Timedelta(hours=1),periods=24,freq='h'))
+    assert (pd.Timestamp.now(tz='UTC')-origin.iloc[0]).total_seconds()<3*3600, 'Forecast is stale'
+    for metric in metrics:
+        explanation=packet['explanations'][metric]
+        assert explanation['method']=='SHAP'
+        assert explanation['model']==packet['champions'][metric]
+        value=explanation['base_value']+sum(r['shap_value'] for r in explanation['contributions'])
+        assert abs(value-explanation['raw_prediction'])<1e-5
+    assert {'Naive_24h','Ridge','RandomForest','SARIMAX','LSTM'}.issubset({r['model'] for r in packet['model_metrics']})
+    assert packet['protocol']['purge_hours']==24
+    assert packet['report'] and packet['eda']['history']
+    print(f'Submission packet passed: {len(frame)} hours, {len(metrics)} outputs, genuine champion SHAP and five model comparisons. Origin: {origin.iloc[0]}')
+if __name__=='__main__': verify()

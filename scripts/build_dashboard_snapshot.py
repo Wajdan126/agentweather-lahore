@@ -78,6 +78,8 @@ def main():
     for source,dest in [('artifacts/forecasts/next_24_hours.csv','forecast.csv'),
                         *[(f'artifacts/agent_logs/{n}',n) for n in ['agent_calls.jsonl','alerts.json','drift_log.jsonl','failure_log.jsonl','weather_report.txt']]]:
         shutil.copyfile(source,out/dest)
+        if dest=='weather_report.txt':
+            (out/dest).write_text('\n'.join(line.rstrip() for line in (out/dest).read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8')
     metrics=pd.read_csv('reports/training/model_metrics.csv')
     # Daily reports may be absent locally on a fresh hourly runner; use champion bundle scores.
     if (bundle/'model_metrics.csv').exists(): metrics=pd.read_csv(bundle/'model_metrics.csv')

@@ -4,7 +4,7 @@
       "name": "lahore_observations",
       "version": 1,
       "description": "Aligned and imputed hourly Lahore weather and air-quality observations.",
-      "rows": 2160,
+      "rows": 2162,
       "features": 30,
       "primary_key": [
         "city"
@@ -16,7 +16,7 @@
       "name": "lahore_engineered_features",
       "version": 1,
       "description": "Hourly Lahore time, lag, rolling, change, and missingness features.",
-      "rows": 2136,
+      "rows": 2138,
       "features": 113,
       "primary_key": [
         "city"
@@ -28,7 +28,7 @@
       "name": "lahore_training_features",
       "version": 1,
       "description": "Model-ready Lahore features with 24-hour-ahead labels.",
-      "rows": 2112,
+      "rows": 2114,
       "features": 121,
       "primary_key": [
         "city"

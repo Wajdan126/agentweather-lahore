@@ -4,8 +4,8 @@
   "longitude": 74.3587,
   "timezone": "Asia/Karachi",
   "period": {
-    "start": "2026-09-23",
-    "end": "2026-12-21"
+    "start": "2026-10-01",
+    "end": "2026-12-30"
   },
   "frequency": "hourly",
   "live_sources": [
@@ -20,9 +20,9 @@
   "imputation": "Linear interpolation for gaps up to 6 hours, then hour-of-day median, then overall median. Missingness flags are retained.",
   "target_definition": "Each target is the observed metric 24 hours ahead.",
   "rows": {
-    "raw": 2160,
-    "featured": 2160,
-    "training": 2112,
+    "raw": 2184,
+    "featured": 2184,
+    "training": 2136,
     "forecast_input": 24
   }
 }

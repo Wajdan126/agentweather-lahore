@@ -2,36 +2,36 @@
   "feature_groups": [
     {
       "name": "lahore_forecast_ledger",
-      "rows": 192,
-      "features": 6,
+      "rows": 385,
+      "features": 7,
       "primary_key": [
         "city",
         "event_id"
       ],
       "event_time": "timestamp_utc",
-      "online_enabled": true
+      "online_enabled": false
     },
     {
       "name": "lahore_agent_calls",
-      "rows": 4,
-      "features": 9,
+      "rows": 12,
+      "features": 12,
       "primary_key": [
         "city",
         "event_id"
       ],
       "event_time": "timestamp_utc",
-      "online_enabled": true
+      "online_enabled": false
     },
     {
       "name": "lahore_alerts",
-      "rows": 33,
-      "features": 9,
+      "rows": 50,
+      "features": 12,
       "primary_key": [
         "city",
         "event_id"
       ],
       "event_time": "timestamp_utc",
-      "online_enabled": true
+      "online_enabled": false
     },
     {
       "name": "lahore_drift_log",
@@ -42,7 +42,18 @@
         "event_id"
       ],
       "event_time": "timestamp_utc",
-      "online_enabled": true
+      "online_enabled": false
+    },
+    {
+      "name": "lahore_failure_log",
+      "rows": 1,
+      "features": 10,
+      "primary_key": [
+        "city",
+        "event_id"
+      ],
+      "event_time": "timestamp_utc",
+      "online_enabled": false
     }
   ]
 }
