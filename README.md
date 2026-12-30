@@ -2,6 +2,12 @@
 
 AgentWeather is an end-to-end weather and air-quality forecasting project for Lahore, Pakistan.
 
+## Submission links
+
+- Public dashboard: <https://agentweather-lahore-7gsfcdwn32dpmzayww5gr2.streamlit.app/>
+- Final report: [docs/final_report.md](docs/final_report.md)
+- GitHub repository: <https://github.com/Wajdan126/agentweather-lahore>
+
 ## Project location
 
 - City: Lahore
