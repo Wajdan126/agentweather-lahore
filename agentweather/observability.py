@@ -129,8 +129,7 @@ def prepare_log_groups(log_dir: str | Path = "artifacts/agent_logs") -> list[Log
             frame[column] = frame[column].map(_serialize_optional).astype(str)
         for column in NUMERIC_LOG_COLUMNS.intersection(frame.columns):
             frame[column] = pd.to_numeric(frame[column], errors="coerce").astype("float64")
-        if frame[["city", "event_id"]].duplicated().any():
-            raise ValueError(f"{kind} contains duplicate event IDs")
+        frame=frame.drop_duplicates(['city','event_id'],keep='last').reset_index(drop=True)
         groups.append(LogGroupUpload(spec["group"], frame, descriptions[kind]))
     return groups
 

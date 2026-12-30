@@ -18,6 +18,8 @@ from agentweather.config import load_dotenv
 
 
 def main() -> int:
+    if hasattr(sys.stdout,'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     load_dotenv()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--forecast", type=Path, default=Path("artifacts/forecasts/next_24_hours.csv"))
