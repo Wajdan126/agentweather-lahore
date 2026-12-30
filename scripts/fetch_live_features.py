@@ -17,13 +17,16 @@ if frame.timestamp_utc.max()!=pd.Timestamp(expected):
 print(f'Read {len(frame)} rows from Hopsworks through {frame.timestamp_utc.max()}')
 import json
 try:
-    ledger=store.get_feature_group(name='lahore_forecast_ledger',version=2).select_all().read()
-    saved=ledger.loc[ledger.state_snapshot.fillna('').ne('')].sort_values('issued_at_utc')
+    ledger_group=store.get_feature_group(name='lahore_forecast_ledger',version=2)
+    ledger=ledger_group.select_all().read() if ledger_group is not None else pd.DataFrame()
+    saved=ledger.loc[ledger.state_snapshot.fillna('').ne('')].sort_values('issued_at_utc') if not ledger.empty else pd.DataFrame()
     if not saved.empty:
         # The ledger is authoritative; the committed checkpoint is a bootstrap cache.
         state=json.loads(saved.state_snapshot.iloc[-1])
         Path('data/processed/dashboard_snapshot/state.json').write_text(json.dumps(state,indent=2),encoding='utf-8')
         print('Restored prior graph state from Hopsworks Forecast Ledger')
+    else:
+        print('Forecast Ledger v2 will be initialized by this run')
 except Exception as exc:
     message=str(exc).lower()
     if any(word in message for word in ['not found','does not exist','could not find']):
