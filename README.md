@@ -134,7 +134,8 @@ validation RMSE. A new ledger needs 24 hours to mature; this is labelled
 `insufficient_history`, while data-drift checks remain active.
 
 Configure the four API secrets in GitHub Actions. Hourly/daily workflows serialize
-production access. GitHub scheduling can be delayed or dropped during high load;
+production access with `queue: max`, so recovery ticks do not replace a pending
+daily training run. GitHub scheduling can be delayed or dropped during high load;
 the recovery tick reduces missed updates but cannot provide an exact-time SLA.
 See [GitHub's schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 Freshness and the latest station reading are visible on the app.

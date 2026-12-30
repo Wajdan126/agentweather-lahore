@@ -235,7 +235,8 @@ fixed seed and a documented reference background.
 
 GitHub Actions provides hourly ingestion/inference, daily complete evaluation,
 drift-triggered training, and push/PR regression tests. A shared concurrency group
-serializes production workflows. The primary tick is minute 17 of each hour and a
+serializes production workflows with a multi-run queue, preserving pending daily
+training when recovery ticks arrive. The primary tick is minute 17 of each hour and a
 minute-47 recovery tick reruns stale work, skipping publications less than 60 minutes
 old. Daily training is scheduled at 00:43 UTC. Scheduling can be delayed or dropped
 by the hosting service, so these free services provide no exact-time SLA;

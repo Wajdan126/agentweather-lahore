@@ -6,6 +6,11 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: agentweather-production
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   upload:
     runs-on: ubuntu-latest
