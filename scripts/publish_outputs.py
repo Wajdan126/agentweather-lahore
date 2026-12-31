@@ -16,7 +16,7 @@ def main():
     paths=[p for p in (root/'data/processed/dashboard_snapshot').glob('*') if p.is_file()]
     if (root/'docs/feature_store_verification.json').exists():
         paths.append(root/'docs/feature_store_verification.json')
-    for name in ('hopsworks_manifest.json','agent_logs_manifest.json'):
+    for name in ('hopsworks_manifest.json','agent_logs_manifest.json','backfill_metadata.json'):
         if (root/'data/processed'/name).exists():
             paths.append(root/'data/processed'/name)
     if args.training:
@@ -24,6 +24,8 @@ def main():
         paths += [root/'data/processed/dashboard_snapshot/live_history.json',root/'data/processed/dashboard_snapshot/data_status.json']
         if (root/'data/processed/hopsworks_manifest.json').exists():
             paths.append(root/'data/processed/hopsworks_manifest.json')
+        if (root/'data/processed/backfill_metadata.json').exists():
+            paths.append(root/'data/processed/backfill_metadata.json')
     git('fetch','origin','main')
     # Worktrees share checkout's scoped GitHub credential configuration.
     with tempfile.TemporaryDirectory(prefix='agentweather-publish-') as tmp:

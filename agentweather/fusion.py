@@ -7,6 +7,18 @@ LIVE_MAPPING = {'temperature_c':'temperature_c', 'humidity_pct':'humidity_pct',
                 'precipitation_mm_1h':'precipitation_mm', 'aqi':'aqi'}
 
 
+def merge_source_history(*collections):
+    """Preserve all source hours and the most recently collected version of each hour."""
+    merged={}
+    for rows in collections:
+        for row in rows:
+            key=(row['source'],pd.Timestamp(row['timestamp_utc']).isoformat())
+            previous=merged.get(key)
+            if previous is None or pd.Timestamp(row['collected_at_utc'])>=pd.Timestamp(previous['collected_at_utc']):
+                merged[key]=row
+    return sorted(merged.values(),key=lambda row:(pd.Timestamp(row['timestamp_utc']),row['source']))
+
+
 def fuse_live_readings(supplemental, history, *, max_carry_hours=6):
     frame = supplemental.copy()
     frame['timestamp_utc'] = pd.to_datetime(frame.timestamp_utc, utc=True)

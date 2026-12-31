@@ -173,8 +173,8 @@ def run_backfill(
             "Open-Meteo Air Quality API (CAMS Global)",
         ],
         "historical_source_reason": (
-            "AQICN free historical downloads are daily; hourly raw history requires "
-            "a separate data-platform request. Open-Meteo is used for the MVP backfill."
+            "The configured AQICN feed supplies current readings, not the hourly station "
+            "history needed here. Open-Meteo/CAMS model estimates supply the initial backfill."
         ),
         "imputation": (
             "Past-only forward fill for gaps up to 6 hours, then expanding hour-of-day median, "

@@ -8,9 +8,10 @@ from agentweather import forecast
 from agentweather.model_training import EXPECTED_CHAMPIONS, TARGET_MAP
 
 
-def test_forecast_aligns_next_day_and_updates_sarimax(tmp_path, monkeypatch):
+@pytest.mark.parametrize('timestamp_unit',['ns','us'])
+def test_forecast_aligns_next_day_and_updates_sarimax(tmp_path, monkeypatch, timestamp_unit):
     start = pd.Timestamp("2026-12-21T00:00:00Z")
-    features = pd.DataFrame({"timestamp_utc": pd.date_range(start, periods=25, freq="h")})
+    features = pd.DataFrame({"timestamp_utc": pd.date_range(start, periods=25, freq="h").as_unit(timestamp_unit)})
     for metric in TARGET_MAP:
         features[metric] = np.arange(len(features), dtype=float)
 

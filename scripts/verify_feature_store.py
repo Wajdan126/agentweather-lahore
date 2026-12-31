@@ -7,13 +7,15 @@ import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from agentweather.hopsworks_store import HopsworksConfig, _login, FEATURE_GROUP_VERSION
 from agentweather.observability import prepare_log_groups
+from agentweather.provenance import code_revision
 
 
 def main():
     project = _login(HopsworksConfig.from_env())
     try:
         store = project.get_feature_store()
-        evidence = {'verified_at_utc':pd.Timestamp.now(tz='UTC').isoformat(), 'workflow_run_id':os.getenv('GITHUB_RUN_ID'), 'groups':{}}
+        evidence = {'verified_at_utc':pd.Timestamp.now(tz='UTC').isoformat(), 'workflow_run_id':os.getenv('GITHUB_RUN_ID'),
+                    'code_revision':code_revision(),'groups':{}}
         for expected in prepare_log_groups():
             version = 3 if expected.name == 'lahore_forecast_ledger' else 2
             if expected.frame.empty:

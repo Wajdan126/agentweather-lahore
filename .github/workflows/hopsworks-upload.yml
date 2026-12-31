@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -34,6 +36,9 @@ jobs:
 
       - name: Install project dependencies
         run: python -m pip install -r ci/requirements-full.txt
+
+      - name: Restore durable source readings
+        run: python scripts/retry_command.py -- python scripts/restore_source_history.py
 
       - name: Refresh coherent live and historical feature frames
         run: python scripts/refresh_live_features.py

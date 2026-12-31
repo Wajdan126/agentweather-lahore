@@ -30,7 +30,8 @@ def forecast_next_day(features: pd.DataFrame, bundle_dir: str | Path) -> pd.Data
     required = [*manifest["feature_columns"], "timestamp_utc"]
     if missing := set(required) - set(features.columns):
         raise ValueError(f"Missing inference columns: {sorted(missing)}")
-    history = features.set_index(pd.to_datetime(features["timestamp_utc"], utc=True)).sort_index()
+    stamps=pd.to_datetime(features['timestamp_utc'],utc=True).astype('datetime64[ns, UTC]')
+    history = features.set_index(stamps).sort_index()
     if history.empty or history.index.hasnans or history.index.has_duplicates:
         raise ValueError("Provide unique, valid hourly feature timestamps")
     as_of = history.index[-1]

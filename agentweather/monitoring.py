@@ -19,9 +19,9 @@ def recent_forecast_errors(ledger: pd.DataFrame, observations: pd.DataFrame,
         return {}, status
     records = ledger.copy()
     for col in ('timestamp_utc', 'issued_at_utc', 'recorded_at_utc'):
-        records[col] = pd.to_datetime(records[col], utc=True, errors='coerce')
+        records[col] = pd.to_datetime(records[col], utc=True, errors='coerce').astype('datetime64[ns, UTC]')
     observed = observations.copy()
-    observed['timestamp_utc'] = pd.to_datetime(observed.timestamp_utc, utc=True, errors='coerce')
+    observed['timestamp_utc'] = pd.to_datetime(observed.timestamp_utc, utc=True, errors='coerce').astype('datetime64[ns, UTC]')
     observed = observed.sort_values('timestamp_utc').drop_duplicates('timestamp_utc', keep='last')
     now = pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now)
     now = now.tz_localize('UTC') if now.tzinfo is None else now.tz_convert('UTC')

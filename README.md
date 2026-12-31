@@ -26,6 +26,8 @@ with the Lahore timezone. The dashboard exposes publication and observation time
    retains source timestamps and payloads, and merges those readings into a
    90-day hourly history. A station reading takes priority from its source hour,
    carries forward for at most six hours, and is superseded by a newer reading.
+   Before collection, the pipeline restores source records from Hopsworks and
+   merges them with the cache, retaining readings from failed/unpublished runs.
 2. Open-Meteo archived forecasts and CAMS model estimates supplement history,
    gaps, UV, rain probability and pollutant concentrations. They are explicitly
    distinguished from measured station observations. No paid historical API is needed.
@@ -152,6 +154,9 @@ daily training run. GitHub scheduling can be delayed or dropped during high load
 the recovery tick reduces missed updates but cannot provide an exact-time SLA.
 See [GitHub's schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 Freshness and the latest station reading are visible on the app.
+Production jobs check out current `main` when they start, so queued runs use the
+latest published cache. The actual code revision is recorded in data status and
+Feature Store verification evidence.
 Manual workflow dispatch is available for verification.
 
 ## Interpretation

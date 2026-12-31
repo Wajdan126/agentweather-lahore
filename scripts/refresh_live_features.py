@@ -12,6 +12,7 @@ from agentweather.config import Settings
 from agentweather.ingestion import fetch_openweather, fetch_aqicn, IngestionError
 from agentweather.features import engineer_features, impute_hourly, split_training_and_forecast
 from agentweather.fusion import fuse_live_readings
+from agentweather.provenance import code_revision
 
 def main():
     now = pd.Timestamp.now(tz="UTC").floor("h")
@@ -62,7 +63,13 @@ def main():
     train.to_csv(artifacts.training_path, index=False)
     inference.to_csv(artifacts.forecast_path, index=False)
     featured.to_csv("data/processed/latest_features.csv", index=False)
+    metadata=json.loads(artifacts.metadata_path.read_text(encoding='utf-8'))
+    metadata['rows']={'raw':len(frame),'featured':len(featured),'training':len(train),'forecast_input':len(inference)}
+    metadata['data_cutoff_utc']=now.isoformat()
+    metadata['live_source_carry_hours']=6
+    artifacts.metadata_path.write_text(json.dumps(metadata,indent=2),encoding='utf-8')
     status.update({"latest_observation_utc": now.isoformat(), "live_records":len(history),
+                   "code_revision":code_revision(),
                    "priority":"Recent OpenWeather/AQICN readings carry forward causally for at most 6 hours; then supplemental estimates",
                    "station_carry_forward_hours":6,
                    "latest_source_times":{source:max((r['timestamp_utc'] for r in history if r['source']==source),default=None) for source in ('openweather','aqicn')},

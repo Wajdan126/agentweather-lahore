@@ -1,7 +1,16 @@
 """Stable identity of the exact registered bundle used by inference."""
 import hashlib
 import json
+import subprocess
 from pathlib import Path
+
+
+def code_revision():
+    try:
+        return subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[1],
+                                       text=True,stderr=subprocess.DEVNULL).strip()
+    except (OSError,subprocess.CalledProcessError):
+        return 'unknown'
 
 
 def bundle_identity(bundle_dir):

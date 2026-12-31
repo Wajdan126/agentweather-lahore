@@ -51,6 +51,11 @@ were stored as Delta despite later creation options requesting Hudi; those legac
 groups are preserved. Using new versions performs a real storage migration and
 avoids the Delta client adapter that produced HDFS connection resets/stalled writes.
 Source-payload Hudi v1 and audit/ledger groups retain their own versions.
+At job start, persisted source records are merged with the repository cache;
+newer collection times win per source hour. Thus a failure after raw-record
+storage does not lose those readings on the next run. Queued production jobs
+check out current main, and record its actual code revision, rather than using a
+potentially older cache captured when the workflow was dispatched.
 
 ## Missing values and features
 
@@ -206,6 +211,9 @@ new version is deployed. Legacy rows without model identity are excluded rather
 than guessed. Wind errors are circular in both places. A ratio >=1.5
 requests training. Missing history or failed monitoring is displayed as unavailable
 or insufficient history; it is not silently reported as no drift.
+Hopsworks Arrow timestamps and CSV timestamps are normalized to UTC nanoseconds
+before checking consecutive hours and matched horizons. Both microsecond and
+nanosecond input representations have regression coverage.
 
 Threshold crossings are logged with time, metric, drift type, score, threshold and
 action. The hourly workflow emits a warning, opens a repository issue for the team

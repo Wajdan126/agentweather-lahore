@@ -83,6 +83,17 @@ def test_source_priority_carries_recent_station_causally_and_expires():
     assert updated.aqi.iloc[3:].eq(200.).all()
 
 
+def test_durable_history_recovers_failed_runs_without_replacing_newer_readings():
+    from agentweather.fusion import merge_source_history
+    old={'source':'aqicn','timestamp_utc':'2026-12-30T23:00Z','collected_at_utc':'2026-12-31T00:00Z','payload':{'aqi':329.}}
+    newer={**old,'collected_at_utc':'2026-12-31T00:20Z','payload':{'aqi':445.}}
+    missing={**old,'timestamp_utc':'2026-12-30T22:00Z'}
+    merged=merge_source_history([old],[missing,newer])
+    assert len(merged)==2
+    assert merged[-1]['payload']['aqi']==445.
+    assert merge_source_history([newer],[old])[-1]['payload']['aqi']==445.
+
+
 def batch(issue, model='bundle-a', run='run-a', prediction=12, baseline=2):
     stamp = pd.Timestamp(issue)
     return pd.DataFrame([{'timestamp_utc':stamp+pd.Timedelta(hours=h),'issued_at_utc':stamp,
@@ -91,11 +102,15 @@ def batch(issue, model='bundle-a', run='run-a', prediction=12, baseline=2):
         for h in range(1,25)])
 
 
-def test_monitoring_uses_complete_single_model_run_and_own_baseline():
+@pytest.mark.parametrize('timestamp_unit',['ns','us'])
+def test_monitoring_uses_complete_single_model_run_and_own_baseline(timestamp_unit):
     complete = batch('2026-12-29T00:00Z')
     incomplete = batch('2026-12-29T01:00Z',model='bundle-b',run='run-b',prediction=999,baseline=100).iloc[:23]
     ledger = pd.concat([complete,complete,incomplete], ignore_index=True)
     obs = pd.DataFrame({'timestamp_utc':pd.date_range('2026-12-29T01:00Z',periods=25,freq='h'), 'aqi':10.})
+    for col in ('timestamp_utc','issued_at_utc','recorded_at_utc'):
+        ledger[col]=ledger[col].astype(f'datetime64[{timestamp_unit}, UTC]')
+    obs['timestamp_utc']=obs.timestamp_utc.astype(f'datetime64[{timestamp_unit}, UTC]')
     errors, status = recent_forecast_errors(ledger,obs,now='2026-12-30T02:00Z')
     assert errors == {'aqi':2.}
     details = status['per_metric']['aqi']
