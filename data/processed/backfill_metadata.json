@@ -8,6 +8,11 @@
     "end": "2026-12-31"
   },
   "frequency": "hourly",
+  "historical_refresh": {
+    "fetched_start": "2026-12-29",
+    "cached_prefix_rows": 2112,
+    "cache_source": "Hopsworks persisted observations"
+  },
   "live_sources": [
     "OpenWeather",
     "AQICN station A541198"
@@ -20,11 +25,11 @@
   "imputation": "Past-only forward fill for gaps up to 6 hours, then expanding hour-of-day median, then expanding overall median. Missingness flags are retained.",
   "target_definition": "Each target is the observed metric 24 hours ahead.",
   "rows": {
-    "raw": 2173,
-    "featured": 2173,
-    "training": 2125,
+    "raw": 2179,
+    "featured": 2179,
+    "training": 2131,
     "forecast_input": 24
   },
-  "data_cutoff_utc": "2026-12-31T12:00:00+00:00",
+  "data_cutoff_utc": "2026-12-31T18:00:00+00:00",
   "live_source_carry_hours": 6
 }

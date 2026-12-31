@@ -113,10 +113,10 @@
     "wind_direction_deg_change_1h",
     "wind_direction_deg_change_24h"
   ],
-  "training_rows": 1933,
+  "training_rows": 1939,
   "validation_rows": 168,
   "purge_hours": 24,
-  "training_label_end_utc": "2026-12-23T12:00:00+00:00",
-  "first_validation_feature_utc": "2026-12-23T13:00:00+00:00",
-  "evaluated_at_utc": "2026-12-31T12:40:50.376667+00:00"
+  "training_label_end_utc": "2026-12-23T18:00:00+00:00",
+  "first_validation_feature_utc": "2026-12-23T19:00:00+00:00",
+  "evaluated_at_utc": "2026-12-31T18:16:41.425979+00:00"
 }
