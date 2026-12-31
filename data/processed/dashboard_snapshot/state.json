@@ -1,7 +1,7 @@
 {
-  "report": "**Lahore Weather Report (UTC 2026\u201112\u201131 03:00\u202f\u2013\u202f2027\u201101\u201101 02:00)**\nThe forecast calls for temperatures ranging from 7.9\u202f\u00b0C to 15.4\u202f\u00b0C, with a peak rain probability of only 3\u202f% and no precipitation expected. UV exposure will peak at an index of 3.2. Air quality is hazardous throughout the period, with AQI values between 432 and 462, prompting repeated hazardous alerts for all residents. Humidity will vary from 52\u202f% to 88\u202f%, and wind speeds will not exceed 1.9\u202fm\u202fs\u207b\u00b9, blowing from a final\u2011hour direction of 220\u00b0.",
+  "report": "**Lahore Weather Report (2026\u201112\u201131 04:00\u202fUTC \u2013 2027\u201101\u201101 03:00\u202fUTC)**\nTemperatures will range from 8.0\u202f\u00b0C to 15.4\u202f\u00b0C, with a maximum rain probability of 3\u202f% and no precipitation expected. The UV index will peak at 3.2. Air quality will remain hazardous throughout the period, with AQI values between 382 and 414. Wind speeds will stay light, peaking at 1.4\u202fm\u202fs\u207b\u00b9 from the west (270\u00b0).",
   "report_date": "2026-12-31",
-  "report_signature": "e45917ca9eccd0544e0b2e8ca7aefb988a6d65918b63f35009f04615664cdc3d",
+  "report_signature": "705270a67610fbea00c6995f052e5c1340e36a12d01115f8c20ea4abb060b994",
   "report_provider_status": "success",
   "alert_signature": [
     [
@@ -15,27 +15,11 @@
   ],
   "alerts": [
     {
-      "timestamp_utc": "2026-12-31T03:00:00+00:00",
-      "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 449.3400019263381,
-      "audiences": [
-        "general_public",
-        "sensitive_groups",
-        "outdoor_workers"
-      ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-    },
-    {
       "timestamp_utc": "2026-12-31T04:00:00+00:00",
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 448.6816754282391,
+      "value": 397.4717022035609,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -51,7 +35,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 448.0250162721074,
+      "value": 396.94474242570345,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -67,7 +51,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 440.5496427180438,
+      "value": 389.598739760605,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -83,7 +67,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 439.8963055879229,
+      "value": 389.0744458621042,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -99,7 +83,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 439.24462316320887,
+      "value": 388.5514798415222,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -115,7 +99,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 438.59459125303323,
+      "value": 388.0298383357458,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -131,7 +115,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 437.9462056771417,
+      "value": 387.5095179901794,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -147,7 +131,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 437.2994622658673,
+      "value": 386.99051545872373,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -163,7 +147,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 436.65435686010363,
+      "value": 386.472827403754,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -179,7 +163,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 434.5493758433438,
+      "value": 384.49494102816465,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -195,7 +179,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 433.90753401339055,
+      "value": 383.9798719470843,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -211,7 +195,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 433.1455253190634,
+      "value": 383.3443149245883,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -227,7 +211,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 432.50693055455343,
+      "value": 382.83185156805877,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -243,7 +227,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 431.74816070183465,
+      "value": 382.1988936706012,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -259,7 +243,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 449.50345738076504,
+      "value": 400.0796836611508,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -275,7 +259,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 448.86970244007847,
+      "value": 399.57110419546945,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -291,7 +275,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 448.23755260903386,
+      "value": 399.0638128078,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -307,7 +291,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 447.60700382237377,
+      "value": 398.55780623583036,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -323,7 +307,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 448.80493886005456,
+      "value": 399.87996806042855,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -339,7 +323,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 462.3055048642466,
+      "value": 413.504446222648,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -355,7 +339,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 450.47482900119724,
+      "value": 401.7973686855961,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -371,7 +355,7 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 461.66451214416645,
+      "value": 413.1103371173743,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -387,7 +371,7 @@
       "metric": "humidity_pct",
       "severity": "high",
       "threshold": 85.0,
-      "value": 88.21918774711041,
+      "value": 88.07828221628701,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -403,7 +387,23 @@
       "metric": "aqi",
       "severity": "hazardous",
       "threshold": 301.0,
-      "value": 461.041907960019,
+      "value": 412.61070597767593,
+      "audiences": [
+        "general_public",
+        "sensitive_groups",
+        "outdoor_workers"
+      ],
+      "message": "AQI is hazardous for everyone",
+      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
+      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
+      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+    },
+    {
+      "timestamp_utc": "2027-01-01T03:00:00+00:00",
+      "metric": "aqi",
+      "severity": "hazardous",
+      "threshold": 301.0,
+      "value": 405.7791325582039,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -415,75 +415,66 @@
       "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
     }
   ],
-  "drift_events": [
-    {
-      "timestamp_utc": "2026-12-31T02:19:49.818570+00:00",
-      "metric": "aqi_change_1h",
-      "drift_type": "data",
-      "score": 3.0044356463621247,
-      "threshold": 3.0,
-      "action_taken": "request_training"
-    }
-  ],
+  "drift_events": [],
   "drift_checks": [
     {
       "metric": "aqi",
       "type": "data",
-      "score": 1.5843582735134956,
+      "score": 1.7386794530485647,
       "threshold": 3.0
     },
     {
       "metric": "aqi_change_1h",
       "type": "data",
-      "score": 3.0044356463621247,
+      "score": 2.279475288423684,
       "threshold": 3.0
     },
     {
       "metric": "aqi_change_24h",
       "type": "data",
-      "score": 1.7159744616643176,
+      "score": 1.8959388524791119,
       "threshold": 3.0
     },
     {
       "metric": "aqi_lag_1h",
       "type": "data",
-      "score": 1.3821532700756824,
+      "score": 1.5850136016398975,
       "threshold": 3.0
     },
     {
       "metric": "aqi_lag_24h",
       "type": "data",
-      "score": 0.40694281754887546,
+      "score": 0.4377885663255584,
       "threshold": 3.0
     },
     {
       "metric": "aqi_lag_3h",
       "type": "data",
-      "score": 1.1281030575738609,
+      "score": 1.209468890907265,
       "threshold": 3.0
     },
     {
       "metric": "aqi_lag_6h",
       "type": "data",
-      "score": 0.7411837172566959,
+      "score": 0.8711740485452362,
       "threshold": 3.0
     },
     {
       "metric": "aqi_rolling_mean_24h",
       "type": "data",
-      "score": 0.6729968393649569,
+      "score": 0.7289962703743779,
       "threshold": 3.0
     },
     {
       "metric": "aqi_rolling_mean_3h",
       "type": "data",
-      "score": 1.394078281181027,
+      "score": 1.570709747581361,
       "threshold": 3.0
     },
     {
       "metric": "aqi_rolling_mean_6h",
       "type": "data",
-      "score": 1.2037345822838321,
+      "score": 1.3489190322569111,
       "threshold": 3.0
     },
     {
@@ -495,7 +486,7 @@
     {
       "metric": "carbon_monoxide_ug_m3",
       "type": "data",
-      "score": 0.20704289468846684,
+      "score": 0.16491092529784745,
       "threshold": 3.0
     },
     {
@@ -507,25 +498,25 @@
     {
       "metric": "day_of_week",
       "type": "data",
-      "score": 0.4416098955157378,
+      "score": 0.42109297567623744,
       "threshold": 3.0
     },
     {
       "metric": "day_of_year",
       "type": "data",
-      "score": 2.0995634391639797,
+      "score": 2.101364891714935,
       "threshold": 3.0
     },
     {
       "metric": "day_of_year_cos",
       "type": "data",
-      "score": 1.3604063446371497,
+      "score": 1.3604382640225476,
       "threshold": 3.0
     },
     {
       "metric": "day_of_year_sin",
       "type": "data",
-      "score": 2.6607239484834198,
+      "score": 2.663541806365668,
       "threshold": 3.0
     },
     {
@@ -561,7 +552,7 @@
     {
       "metric": "humidity_pct_change_24h",
       "type": "data",
-      "score": 0.3800632298689959,
+      "score": 0.32981262200077144,
       "threshold": 3.0
     },
     {
@@ -573,13 +564,13 @@
     {
       "metric": "humidity_pct_lag_24h",
       "type": "data",
-      "score": 0.07853959395930879,
+      "score": 0.10298760116544112,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_lag_3h",
       "type": "data",
-      "score": 0.30732610745028643,
+      "score": 0.2800888712038971,
       "threshold": 3.0
     },
     {
@@ -591,19 +582,19 @@
     {
       "metric": "humidity_pct_rolling_mean_24h",
       "type": "data",
-      "score": 0.2951768348281564,
+      "score": 0.3087940021256141,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_rolling_mean_3h",
       "type": "data",
-      "score": 0.28339501474800144,
+      "score": 0.2778227385377726,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_rolling_mean_6h",
       "type": "data",
-      "score": 0.32607509569231435,
+      "score": 0.31855705230143433,
       "threshold": 3.0
     },
     {
@@ -621,7 +612,7 @@
     {
       "metric": "nitrogen_dioxide_ug_m3",
       "type": "data",
-      "score": 0.42244649013156077,
+      "score": 0.4108472324761537,
       "threshold": 3.0
     },
     {
@@ -633,7 +624,7 @@
     {
       "metric": "ozone_ug_m3",
       "type": "data",
-      "score": 0.18633733223048593,
+      "score": 0.19592948969961838,
       "threshold": 3.0
     },
     {
@@ -645,7 +636,7 @@
     {
       "metric": "pm10_ug_m3",
       "type": "data",
-      "score": 0.6566428555087789,
+      "score": 0.6435096208064399,
       "threshold": 3.0
     },
     {
@@ -657,7 +648,7 @@
     {
       "metric": "pm25_ug_m3",
       "type": "data",
-      "score": 0.49976637160581905,
+      "score": 0.4872577761279618,
       "threshold": 3.0
     },
     {
@@ -807,7 +798,7 @@
     {
       "metric": "sulphur_dioxide_ug_m3",
       "type": "data",
-      "score": 0.4224201784201812,
+      "score": 0.41520915209522247,
       "threshold": 3.0
     },
     {
@@ -819,7 +810,7 @@
     {
       "metric": "temperature_c",
       "type": "data",
-      "score": 1.6136784963715678,
+      "score": 1.6063913943421826,
       "threshold": 3.0
     },
     {
@@ -831,49 +822,49 @@
     {
       "metric": "temperature_c_change_24h",
       "type": "data",
-      "score": 1.0872685969850118,
+      "score": 1.1097715773393484,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_lag_1h",
       "type": "data",
-      "score": 1.593659397646965,
+      "score": 1.586368652573886,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_lag_24h",
       "type": "data",
-      "score": 1.8475931829800156,
+      "score": 1.8454981434100208,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_lag_3h",
       "type": "data",
-      "score": 1.65664159605129,
+      "score": 1.6413901498568222,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_lag_6h",
       "type": "data",
-      "score": 1.7175401319694523,
+      "score": 1.7022803443490933,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_rolling_mean_24h",
       "type": "data",
-      "score": 2.2139256677648165,
+      "score": 2.2024257366792037,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_rolling_mean_3h",
       "type": "data",
-      "score": 1.6282835972259302,
+      "score": 1.6184426019303775,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_rolling_mean_6h",
       "type": "data",
-      "score": 1.7065465876150139,
+      "score": 1.691739809621255,
       "threshold": 3.0
     },
     {
@@ -885,25 +876,25 @@
     {
       "metric": "uv_index",
       "type": "data",
-      "score": 0.23556343019401557,
+      "score": 0.23556343019401552,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_change_1h",
       "type": "data",
-      "score": 0.021556418557258407,
+      "score": 0.021556418557258396,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_change_24h",
       "type": "data",
-      "score": 0.4648980644025877,
+      "score": 0.4648980644025878,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_lag_1h",
       "type": "data",
-      "score": 0.24420794117817116,
+      "score": 0.2442079411781712,
       "threshold": 3.0
     },
     {
@@ -915,19 +906,19 @@
     {
       "metric": "uv_index_lag_3h",
       "type": "data",
-      "score": 0.23556343019401552,
+      "score": 0.23556343019401557,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_lag_6h",
       "type": "data",
-      "score": 0.23556343019401557,
+      "score": 0.23556343019401552,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_rolling_mean_24h",
       "type": "data",
-      "score": 1.3178062380772448,
+      "score": 1.3345223548298808,
       "threshold": 3.0
     },
     {
@@ -951,67 +942,67 @@
     {
       "metric": "wind_direction_cos",
       "type": "data",
-      "score": 0.7292483897280442,
+      "score": 0.6604911969174329,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg",
       "type": "data",
-      "score": 1.0976989054639241,
+      "score": 1.0725290667593053,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_change_1h",
       "type": "data",
-      "score": 0.21127931759751112,
+      "score": 0.23058647314387998,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_change_24h",
       "type": "data",
-      "score": 0.1641092144190313,
+      "score": 0.07768549194478663,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_lag_1h",
       "type": "data",
-      "score": 1.0900843309527966,
+      "score": 1.072249272605414,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_lag_24h",
       "type": "data",
-      "score": 1.037142199929092,
+      "score": 1.0711978229707246,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_lag_3h",
       "type": "data",
-      "score": 1.104009559471079,
+      "score": 1.1047282689767064,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_lag_6h",
       "type": "data",
-      "score": 1.1212890428917288,
+      "score": 1.1295695009142426,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_rolling_mean_24h",
       "type": "data",
-      "score": 1.0435312739154872,
+      "score": 1.0436948263848413,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_rolling_mean_3h",
       "type": "data",
-      "score": 1.1120037949770771,
+      "score": 1.1032455016635785,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_rolling_mean_6h",
       "type": "data",
-      "score": 1.0840478191017604,
+      "score": 1.0752124732109427,
       "threshold": 3.0
     },
     {
@@ -1023,67 +1014,67 @@
     {
       "metric": "wind_direction_sin",
       "type": "data",
-      "score": 0.6299263781352418,
+      "score": 0.6655057636201076,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps",
       "type": "data",
-      "score": 0.9861156819420427,
+      "score": 0.9544421726087516,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_change_1h",
       "type": "data",
-      "score": 0.017709290535087543,
+      "score": 0.1097738959680075,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_change_24h",
       "type": "data",
-      "score": 0.37379141151686734,
+      "score": 0.3333292105657177,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_lag_1h",
       "type": "data",
-      "score": 1.0212260056685678,
+      "score": 1.054258226351992,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_lag_24h",
       "type": "data",
-      "score": 0.5047535693568791,
+      "score": 0.5252713289457304,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_lag_3h",
       "type": "data",
-      "score": 0.9620678381241677,
+      "score": 0.9229881537023852,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_lag_6h",
       "type": "data",
-      "score": 1.1705472485341557,
+      "score": 1.0862198054571117,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_rolling_mean_24h",
       "type": "data",
-      "score": 1.5917043767885373,
+      "score": 1.6202446937004173,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_rolling_mean_3h",
       "type": "data",
-      "score": 1.0914787104261463,
+      "score": 1.103706745201191,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_rolling_mean_6h",
       "type": "data",
-      "score": 1.2299238392490428,
+      "score": 1.203656942279157,
       "threshold": 3.0
     },
     {
@@ -1093,7 +1084,7 @@
       "threshold": 3.0
     }
   ],
-  "last_run_utc": "2026-12-31T02:19:49.835393+00:00",
-  "retrain_requested": true,
-  "previous_run_utc": "2026-12-31T01:46:05.753434+00:00"
+  "last_run_utc": "2026-12-31T04:02:49.773045+00:00",
+  "retrain_requested": false,
+  "previous_run_utc": "2026-12-31T02:19:49.835393+00:00"
 }

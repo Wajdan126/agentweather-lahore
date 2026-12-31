@@ -1,26 +1,10 @@
 [
   {
-    "timestamp_utc": "2026-12-31T03:00:00+00:00",
-    "metric": "aqi",
-    "severity": "hazardous",
-    "threshold": 301.0,
-    "value": 449.3400019263381,
-    "audiences": [
-      "general_public",
-      "sensitive_groups",
-      "outdoor_workers"
-    ],
-    "message": "AQI is hazardous for everyone",
-    "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-    "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-    "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-  },
-  {
     "timestamp_utc": "2026-12-31T04:00:00+00:00",
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 448.6816754282391,
+    "value": 397.4717022035609,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -36,7 +20,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 448.0250162721074,
+    "value": 396.94474242570345,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -52,7 +36,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 440.5496427180438,
+    "value": 389.598739760605,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -68,7 +52,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 439.8963055879229,
+    "value": 389.0744458621042,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -84,7 +68,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 439.24462316320887,
+    "value": 388.5514798415222,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -100,7 +84,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 438.59459125303323,
+    "value": 388.0298383357458,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -116,7 +100,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 437.9462056771417,
+    "value": 387.5095179901794,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -132,7 +116,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 437.2994622658673,
+    "value": 386.99051545872373,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -148,7 +132,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 436.65435686010363,
+    "value": 386.472827403754,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -164,7 +148,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 434.5493758433438,
+    "value": 384.49494102816465,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -180,7 +164,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 433.90753401339055,
+    "value": 383.9798719470843,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -196,7 +180,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 433.1455253190634,
+    "value": 383.3443149245883,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -212,7 +196,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 432.50693055455343,
+    "value": 382.83185156805877,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -228,7 +212,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 431.74816070183465,
+    "value": 382.1988936706012,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -244,7 +228,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 449.50345738076504,
+    "value": 400.0796836611508,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -260,7 +244,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 448.86970244007847,
+    "value": 399.57110419546945,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -276,7 +260,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 448.23755260903386,
+    "value": 399.0638128078,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -292,7 +276,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 447.60700382237377,
+    "value": 398.55780623583036,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -308,7 +292,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 448.80493886005456,
+    "value": 399.87996806042855,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -324,7 +308,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 462.3055048642466,
+    "value": 413.504446222648,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -340,7 +324,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 450.47482900119724,
+    "value": 401.7973686855961,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -356,7 +340,7 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 461.66451214416645,
+    "value": 413.1103371173743,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -372,7 +356,7 @@
     "metric": "humidity_pct",
     "severity": "high",
     "threshold": 85.0,
-    "value": 88.21918774711041,
+    "value": 88.07828221628701,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -388,7 +372,23 @@
     "metric": "aqi",
     "severity": "hazardous",
     "threshold": 301.0,
-    "value": 461.041907960019,
+    "value": 412.61070597767593,
+    "audiences": [
+      "general_public",
+      "sensitive_groups",
+      "outdoor_workers"
+    ],
+    "message": "AQI is hazardous for everyone",
+    "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
+    "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
+    "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+  },
+  {
+    "timestamp_utc": "2027-01-01T03:00:00+00:00",
+    "metric": "aqi",
+    "severity": "hazardous",
+    "threshold": 301.0,
+    "value": 405.7791325582039,
     "audiences": [
       "general_public",
       "sensitive_groups",
