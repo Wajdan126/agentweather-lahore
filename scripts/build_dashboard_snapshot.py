@@ -12,6 +12,7 @@ import argparse
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from agentweather.model_training import TARGET_MAP, forecast_sarimax_artifact
 from agentweather.provenance import bundle_identity
+from agentweather.explanations import serialize_explanation
 
 def main():
     parser=argparse.ArgumentParser()
@@ -71,11 +72,7 @@ def main():
             names=[f'all_features_{23-j}h_ago' for j in range(24)]
         else:
             raise ValueError(f'Cannot explain champion {champion}')
-        values=np.asarray(value.values).reshape(-1)
-        explanations[metric]={'model':champion,'method':'SHAP','horizon_hours':24,
-                              'base_value':float(np.asarray(value.base_values).reshape(-1)[0]),
-                              'raw_prediction':float(np.asarray(value.base_values).reshape(-1)[0]+values.sum()),
-                              'contributions':[{'feature':n,'shap_value':float(v)} for n,v in zip(names,values)]}
+        explanations[metric]=serialize_explanation(champion,value,names)
     for source,dest in [('artifacts/forecasts/next_24_hours.csv','forecast.csv'),
                         *[(f'artifacts/agent_logs/{n}',n) for n in ['agent_calls.jsonl','alerts.json','drift_log.jsonl','failure_log.jsonl','weather_report.txt']]]:
         shutil.copyfile(source,out/dest)

@@ -14,6 +14,17 @@ from agentweather.monitoring import recent_forecast_errors
 from scripts.check_freshness import needs_refresh
 
 
+def test_shap_serialization_preserves_additivity_with_float32_cancellation():
+    from types import SimpleNamespace
+    from agentweather.explanations import serialize_explanation
+    values=np.array([[100000,.01,-100000]],dtype=np.float32)
+    raw=SimpleNamespace(values=values,base_values=np.array([1.0],dtype=np.float32))
+    result=serialize_explanation('Ridge',raw,['a','b','c'])
+    serialized=result['base_value']+sum(row['shap_value'] for row in result['contributions'])
+    assert abs(serialized-result['raw_prediction'])<1e-10
+    assert abs(result['raw_prediction']-1.01)<1e-8
+
+
 def test_evidence_hash_accepts_git_line_endings_but_rejects_changed_values(tmp_path):
     from agentweather.provenance import evidence_digest
     path=tmp_path/'scores.csv'
