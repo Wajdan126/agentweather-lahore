@@ -1,27 +1,27 @@
 {
-  "verified_at_utc": "2026-12-31T18:32:36.987777+00:00",
-  "workflow_run_id": "53014674546",
-  "code_revision": "b29fef23c384588e533d36ecf88937afcecd62a3",
+  "verified_at_utc": "2026-12-31T20:28:47.220420+00:00",
+  "workflow_run_id": "53031744935",
+  "code_revision": "820866f12b403aa88ff837cdd6c9c8acb8cc7770",
   "groups": {
     "lahore_forecast_ledger": {
       "version": 3,
       "current_run_rows": 192,
-      "persisted_rows": 1344
+      "persisted_rows": 1537
     },
     "lahore_agent_calls": {
       "version": 2,
       "current_run_rows": 4,
-      "persisted_rows": 51
+      "persisted_rows": 56
     },
     "lahore_alerts": {
       "version": 2,
-      "current_run_rows": 25,
-      "persisted_rows": 268
+      "current_run_rows": 27,
+      "persisted_rows": 282
     },
     "lahore_drift_log": {
       "version": 2,
-      "current_run_rows": 1,
-      "persisted_rows": 5
+      "current_run_rows": 0,
+      "status": "no_events"
     },
     "lahore_failure_log": {
       "version": 2,
@@ -30,15 +30,15 @@
     },
     "lahore_live_api_records": {
       "version": 2,
-      "persisted_rows": 23,
-      "matched_source_payloads": 23
+      "persisted_rows": 24,
+      "matched_source_payloads": 24
     }
   },
-  "ledger_checkpoint_utc": "2026-12-31T18:26:23.294516+00:00",
-  "ledger_previous_run_utc": "2026-12-31T17:59:28.587441+00:00",
+  "ledger_checkpoint_utc": "2026-12-31T20:24:11.687377+00:00",
+  "ledger_previous_run_utc": "2026-12-31T18:39:39.721731+00:00",
   "checkpoint_restorable": true,
-  "max_prompt_characters": 1007,
-  "max_response_characters": 14459,
+  "max_prompt_characters": 1132,
+  "max_response_characters": 15593,
   "feature_storage": {
     "lahore_observations": {
       "version": 2,
@@ -54,24 +54,6 @@
       "version": 2,
       "format": "HUDI",
       "automatic_statistics": false
-    }
-  },
-  "report_quality_review": {
-    "verified_at_utc": "2026-12-31T19:02:12.941951+00:00",
-    "run_id": "report_quality_review_b5a7df8feacd434a9df870e61dd1e80c",
-    "groups": {
-      "lahore_forecast_ledger": {
-        "version": 3,
-        "verified_review_rows": 1
-      },
-      "lahore_agent_calls": {
-        "version": 2,
-        "verified_review_rows": 1
-      },
-      "lahore_failure_log": {
-        "version": 2,
-        "verified_review_rows": 1
-      }
     }
   }
 }
