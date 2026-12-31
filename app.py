@@ -51,7 +51,10 @@ if age>3:
     st.warning(f'Forecast input is {age:.1f} hours old. The hourly pipeline may be delayed; check freshness before using it.')
 for source_name in ('openweather','aqicn'):
     if packet.get('data_status',{}).get(source_name,'success')!='success':
-        st.warning(f'{source_name} collection was unavailable in this run. Check source timestamps; supplemental data may be in use.')
+        if source_name=='aqicn':
+            st.warning('Live station AQI is temporarily unavailable. Supplemental air-quality estimates are being used.')
+        else:
+            st.warning(f'{source_name} collection was unavailable in this run. Check source timestamps; supplemental data may be in use.')
 if packet.get('pipeline_status',{}).get('status')=='degraded':
     st.warning('The forecast was published successfully, but a later pipeline step failed. See Agent activity and the workflow run.')
 station=packet.get('latest_source_observations',{}).get('aqicn')
