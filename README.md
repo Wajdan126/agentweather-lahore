@@ -134,7 +134,8 @@ Hopsworks background Spark statistics are disabled on both new and existing
 groups to avoid competing with materialization on the free instance. Historical
 EDA and drift statistics are computed by the pipeline instead. Readback compares
 actual stored values, not just the newest timestamp.
-Transient Hopsworks/HDFS connection failures retry idempotent reads and upserts
+Each feature/audit group uses its own short-lived Hopsworks client process.
+Transient Hopsworks/HDFS connection failures retry only that idempotent group
 in a fresh process, at most three times. Invalid schemas and other permanent
 failures stop immediately. Model registration is not automatically retried.
 Reports are reused only for identical forecast facts and alerts. Model drift uses

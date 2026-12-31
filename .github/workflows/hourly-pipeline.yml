@@ -51,7 +51,7 @@ jobs:
       - name: Refresh hourly feature data
         run: python scripts/refresh_live_features.py
       - name: Upload refreshed feature groups
-        run: python scripts/retry_command.py -- python scripts/upload_hopsworks.py
+        run: python scripts/upload_hopsworks.py
       - name: Read inference history from Hopsworks
         run: python scripts/retry_command.py -- python scripts/fetch_live_features.py
       - name: Download the registered champion bundle
@@ -71,7 +71,7 @@ jobs:
         run: python scripts/verify_submission.py
       # Complete and persist the forecast before optional drift-triggered training.
       - name: Upload agent audit logs
-        run: python scripts/retry_command.py -- python scripts/upload_agent_logs.py
+        run: python scripts/upload_agent_logs.py
       - name: Verify persisted full audit records and checkpoint
         run: python scripts/retry_command.py -- python scripts/verify_feature_store.py
       - name: Publish latest dashboard snapshot
@@ -107,7 +107,7 @@ jobs:
           PIPELINE_STEPS: ${{ toJSON(steps) }}
       - name: Persist failure audit even when an earlier step failed
         if: failure() && steps.deps.outcome == 'success'
-        run: python scripts/retry_command.py -- python scripts/upload_agent_logs.py
+        run: python scripts/upload_agent_logs.py
       - name: Publish degraded training status without losing the verified forecast
         if: failure() && steps.publish.outcome == 'success'
         run: python scripts/publish_outputs.py

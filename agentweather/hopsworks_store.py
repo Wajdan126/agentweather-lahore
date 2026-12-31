@@ -234,6 +234,7 @@ def upload_to_hopsworks(
     config: HopsworksConfig,
     data_dir: str | Path = "data",
     hopsworks_module: Any | None = None,
+    only_group: str | None = None,
 ) -> UploadSummary:
     """Create/upsert feature groups and upload Step 2 data to Hopsworks."""
 
@@ -248,6 +249,10 @@ def upload_to_hopsworks(
         if not live.empty:
             uploads.append(FeatureGroupUpload('lahore_live_api_records',1,'Unmodified normalized live OpenWeather/AQICN payloads with source timestamps.',live,False))
     manifest_path = write_manifest(uploads, Path(data_dir) / "processed" / "hopsworks_manifest.json")
+    if only_group:
+        uploads=[upload for upload in uploads if upload.name==only_group]
+        if not uploads:
+            raise ValueError(f'Unknown feature group: {only_group}')
 
     project = _login(config, hopsworks_module)
     feature_store = project.get_feature_store()

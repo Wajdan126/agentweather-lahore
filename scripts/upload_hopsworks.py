@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -16,11 +17,13 @@ from agentweather.hopsworks_store import (
     upload_to_hopsworks,
     write_manifest,
 )
+from scripts.retry_command import run
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", default="data")
+    parser.add_argument('--group',default=None,help='Internal worker: upload only this group in a fresh client')
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -47,8 +50,20 @@ def main() -> int:
             print(f"Manifest: {manifest}")
             return 0
 
+        if not args.group:
+            names=[group.name for group in prepare_feature_groups(args.data_dir)]
+            live=Path(args.data_dir)/'processed/dashboard_snapshot/live_history.json'
+            if live.exists() and json.loads(live.read_text(encoding='utf-8')):
+                names.append('lahore_live_api_records')
+            for name in names:
+                print(f'Uploading {name} with an isolated client',flush=True)
+                result=run([sys.executable,str(Path(__file__).resolve()),'--data-dir',args.data_dir,'--group',name])
+                if result:
+                    return result
+            print('All feature groups materialized successfully')
+            return 0
         config = HopsworksConfig.from_env()
-        summary = upload_to_hopsworks(config, args.data_dir)
+        summary = upload_to_hopsworks(config, args.data_dir, only_group=args.group)
     except (FileNotFoundError, RuntimeError, ValueError) as exc:
         print(f"Hopsworks upload failed: {exc}", file=sys.stderr)
         return 1

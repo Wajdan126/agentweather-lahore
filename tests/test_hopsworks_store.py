@@ -154,6 +154,14 @@ class HopsworksStoreTests(unittest.TestCase):
         self.assertIn("target_temperature_c_t_plus_24h", loaded.columns)
         self.assertEqual(len(loaded), 2)
 
+    def test_recovery_worker_only_upserts_requested_group(self):
+        fake=FakeHopsworks()
+        summary=upload_to_hopsworks(HopsworksConfig('agentweather','secret'),self.root,
+            hopsworks_module=fake,only_group='lahore_engineered_features')
+        self.assertEqual(summary.groups,{'lahore_engineered_features':3})
+        self.assertEqual(len(fake.project.feature_store.calls),1)
+        self.assertEqual(fake.project.feature_store.calls[0]['name'],'lahore_engineered_features')
+
 
 if __name__ == "__main__":
     unittest.main()

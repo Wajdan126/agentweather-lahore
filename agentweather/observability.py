@@ -160,10 +160,15 @@ def upload_agent_logs(
     log_dir: str | Path = "artifacts/agent_logs",
     manifest_path: str | Path = "data/processed/agent_logs_manifest.json",
     hopsworks_module: Any | None = None,
+    only_group: str | None = None,
 ) -> LogUploadSummary:
     """Create/upsert the five audit Feature Groups in Hopsworks."""
     groups = prepare_log_groups(log_dir)
     manifest = write_log_manifest(groups, manifest_path)
+    if only_group:
+        groups=[group for group in groups if group.name==only_group]
+        if not groups:
+            raise ValueError(f'Unknown audit group: {only_group}')
     if hopsworks_module is None:
         try:
             import hopsworks as hopsworks_module
