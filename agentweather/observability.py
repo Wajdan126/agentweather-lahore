@@ -142,6 +142,8 @@ def write_log_manifest(groups: list[LogGroupUpload], output_path: str | Path) ->
         "feature_groups": [
             {
                 "name": group.name,
+                "version": 3 if group.name=='lahore_forecast_ledger' else 2,
+                "storage_format": "HUDI",
                 "rows": len(group.frame),
                 "features": len(group.frame.columns),
                 "primary_key": ["city", "event_id"],

@@ -2,7 +2,7 @@
 
 Step 3 stores the Lahore observations and engineered features in Hopsworks.
 
-The upload uses Hudi feature groups. Run it locally or use the
+The upload uses version-2 offline Hudi feature groups. Use a Linux runtime or the
 manual `Hopsworks Feature Upload` workflow included in the repository. The API
 key is stored as the `HOPSWORKS_API_KEY` GitHub Actions secret and is never
 committed.
@@ -25,11 +25,11 @@ committed.
    ```env
    HOPSWORKS_PROJECT=your_project_name
    HOPSWORKS_API_KEY=your_api_key
-   HOPSWORKS_HOST=
+   HOPSWORKS_HOST=eu-west.cloud.hopsworks.ai
    ```
 
-   Leave `HOPSWORKS_HOST` empty for Hopsworks Serverless. Set it only for a
-   custom Hopsworks deployment.
+   Use the endpoint hostname shown by your Hopsworks instance, without `https://`.
+   This project's instance is `eu-west.cloud.hopsworks.ai`.
 
 ## Validate locally
 
@@ -42,16 +42,23 @@ python scripts/upload_hopsworks.py --dry-run
 Install the SDK version that matches the Hopsworks deployment, then run:
 
 ```powershell
-pip install "hopsworks[python]"
+python -m pip install -r ci/requirements-full.txt
+python scripts/refresh_live_features.py
 python scripts/upload_hopsworks.py
 ```
 
 The upload uses the Python engine and creates or upserts three groups:
 
-- `lahore_observations` v1: online and offline hourly observations.
-- `lahore_engineered_features` v1: online and offline inference features.
-- `lahore_training_features` v1: offline features and 24-hour labels.
+- `lahore_observations` v2: offline hourly observations.
+- `lahore_engineered_features` v2: offline inference history.
+- `lahore_training_features` v2: offline features and 24-hour labels.
+- `lahore_live_api_records` Hudi v1: normalized source payloads and collection times.
 
-All groups use `city` as their primary key and `timestamp_utc` as event time.
-Repeated uploads are safe because the operation is an upsert.
+The three v2 groups use `city`/`timestamp_utc` keys and `timestamp_utc` event time.
+The raw-payload group uses `city`/`source` keys with source-hour event time.
+The original Delta v1 groups are retained; creation settings cannot change their
+saved format. Each group is upserted in an isolated client process, with bounded
+retries for transient connection failures and automatic statistics disabled.
+Readback checks both timestamps and values. Inference uses these persisted Hudi
+features and the latest promoted model from the registry.
 

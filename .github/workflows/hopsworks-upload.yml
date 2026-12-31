@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
+      OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+      AQICN_API_TOKEN: ${{ secrets.AQICN_API_TOKEN }}
       HOPSWORKS_PROJECT: agentweather_lhr_wajdan
       HOPSWORKS_HOST: eu-west.cloud.hopsworks.ai
       HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
@@ -33,5 +35,14 @@ jobs:
       - name: Install project dependencies
         run: python -m pip install -r ci/requirements-full.txt
 
+      - name: Refresh coherent live and historical feature frames
+        run: python scripts/refresh_live_features.py
+
       - name: Upload feature groups
         run: python scripts/upload_hopsworks.py
+
+      - name: Verify inference values read back from Hopsworks
+        run: python scripts/retry_command.py -- python scripts/fetch_live_features.py
+
+      - name: Verify training values read back from Hopsworks
+        run: python scripts/retry_command.py -- python scripts/fetch_training_features.py

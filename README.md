@@ -160,3 +160,16 @@ This is an experimental forecast, not an official warning service. Performance i
 reported honestly, including negative R2 and statistical convergence limitations.
 See the final report for data provenance, alert policy, drift logic, model quality,
 Groq fallbacks, issues and fixes.
+
+## Technical references and data attribution
+
+- [OpenWeather API](https://openweathermap.org/api) and [AQICN API](https://aqicn.org/api/)
+- [Hopsworks documentation](https://docs.hopsworks.ai/)
+- [LangGraph documentation](https://langchain-ai.github.io/langgraph/)
+- [GitHub Actions documentation](https://docs.github.com/actions)
+- [SHAP documentation](https://shap.readthedocs.io/)
+- [Open-Meteo historical forecasts](https://open-meteo.com/en/docs/historical-forecast-api)
+  and [CAMS air-quality estimates through Open-Meteo](https://open-meteo.com/en/docs/air-quality-api)
+
+The historical supplemental series are model products. Station measurements and
+bounded carried values are described separately in the final report and dashboard.

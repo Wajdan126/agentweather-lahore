@@ -223,8 +223,9 @@ def write_manifest(
                 "description": upload.description,
                 "rows": len(upload.frame),
                 "features": len(upload.frame.columns),
-                "primary_key": ["city", "timestamp_utc"],
+                "primary_key": ["city", "source"] if upload.name=='lahore_live_api_records' else ["city", "timestamp_utc"],
                 "event_time": "timestamp_utc",
+                "storage_format": "HUDI",
                 "online_enabled": upload.online_enabled,
             }
             for upload in uploads
