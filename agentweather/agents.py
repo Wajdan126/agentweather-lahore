@@ -244,6 +244,55 @@ def alert_agent(state: AgentState) -> dict[str, Any]:
     return {"alerts": list(highest.values())}
 
 
+def aqi_category(value: float) -> str:
+    for boundary,label in ((301,'hazardous'),(201,'very unhealthy'),(151,'unhealthy'),
+                           (101,'unhealthy for sensitive groups'),(51,'moderate')):
+        if value>=boundary:
+            return label
+    return 'good'
+
+
+def report_quality_issues(forecast: pd.DataFrame, report: str) -> list[str]:
+    text=report.lower()
+    issues=[]
+    required={'temperature':('temperature','°c'),'precipitation':('rain','precipitation'),
+              'humidity':('humidity',),'UV':('uv','ultraviolet'),'wind':('wind',),
+              'AQI':('aqi','air quality')}
+    for label,words in required.items():
+        if not any(word in text for word in words):
+            issues.append(f'missing {label} coverage')
+    if 'mm' not in text:
+        issues.append('missing precipitation amount in mm')
+    peak=float(forecast.aqi.max())
+    category=aqi_category(peak)
+    if category not in text:
+        issues.append(f'missing peak AQI category: {category}')
+    if peak<301 and 'hazardous' in text:
+        issues.append('hazardous AQI label exceeds the forecast category')
+    if peak<201 and 'very unhealthy' in text:
+        issues.append('very unhealthy AQI label exceeds the forecast category')
+    if peak<101 and 'unhealthy' in text:
+        issues.append('unhealthy AQI label exceeds the forecast category')
+    return issues
+
+
+def report_fact_lines(forecast: pd.DataFrame, alerts: list[dict[str, Any]]) -> list[str]:
+    first,last=forecast.iloc[0],forecast.iloc[-1]
+    lines=[
+        f"Lahore weather report for {pd.Timestamp(first.forecast_for_utc):%Y-%m-%d %H:%M} to {pd.Timestamp(last.forecast_for_utc):%Y-%m-%d %H:%M} UTC.",
+        f"Temperatures range from {forecast.temperature_c.min():.1f}°C to {forecast.temperature_c.max():.1f}°C.",
+        f"Peak rain probability is {forecast.precipitation_probability_pct.max():.0f}% with up to {forecast.precipitation_mm.max():.2f} mm per hour; peak UV index is {forecast.uv_index.max():.1f}.",
+        f"AQI ranges from {forecast.aqi.min():.0f} to {forecast.aqi.max():.0f}, with peak air quality classified as {aqi_category(float(forecast.aqi.max()))}; humidity ranges from {forecast.humidity_pct.min():.0f}% to {forecast.humidity_pct.max():.0f}%.",
+        f"Peak wind speed is {forecast.wind_speed_mps.max():.1f} m/s; the final-hour direction is {forecast.wind_direction_deg.iloc[-1]:.0f} degrees.",
+    ]
+    if alerts:
+        lines.append(f"There are {len(alerts)} threshold alerts. Check the alert panel before outdoor activity.")
+        lines.append('Configured hazards: '+ '; '.join(sorted({a['message'] for a in alerts}))+'.')
+    else:
+        lines.append('No configured hazard thresholds are exceeded in this forecast.')
+    return lines
+
+
 def weather_report_agent(state: AgentState) -> dict[str, Any]:
     forecast = state["forecast"]
     first = forecast.iloc[0]
@@ -254,25 +303,15 @@ def weather_report_agent(state: AgentState) -> dict[str, Any]:
     temperature = forecast["temperature_c"].astype(float)
     rain_peak = float(forecast["precipitation_probability_pct"].max())
     uv_peak = float(forecast["uv_index"].max())
-    lines = [
-        f"Lahore weather report for {pd.Timestamp(first.forecast_for_utc):%Y-%m-%d %H:%M} to {pd.Timestamp(last.forecast_for_utc):%Y-%m-%d %H:%M} UTC.",
-        f"Temperatures range from {temperature.min():.1f}°C to {temperature.max():.1f}°C.",
-        f"Peak rain probability is {rain_peak:.0f}% and peak UV index is {uv_peak:.1f}.",
-        f"AQI ranges from {forecast.aqi.min():.0f} to {forecast.aqi.max():.0f}; humidity ranges from {forecast.humidity_pct.min():.0f}% to {forecast.humidity_pct.max():.0f}%.",
-        f"Peak wind speed is {forecast.wind_speed_mps.max():.1f} m/s; the final-hour direction is {forecast.wind_direction_deg.iloc[-1]:.0f} degrees.",
-    ]
-    if alerts:
-        lines.append(f"There are {len(alerts)} threshold alerts. Check the alert panel before outdoor activity.")
-        lines.append('Configured hazards: '+ '; '.join(sorted({a['message'] for a in alerts}))+'.')
-    else:
-        lines.append("No configured hazard thresholds are exceeded in this forecast.")
+    lines=report_fact_lines(forecast,alerts)
     fallback_report = " ".join(lines)
     prompt = (
         "You are the AgentWeather Weather Report Agent for Lahore. Write a concise "
-        "news-style report in 3 to 5 sentences using only the supplied facts. "
+        "news-style report in 4 to 6 sentences using only the supplied facts. "
         "Do not invent values, locations, or warnings. Preserve the highest AQI severity; "
         "if the fixed-rule alerts say hazardous, explicitly call the air quality hazardous. Mention the forecast window, "
-        "temperature range, rain probability, UV peak, and any threshold alerts.\n\n"
+        "temperature, rain probability AND amount, UV, AQI, humidity, wind speed AND direction, and alerts.\n"
+        f"The peak AQI category is {aqi_category(float(forecast.aqi.max()))}; do not use a more severe category.\n\n"
         f"Forecast window (UTC): {lines[0]}\n"
         f"Temperature: {temperature.min():.1f} to {temperature.max():.1f} C\n"
         f"Peak rain probability: {rain_peak:.0f}%\n"
@@ -287,12 +326,14 @@ def weather_report_agent(state: AgentState) -> dict[str, Any]:
     signature = hashlib.sha256((forecast.to_json(date_format='iso', orient='records')+
                                 json.dumps(alerts, sort_keys=True)).encode()).hexdigest()
     if (previous.get('report_date') == today and previous.get('report_signature') == signature
-            and previous.get('report') and previous.get('report_provider_status') == 'success'):
+            and previous.get('report') and previous.get('report_provider_status') == 'success'
+            and not report_quality_issues(forecast,previous['report'])):
         return {'report': previous['report'], 'report_date': today, 'report_signature': signature}
     report, llm_call = _groq_report(prompt, fallback_report)
-    if any(a['metric']=='aqi' and a['severity']=='hazardous' for a in alerts) and 'hazardous' not in report.lower():
+    issues=report_quality_issues(forecast,report)
+    if issues:
         llm_call['status']='failed'
-        llm_call['error']='Report quality check: generated text omitted the fixed-rule hazardous AQI warning'
+        llm_call['error']='Report quality check: '+'; '.join(issues)
         report=fallback_report
     return {"report": report, "_llm_call": llm_call, 'report_date':today, 'report_signature': signature}
 

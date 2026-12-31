@@ -1,8 +1,11 @@
 """Fail clearly if a published dashboard packet violates the submission contract."""
 import json
+import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from agentweather.agents import report_quality_issues
 
 def verify(path='data/processed/dashboard_snapshot/dashboard_data.json'):
     packet=json.loads(Path(path).read_text(encoding='utf-8'))
@@ -34,5 +37,6 @@ def verify(path='data/processed/dashboard_snapshot/dashboard_data.json'):
     assert {'Naive_24h','Ridge','RandomForest','SARIMAX','LSTM'}.issubset({r['model'] for r in packet['model_metrics']})
     assert packet['protocol']['purge_hours']==24
     assert packet['report'] and packet['eda']['history']
+    assert not report_quality_issues(frame,packet['report']), 'Weather report failed factual coverage/severity checks'
     print(f'Submission packet passed: {len(frame)} hours, {len(metrics)} outputs, genuine champion SHAP and five model comparisons. Origin: {origin.iloc[0]}')
 if __name__=='__main__': verify()

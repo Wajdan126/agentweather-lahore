@@ -84,6 +84,8 @@ with tabs[0]:
         st.write('Live OpenWeather and AQICN readings take priority from their source hour and carry forward for at most six hours. Open-Meteo archived forecasts and CAMS estimates supplement remaining gaps, UV, rain probability and pollutant concentrations. These are not all station observations.')
 with tabs[1]:
     st.subheader('News-style weather report')
+    if packet.get('report_quality',{}).get('status')=='factual_fallback':
+        st.info('A factual fallback is shown after report quality validation. The original response and correction are preserved in the audit log.')
     st.write(packet['report'])
     st.dataframe(pd.DataFrame(packet['alerts']),hide_index=True,width='stretch')
     st.download_button('Download weather report',packet['report'],'lahore_weather_report.txt')
