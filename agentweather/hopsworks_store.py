@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import json
 import os
+import hashlib
+import shlex
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -19,7 +22,7 @@ RAW_RECORD_GROUP_VERSION = 2
 # The legacy source table's internal metadata index failed with an Avro
 # ArrayIndexOutOfBoundsException. Keep that table intact and initialize v2
 # without this optional file/column-statistics index; the data remain Hudi.
-RAW_RECORD_WRITE_OPTIONS = {'hoodie.metadata.enable': 'false'}
+HUDI_WRITE_OPTIONS = {'hoodie.metadata.enable': 'false'}
 
 
 @dataclass(frozen=True)
@@ -89,6 +92,51 @@ def disable_background_statistics(group) -> None:
         group.statistics_config=False
         if getattr(group,'id',None) is not None:
             group.update_statistics_config()
+
+
+def disable_hudi_metadata_index(project, group, project_name: str) -> bool:
+    """Select a safe per-execution writer configuration, retaining its original config.
+
+    Python insert options configure a NEW materialization job only. Existing jobs
+    read a persisted JSON resource, so passing the option again is insufficient.
+    The SDK passes the cached job's defaultArgs explicitly to job.run. Point that
+    execution at a new resource, without editing the registered job definition,
+    its original resource or table data. Generated jobs cannot reliably be saved
+    through Job.save because their server-local JAR path fails REST validation.
+    """
+    if not getattr(group,'id',None):
+        return False
+    job=group.materialization_job
+    args=job.config['defaultArgs']
+    tokens=shlex.split(args)
+    if '-path' not in tokens:
+        raise ValueError('Materialization job has no configuration resource')
+    remote=tokens[tokens.index('-path')+1]
+    prefix=f'hdfs:///Projects/{project_name}/Resources/jobs/{job.name}/'
+    if not remote.startswith(prefix) or '/' in remote[len(prefix):]:
+        raise ValueError('Refusing to edit a materialization resource outside this project/job')
+    api=project.get_dataset_api()
+    with tempfile.TemporaryDirectory(prefix='agentweather-hudi-config-') as folder:
+        original=Path(api.download(remote,local_path=folder))
+        config=json.loads(original.read_text(encoding='utf-8'))
+        if config.get('name')!=group.name or str(config.get('version'))!=str(group.version):
+            raise ValueError('Materialization resource does not match the feature group')
+        options=config.setdefault('write_options',{})
+        if str(options.get('hoodie.metadata.enable','')).lower()=='false':
+            return False
+        options.update(HUDI_WRITE_OPTIONS)
+        content=json.dumps(config,sort_keys=True)
+        name='config_agentweather_no_metadata_'+hashlib.sha256(content.encode()).hexdigest()[:12]+'.json'
+        updated=Path(folder)/name
+        updated.write_text(content,encoding='utf-8')
+        api.upload(str(updated),upload_path=f'Resources/jobs/{job.name}',overwrite=True)
+        replacement=prefix+name
+        check=Path(api.download(replacement,local_path=folder,overwrite=True))
+        if json.loads(check.read_text(encoding='utf-8'))!=config:
+            raise RuntimeError('Materialization resource upload did not persist correctly')
+        job.config['defaultArgs']=args.replace(remote,replacement,1)
+    print(f'Configured per-execution Hudi metadata bypass for {job.name}; original configuration retained')
+    return True
 
 
 def validate_readback(actual: pd.DataFrame, expected: pd.DataFrame) -> None:
@@ -282,8 +330,8 @@ def upload_to_hopsworks(
             statistics_config=False,
         )
         disable_background_statistics(feature_group)
-        options = {'write_options': dict(RAW_RECORD_WRITE_OPTIONS)} if upload.name == 'lahore_live_api_records' else {}
-        feature_group.insert(upload.frame, operation="upsert", wait=True, **options)
+        disable_hudi_metadata_index(project,feature_group,config.project)
+        feature_group.insert(upload.frame, operation="upsert", wait=True, write_options=dict(HUDI_WRITE_OPTIONS))
         row_counts[upload.name] = len(upload.frame)
 
     return UploadSummary(

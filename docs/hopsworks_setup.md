@@ -64,3 +64,9 @@ retries for transient connection failures and automatic statistics disabled.
 Readback checks both timestamps and values. Inference uses these persisted Hudi
 features and the latest promoted model from the registry.
 
+The uploader disables the optional Hudi metadata index for both new and existing
+groups. Existing materialization jobs use a verified per-execution JSON resource
+with `hoodie.metadata.enable=false`; their original resource and registered job
+definition remain intact. Creation-only insert options do not update an existing
+job, which is why this explicit per-execution configuration is necessary.
+

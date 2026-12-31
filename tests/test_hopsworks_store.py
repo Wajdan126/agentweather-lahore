@@ -119,6 +119,7 @@ class HopsworksStoreTests(unittest.TestCase):
         self.assertEqual(fake.login_kwargs["project"], "agentweather")
         self.assertEqual(len(fake.project.feature_store.calls), 3)
         self.assertTrue(all(group.inserted[0][1] == "upsert" for group in fake.project.feature_store.groups))
+        self.assertTrue(all(group.write_options=={'hoodie.metadata.enable':'false'} for group in fake.project.feature_store.groups))
         self.assertEqual(summary.groups["lahore_observations"], 3)
 
     def test_training_reads_from_feature_store(self):

@@ -10,7 +10,7 @@ from typing import Any
 
 import pandas as pd
 
-from .hopsworks_store import HopsworksConfig, disable_background_statistics
+from .hopsworks_store import HopsworksConfig, disable_background_statistics, disable_hudi_metadata_index, HUDI_WRITE_OPTIONS
 
 
 LOG_SPECS = {
@@ -206,6 +206,7 @@ def upload_agent_logs(
         )
         if not group.frame.empty:
             disable_background_statistics(feature_group)
-            feature_group.insert(group.frame, operation="upsert", wait=True)
+            disable_hudi_metadata_index(project,feature_group,config.project)
+            feature_group.insert(group.frame, operation="upsert", wait=True,write_options=dict(HUDI_WRITE_OPTIONS))
         counts[group.name] = len(group.frame)
     return LogUploadSummary(config.project, counts, manifest)
