@@ -173,6 +173,8 @@ Groq fallbacks, issues and fixes.
 - [LangGraph documentation](https://langchain-ai.github.io/langgraph/)
 - [GitHub Actions documentation](https://docs.github.com/actions)
 - [SHAP documentation](https://shap.readthedocs.io/)
+- [AirNow U.S. AQI categories](https://www.airnow.gov/aqi/aqi-basics/) and
+  [particle-pollution activity guidance](https://www.airnow.gov/sites/default/files/2023-03/air-quality-guide-for-particle-pollution_0.pdf)
 - [Open-Meteo historical forecasts](https://open-meteo.com/en/docs/historical-forecast-api)
   and [CAMS air-quality estimates through Open-Meteo](https://open-meteo.com/en/docs/air-quality-api)
 

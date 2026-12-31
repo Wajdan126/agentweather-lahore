@@ -161,7 +161,8 @@ checkpoint is a bootstrap/recovery cache, not a replacement for the ledger.
 
 ## Alert policy and quality
 
-AQI >=150/200, temperature >=40 C or <=0 C, hourly precipitation >=25 mm,
+AQI >=101/151/201/301 (sensitive groups/unhealthy/very unhealthy/hazardous),
+temperature >=40 C or <=0 C, hourly precipitation >=25 mm,
 rain probability >=70%, humidity >=85%, UV >=8 and wind speed >=15 m/s trigger
 project rules. These are explicit screening rules, not official local warnings.
 Wind direction is forecast and evaluated; speed determines the wind hazard.
@@ -172,10 +173,15 @@ Each alert has separate hazard-specific advice for the general public, sensitive
 groups and outdoor workers. AQI advice concerns exposure, UV advice concerns
 shade/protection, precipitation advice concerns flooding/slips, and wind advice
 concerns exposed work and loose objects. Audience advice is fixed and auditable;
-LLM text cannot change thresholds.
+LLM text cannot change thresholds. AQI labels follow the
+[AirNow U.S. AQI categories](https://www.airnow.gov/aqi/aqi-basics/); activity advice
+is adapted from its [particle-pollution guidance](https://www.airnow.gov/sites/default/files/2023-03/air-quality-guide-for-particle-pollution_0.pdf).
+One highest-severity alert is retained per metric/hour. If generated text omits a
+required hazardous-AQI label, it is rejected in favor of the factual fallback and
+the original provider response is retained in the failed-call audit.
 
 Automated tests cover threshold boundaries across all hazard categories and
-check distinct audience advice. Alert counts are per forecast hour and rule, so
+check distinct audience advice. Alert counts are per forecast hour and metric, so
 several alerts may represent one prolonged event. This is functional rule testing;
 precision/recall against independent human-labelled hazard events is not yet
 available and is not claimed.

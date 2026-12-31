@@ -83,6 +83,37 @@ def test_source_priority_carries_recent_station_causally_and_expires():
     assert updated.aqi.iloc[3:].eq(200.).all()
 
 
+@pytest.mark.parametrize('aqi,severity',[(100,None),(101,'sensitive'),(150,'sensitive'),(151,'high'),
+    (200,'high'),(201,'very_high'),(300,'very_high'),(301,'hazardous'),(445,'hazardous')])
+def test_us_aqi_boundaries_have_one_highest_severity_per_hour(aqi,severity):
+    from agentweather.agents import alert_agent
+    frame=pd.DataFrame({'forecast_for_utc':[pd.Timestamp('2026-12-31T01:00Z')]})
+    for metric in METRICS: frame[metric]=1.
+    frame['aqi']=aqi
+    alerts=alert_agent({'forecast':frame})['alerts']
+    assert len(alerts)==(0 if severity is None else 1)
+    if severity:
+        assert alerts[0]['severity']==severity
+        assert len({alerts[0][f'advice_{audience}'] for audience in ('general_public','sensitive_groups','outdoor_workers')})==3
+
+
+def test_report_cannot_omit_hazardous_aqi_and_provider_response_is_audited(tmp_path,monkeypatch):
+    def incomplete(prompt,fallback):
+        return 'Pleasant weather with no alerts.',{'provider':'groq','status':'success','response':'Pleasant weather with no alerts.','prompt':prompt}
+    monkeypatch.setattr('agentweather.agents._groq_report',incomplete)
+    frame=pd.DataFrame({'issued_at_utc':pd.Timestamp('2026-12-31T00:00Z'),
+                        'forecast_for_utc':pd.date_range('2026-12-31T01:00Z',periods=24,freq='h')})
+    for metric in METRICS: frame[metric]=1.
+    frame['aqi']=445.
+    summary=run_agent_graph(frame,output_dir=tmp_path)
+    assert 'hazardous' in summary.report.lower()
+    calls=[json.loads(line) for line in (tmp_path/'agent_calls.jsonl').read_text().splitlines()]
+    call=next(row for row in calls if row['agent']=='weather_report')
+    assert call['llm_status']=='failed'
+    assert call['response']=='Pleasant weather with no alerts.'
+    assert 'quality check' in call['error']
+
+
 def test_durable_history_recovers_failed_runs_without_replacing_newer_readings():
     from agentweather.fusion import merge_source_history
     old={'source':'aqicn','timestamp_utc':'2026-12-30T23:00Z','collected_at_utc':'2026-12-31T00:00Z','payload':{'aqi':329.}}

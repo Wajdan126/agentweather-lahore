@@ -178,8 +178,10 @@ def forecast_agent(state: AgentState) -> dict[str, Any]:
 # report and can be adjusted without changing the workflow.
 ALERT_RULES: tuple[tuple[str, str, float, str], ...] = (
     ("temperature_c", "low", 0.0, "Freezing conditions are expected"),
-    ("aqi", "high", 150.0, "AQI is unhealthy for the general public"),
-    ("aqi", "very_high", 200.0, "AQI is very unhealthy"),
+    ("aqi", "sensitive", 101.0, "AQI is unhealthy for sensitive groups"),
+    ("aqi", "high", 151.0, "AQI is unhealthy for the general public"),
+    ("aqi", "very_high", 201.0, "AQI is very unhealthy"),
+    ("aqi", "hazardous", 301.0, "AQI is hazardous for everyone"),
     ("temperature_c", "high", 40.0, "Extreme heat is expected"),
     ("precipitation_probability_pct", "high", 70.0, "High probability of rain"),
     ("precipitation_mm", "high", 25.0, "Heavy hourly precipitation is expected"),
@@ -206,6 +208,19 @@ def alert_agent(state: AgentState) -> dict[str, Any]:
         for metric, severity, threshold, message in ALERT_RULES:
             value = float(getattr(row, metric))
             if (value <= threshold if severity == 'low' else value >= threshold):
+                audience_advice=advice[metric]
+                if metric=='aqi' and severity=='sensitive':
+                    audience_advice=('Check air quality before prolonged outdoor exertion.',
+                        'Shorten outdoor activity and reduce its intensity; follow your existing care plan.',
+                        'Plan less strenuous work and additional breaks, following employer exposure controls.')
+                elif metric=='aqi' and severity=='very_high':
+                    audience_advice=('Avoid prolonged or strenuous outdoor activity; consider moving it indoors.',
+                        'Avoid physical activity outdoors and use a temperature-safe space with cleaner air.',
+                        'Reschedule demanding outdoor tasks or move them indoors; follow employer exposure controls.')
+                elif metric=='aqi' and severity=='hazardous':
+                    audience_advice=('Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.',
+                        'Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.',
+                        'Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.')
                 alerts.append(
                     {
                         "timestamp_utc": when,
@@ -215,12 +230,18 @@ def alert_agent(state: AgentState) -> dict[str, Any]:
                         "value": value,
                         "audiences": ["general_public", "sensitive_groups", "outdoor_workers"],
                         "message": message,
-                        "advice_general_public": advice[metric][0],
-                        "advice_sensitive_groups": advice[metric][1],
-                        "advice_outdoor_workers": advice[metric][2],
+                        "advice_general_public": audience_advice[0],
+                        "advice_sensitive_groups": audience_advice[1],
+                        "advice_outdoor_workers": audience_advice[2],
                     }
                 )
-    return {"alerts": alerts}
+    rank={'low':0,'sensitive':1,'high':2,'very_high':3,'hazardous':4}
+    highest={}
+    for alert in alerts:
+        key=(alert['timestamp_utc'],alert['metric'])
+        if key not in highest or rank[alert['severity']]>rank[highest[key]['severity']]:
+            highest[key]=alert
+    return {"alerts": list(highest.values())}
 
 
 def weather_report_agent(state: AgentState) -> dict[str, Any]:
@@ -242,13 +263,15 @@ def weather_report_agent(state: AgentState) -> dict[str, Any]:
     ]
     if alerts:
         lines.append(f"There are {len(alerts)} threshold alerts. Check the alert panel before outdoor activity.")
+        lines.append('Configured hazards: '+ '; '.join(sorted({a['message'] for a in alerts}))+'.')
     else:
         lines.append("No configured hazard thresholds are exceeded in this forecast.")
     fallback_report = " ".join(lines)
     prompt = (
         "You are the AgentWeather Weather Report Agent for Lahore. Write a concise "
         "news-style report in 3 to 5 sentences using only the supplied facts. "
-        "Do not invent values, locations, or warnings. Mention the forecast window, "
+        "Do not invent values, locations, or warnings. Preserve the highest AQI severity; "
+        "if the fixed-rule alerts say hazardous, explicitly call the air quality hazardous. Mention the forecast window, "
         "temperature range, rain probability, UV peak, and any threshold alerts.\n\n"
         f"Forecast window (UTC): {lines[0]}\n"
         f"Temperature: {temperature.min():.1f} to {temperature.max():.1f} C\n"
@@ -267,6 +290,10 @@ def weather_report_agent(state: AgentState) -> dict[str, Any]:
             and previous.get('report') and previous.get('report_provider_status') == 'success'):
         return {'report': previous['report'], 'report_date': today, 'report_signature': signature}
     report, llm_call = _groq_report(prompt, fallback_report)
+    if any(a['metric']=='aqi' and a['severity']=='hazardous' for a in alerts) and 'hazardous' not in report.lower():
+        llm_call['status']='failed'
+        llm_call['error']='Report quality check: generated text omitted the fixed-rule hazardous AQI warning'
+        report=fallback_report
     return {"report": report, "_llm_call": llm_call, 'report_date':today, 'report_signature': signature}
 
 
