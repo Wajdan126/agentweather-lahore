@@ -14,13 +14,15 @@ def fixture_writer():
     uploads=[]
     saves=[]
     class Dataset:
+        def path_exists(self,path):
+            return 'hdfs:///Projects/test_project/'+path in resources
         def download(self,remote,local_path,overwrite=False):
             path=Path(local_path)/remote.rsplit('/',1)[1]
             path.write_text(resources[remote],encoding='utf-8')
             return str(path)
         def upload(self,path,upload_path,overwrite):
             assert upload_path==f'Resources/jobs/{name}'
-            assert overwrite is True
+            assert overwrite is False
             resources[prefix+Path(path).name]=Path(path).read_text(encoding='utf-8')
             uploads.append(path)
     job=SimpleNamespace(name=name,config={'defaultArgs':f'-op offline_fg_materialization -path {prefix}config_original'})
@@ -44,6 +46,9 @@ def test_existing_writer_uses_new_config_and_keeps_original_intact():
     assert updated['name']==original['name']
     assert len(uploads)==1 and not saves
     assert not disable_hudi_metadata_index(project,group,'test_project')
+    assert len(uploads)==1 and not saves
+    group.materialization_job.config['defaultArgs']=f'-op offline_fg_materialization -path {old_path}'
+    assert disable_hudi_metadata_index(project,group,'test_project')
     assert len(uploads)==1 and not saves
 
 

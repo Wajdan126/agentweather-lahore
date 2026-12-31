@@ -129,7 +129,12 @@ def disable_hudi_metadata_index(project, group, project_name: str) -> bool:
         name='config_agentweather_no_metadata_'+hashlib.sha256(content.encode()).hexdigest()[:12]+'.json'
         updated=Path(folder)/name
         updated.write_text(content,encoding='utf-8')
-        api.upload(str(updated),upload_path=f'Resources/jobs/{job.name}',overwrite=True)
+        resource=f'Resources/jobs/{job.name}/{name}'
+        # Dataset overwrite performs DELETE and needs an unrelated permission.
+        # Content-addressed resources are immutable: reuse a verified existing
+        # resource or create a new one, never delete/overwrite either config.
+        if not api.path_exists(resource):
+            api.upload(str(updated),upload_path=f'Resources/jobs/{job.name}',overwrite=False)
         replacement=prefix+name
         check=Path(api.download(replacement,local_path=folder,overwrite=True))
         if json.loads(check.read_text(encoding='utf-8'))!=config:
