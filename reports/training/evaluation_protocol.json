@@ -118,5 +118,5 @@
   "purge_hours": 24,
   "training_label_end_utc": "2026-12-23T18:00:00+00:00",
   "first_validation_feature_utc": "2026-12-23T19:00:00+00:00",
-  "evaluated_at_utc": "2026-12-31T18:16:41.425979+00:00"
+  "evaluated_at_utc": "2026-12-31T18:33:38.868308+00:00"
 }

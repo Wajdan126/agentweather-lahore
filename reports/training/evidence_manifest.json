@@ -1,21 +1,21 @@
 {
-  "evaluated_at_utc": "2026-12-31T18:16:41.425979+00:00",
+  "evaluated_at_utc": "2026-12-31T18:33:38.868308+00:00",
   "files": {
-    "best_model_validation_forecasts.png": "e3db6b6999f30cb89da2dfd9fc9c43cd4c763f38cdf367af6a1e4e4e84473f79",
-    "best_models_by_metric.csv": "f06c68b2901609f28a80b4d4c8c963a614026889d8798fe7c6e081d86daab8ae",
+    "best_model_validation_forecasts.png": "2937e8e73f4eba09fef0fdf17bdf6989d7665c3dff4c108cde993308aac7ee12",
+    "best_models_by_metric.csv": "933e5bc13df01e6d892562dd7e0c6997c2f332c34b62853fec24c59678c9938a",
     "eda_all_metrics.png": "348d364a095a7406e6d109e7ec931f3204c756258014f9feeef113706c6d30e7",
-    "evaluation_protocol.json": "2b857a4fb9f838c935cb9760b70da84863416d92051fce319aaee46b02321a90",
+    "evaluation_protocol.json": "33a20763768de8208b4d0d07c0c250b0f9083f11702d5f26719980259d7de719",
     "historical_correlations.csv": "3c5c4ac0601db7a7c814617f3863749cdb800dbcc5663bebe79cac92a87cca11",
     "historical_eda_summary.csv": "0afd4c119e6c13fdb43b95481e130eaf0423841048cfd113550bf6fb659ffd2c",
-    "incumbent_validation_metrics.csv": "d3daa135d8527d3317c66365b062702d3dcdaee40cfc8fb502513bdd04867f2e",
-    "lstm_learning_curve.png": "8ea74861d838de0727f645633b2395c6dfcb9110755042e9aa12bec22275e956",
+    "incumbent_validation_metrics.csv": "c53ec55bef8bbd915082635f0004c275bc6c7f729903e4fed9e8e0f7a9c8d7cc",
+    "lstm_learning_curve.png": "194f5277f488b7a172cdd5680af7491d610960a0bf7bd5a1e826a6f3a749630d",
     "metric_correlations.png": "f9c4ace67f496aa03a55caee7a4ee8bc61ce3aff478da58abe4d4f1de87f214e",
-    "model_metrics.csv": "c2631e71d8a67d203cb8e93fcb5b02e4d9c161cd8755ff675dd4aff2333c67ae",
+    "model_metrics.csv": "53d3f419b1bbed41b61372fb95b8b6ed30a9e57ddaf1f5fe1d4b26c568ca4686",
     "model_rmse_comparison.png": "9046b3389b3a3845da9c6feb50c9bfabd5f7170895e717d43886f8a25bd66e2b",
-    "promotion_comparison.csv": "5a8b638c28f0d8d525f5382ad6f559e32ebf9b76c597d8dd8d9325ce84a19381",
+    "promotion_comparison.csv": "92f7aadc8d76920b93526110db620fe390085dd77e0925b88bb1fed141225aba",
     "random_forest_feature_importance.csv": "63ed2e132047edb7002c694a070426cb5bd54b28e28ece2107ae3d12ceb8ece9",
-    "sarimax_status.json": "1c24569e24821f5bbe6227d7b5bc24e0cd29026183a04aa45c4da7029b683244",
-    "training_metadata.json": "14d5362c772fdcb8240f63a5335f9e649878f58c2e70141b509391e5af938159",
-    "validation_predictions.csv": "309b232eb46da93658b440a6c8399519960b093e2c5d784c2f63c97a24c99717"
+    "sarimax_status.json": "a37179d4a1dcdfc78278c2c8d9986ba68648aecc080c04e11c99736a3e427564",
+    "training_metadata.json": "2a1a02c4182f49567c8e42d9760580c558912fc4463ab124e5d6366d8aadb256",
+    "validation_predictions.csv": "dfeb9b514ca5315e5245a6f5771155eae2434974cbe6b932425ac761978c6046"
   }
 }
