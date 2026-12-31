@@ -4,8 +4,8 @@
   "longitude": 74.3587,
   "timezone": "Asia/Karachi",
   "period": {
-    "start": "2026-10-01",
-    "end": "2026-12-30"
+    "start": "2026-10-02",
+    "end": "2026-12-31"
   },
   "frequency": "hourly",
   "live_sources": [
@@ -16,13 +16,15 @@
     "Open-Meteo Historical Forecast API",
     "Open-Meteo Air Quality API (CAMS Global)"
   ],
-  "historical_source_reason": "AQICN free historical downloads are daily; hourly raw history requires a separate data-platform request. Open-Meteo is used for the MVP backfill.",
+  "historical_source_reason": "The configured AQICN feed supplies current readings, not the hourly station history needed here. Open-Meteo/CAMS model estimates supply the initial backfill.",
   "imputation": "Past-only forward fill for gaps up to 6 hours, then expanding hour-of-day median, then expanding overall median. Missingness flags are retained.",
   "target_definition": "Each target is the observed metric 24 hours ahead.",
   "rows": {
-    "raw": 2184,
-    "featured": 2184,
-    "training": 2136,
+    "raw": 2162,
+    "featured": 2162,
+    "training": 2114,
     "forecast_input": 24
-  }
+  },
+  "data_cutoff_utc": "2026-12-31T01:00:00+00:00",
+  "live_source_carry_hours": 6
 }

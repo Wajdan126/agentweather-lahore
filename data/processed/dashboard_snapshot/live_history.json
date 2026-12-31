@@ -1,20 +1,5 @@
 [
   {
-    "source": "openweather",
-    "timestamp_utc": "2026-12-30T01:00:00+00:00",
-    "collected_at_utc": "2026-12-30T01:45:38.327819+00:00",
-    "payload": {
-      "source": "openweather",
-      "source_timestamp_utc": "2026-12-30T01:45:38+00:00",
-      "temperature_c": 5.99,
-      "humidity_pct": 87.0,
-      "wind_speed_mps": 1.54,
-      "wind_direction_deg": 270.0,
-      "precipitation_mm_1h": 0.0,
-      "weather_description": "mist"
-    }
-  },
-  {
     "source": "aqicn",
     "timestamp_utc": "2026-12-29T23:00:00+00:00",
     "collected_at_utc": "2026-12-30T01:15:14.760748+00:00",
@@ -50,15 +35,15 @@
   },
   {
     "source": "openweather",
-    "timestamp_utc": "2026-12-30T03:00:00+00:00",
-    "collected_at_utc": "2026-12-30T03:23:09.119491+00:00",
+    "timestamp_utc": "2026-12-30T01:00:00+00:00",
+    "collected_at_utc": "2026-12-30T01:45:38.327819+00:00",
     "payload": {
       "source": "openweather",
-      "source_timestamp_utc": "2026-12-30T03:23:09+00:00",
-      "temperature_c": 6.99,
-      "humidity_pct": 81.0,
+      "source_timestamp_utc": "2026-12-30T01:45:38+00:00",
+      "temperature_c": 5.99,
+      "humidity_pct": 87.0,
       "wind_speed_mps": 1.54,
-      "wind_direction_deg": 340.0,
+      "wind_direction_deg": 270.0,
       "precipitation_mm_1h": 0.0,
       "weather_description": "mist"
     }
@@ -82,17 +67,17 @@
   },
   {
     "source": "openweather",
-    "timestamp_utc": "2026-12-30T07:00:00+00:00",
-    "collected_at_utc": "2026-12-30T07:01:29.760191+00:00",
+    "timestamp_utc": "2026-12-30T03:00:00+00:00",
+    "collected_at_utc": "2026-12-30T03:23:09.119491+00:00",
     "payload": {
       "source": "openweather",
-      "source_timestamp_utc": "2026-12-30T07:00:54+00:00",
-      "temperature_c": 12.99,
-      "humidity_pct": 62.0,
-      "wind_speed_mps": 3.09,
-      "wind_direction_deg": 320.0,
+      "source_timestamp_utc": "2026-12-30T03:23:09+00:00",
+      "temperature_c": 6.99,
+      "humidity_pct": 81.0,
+      "wind_speed_mps": 1.54,
+      "wind_direction_deg": 340.0,
       "precipitation_mm_1h": 0.0,
-      "weather_description": "smoke"
+      "weather_description": "mist"
     }
   },
   {
@@ -114,6 +99,21 @@
   },
   {
     "source": "openweather",
+    "timestamp_utc": "2026-12-30T07:00:00+00:00",
+    "collected_at_utc": "2026-12-30T07:01:29.760191+00:00",
+    "payload": {
+      "source": "openweather",
+      "source_timestamp_utc": "2026-12-30T07:00:54+00:00",
+      "temperature_c": 12.99,
+      "humidity_pct": 62.0,
+      "wind_speed_mps": 3.09,
+      "wind_direction_deg": 320.0,
+      "precipitation_mm_1h": 0.0,
+      "weather_description": "smoke"
+    }
+  },
+  {
+    "source": "openweather",
     "timestamp_utc": "2026-12-30T11:00:00+00:00",
     "collected_at_utc": "2026-12-30T11:41:50.053122+00:00",
     "payload": {
@@ -125,6 +125,23 @@
       "wind_direction_deg": 320.0,
       "precipitation_mm_1h": 0.0,
       "weather_description": "haze"
+    }
+  },
+  {
+    "source": "aqicn",
+    "timestamp_utc": "2026-12-30T18:00:00+00:00",
+    "collected_at_utc": "2026-12-30T19:18:21.085916+00:00",
+    "payload": {
+      "source": "aqicn",
+      "source_timestamp_local": "2026-12-30T18:23:18Z",
+      "aqi": 314.0,
+      "pm25": 314.0,
+      "pm10": 171.0,
+      "o3": null,
+      "no2": null,
+      "so2": null,
+      "co": null,
+      "station_name": "Ravi Road"
     }
   },
   {
@@ -144,14 +161,31 @@
   },
   {
     "source": "aqicn",
-    "timestamp_utc": "2026-12-30T18:00:00+00:00",
-    "collected_at_utc": "2026-12-30T19:18:21.085916+00:00",
+    "timestamp_utc": "2026-12-30T22:00:00+00:00",
+    "collected_at_utc": "2026-12-30T23:31:45.935465+00:00",
     "payload": {
       "source": "aqicn",
-      "source_timestamp_local": "2026-12-30T18:23:18Z",
-      "aqi": 314.0,
-      "pm25": 314.0,
-      "pm10": 171.0,
+      "source_timestamp_local": "2026-12-30T22:37:33Z",
+      "aqi": 329.0,
+      "pm25": 329.0,
+      "pm10": 178.0,
+      "o3": null,
+      "no2": null,
+      "so2": null,
+      "co": null,
+      "station_name": "Ravi Road"
+    }
+  },
+  {
+    "source": "aqicn",
+    "timestamp_utc": "2026-12-30T23:00:00+00:00",
+    "collected_at_utc": "2026-12-31T00:20:48.938237+00:00",
+    "payload": {
+      "source": "aqicn",
+      "source_timestamp_local": "2026-12-30T23:21:33Z",
+      "aqi": 445.0,
+      "pm25": 445.0,
+      "pm10": 359.0,
       "o3": null,
       "no2": null,
       "so2": null,
@@ -175,23 +209,6 @@
     }
   },
   {
-    "source": "aqicn",
-    "timestamp_utc": "2026-12-30T22:00:00+00:00",
-    "collected_at_utc": "2026-12-30T23:31:45.935465+00:00",
-    "payload": {
-      "source": "aqicn",
-      "source_timestamp_local": "2026-12-30T22:37:33Z",
-      "aqi": 329.0,
-      "pm25": 329.0,
-      "pm10": 178.0,
-      "o3": null,
-      "no2": null,
-      "so2": null,
-      "co": null,
-      "station_name": "Ravi Road"
-    }
-  },
-  {
     "source": "openweather",
     "timestamp_utc": "2026-12-31T00:00:00+00:00",
     "collected_at_utc": "2026-12-31T00:20:48.237648+00:00",
@@ -207,15 +224,30 @@
     }
   },
   {
+    "source": "openweather",
+    "timestamp_utc": "2026-12-31T01:00:00+00:00",
+    "collected_at_utc": "2026-12-31T01:18:27.855927+00:00",
+    "payload": {
+      "source": "openweather",
+      "source_timestamp_utc": "2026-12-31T01:14:52+00:00",
+      "temperature_c": 7.99,
+      "humidity_pct": 93.0,
+      "wind_speed_mps": 2.06,
+      "wind_direction_deg": 310.0,
+      "precipitation_mm_1h": 0.0,
+      "weather_description": "mist"
+    }
+  },
+  {
     "source": "aqicn",
-    "timestamp_utc": "2026-12-30T23:00:00+00:00",
-    "collected_at_utc": "2026-12-31T00:20:48.938237+00:00",
+    "timestamp_utc": "2026-12-31T00:00:00+00:00",
+    "collected_at_utc": "2026-12-31T01:18:28.549420+00:00",
     "payload": {
       "source": "aqicn",
-      "source_timestamp_local": "2026-12-30T23:21:33Z",
-      "aqi": 445.0,
-      "pm25": 445.0,
-      "pm10": 359.0,
+      "source_timestamp_local": "2026-12-31T00:06:34Z",
+      "aqi": 377.0,
+      "pm25": 377.0,
+      "pm10": 215.0,
       "o3": null,
       "no2": null,
       "so2": null,

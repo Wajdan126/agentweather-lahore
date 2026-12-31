@@ -2,38 +2,58 @@
   "feature_groups": [
     {
       "name": "lahore_observations",
-      "version": 1,
+      "version": 2,
       "description": "Aligned and imputed hourly Lahore weather and air-quality observations.",
       "rows": 2162,
       "features": 30,
       "primary_key": [
-        "city"
+        "city",
+        "timestamp_utc"
       ],
       "event_time": "timestamp_utc",
-      "online_enabled": true
+      "storage_format": "HUDI",
+      "online_enabled": false
     },
     {
       "name": "lahore_engineered_features",
-      "version": 1,
+      "version": 2,
       "description": "Hourly Lahore time, lag, rolling, change, and missingness features.",
       "rows": 2138,
       "features": 113,
       "primary_key": [
-        "city"
+        "city",
+        "timestamp_utc"
       ],
       "event_time": "timestamp_utc",
-      "online_enabled": true
+      "storage_format": "HUDI",
+      "online_enabled": false
     },
     {
       "name": "lahore_training_features",
-      "version": 1,
+      "version": 2,
       "description": "Model-ready Lahore features with 24-hour-ahead labels.",
       "rows": 2114,
       "features": 121,
       "primary_key": [
-        "city"
+        "city",
+        "timestamp_utc"
       ],
       "event_time": "timestamp_utc",
+      "storage_format": "HUDI",
+      "online_enabled": false
+    },
+    {
+      "name": "lahore_live_api_records",
+      "version": 2,
+      "description": "Unmodified normalized live OpenWeather/AQICN payloads with source timestamps.",
+      "rows": 16,
+      "features": 5,
+      "primary_key": [
+        "city",
+        "source"
+      ],
+      "event_time": "timestamp_utc",
+      "storage_format": "HUDI",
       "online_enabled": false
     }
   ]

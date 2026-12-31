@@ -1,34 +1,122 @@
 {
   "aqi": {
-    "status": "trained",
-    "aic": 8321.33273165871
+    "converged": true,
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      24
+    ],
+    "min_ar_root": 1.0025391284836151
   },
   "temperature_c": {
-    "status": "trained",
-    "aic": 2764.6408322326133
+    "converged": true,
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      24
+    ],
+    "min_ar_root": 1.0055838098792564
   },
   "precipitation_mm": {
-    "status": "trained",
-    "aic": -298.83430249202513
+    "converged": true,
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      24
+    ],
+    "min_ar_root": 1.3417196406989556
   },
   "precipitation_probability_pct": {
-    "status": "trained",
-    "aic": 7785.422015045605
+    "converged": true,
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      24
+    ],
+    "min_ar_root": 1.046972143870048
   },
   "humidity_pct": {
-    "status": "trained",
-    "aic": 8552.402381379572
+    "converged": true,
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      24
+    ],
+    "min_ar_root": 1.011722358621322
   },
   "uv_index": {
-    "status": "trained",
-    "aic": -3058.1875942175375
+    "converged": true,
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      24
+    ],
+    "min_ar_root": 1.0010205149105214
   },
   "wind_speed_mps": {
-    "status": "trained",
-    "aic": 1942.753286478258
+    "converged": true,
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      24
+    ],
+    "min_ar_root": 1.1018310850404591
   },
   "wind_direction_deg": {
-    "status": "trained",
-    "aic": 19211.7926785422
+    "converged": true,
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      24
+    ],
+    "min_ar_root": 1.1163602101477008
   }
 }
