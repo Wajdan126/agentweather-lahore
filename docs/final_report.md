@@ -56,11 +56,29 @@ an internal Hudi metadata-index Avro bounds error in the legacy raw-record table
 The new raw-record version disables that optional metadata index at creation;
 it does not disable source storage, transactional upserts or readback validation.
 See [Hudi's metadata configuration](https://hudi.apache.org/docs/metadata/).
+A later verification exposed the same metadata-index Avro bounds error in an
+older agent-call table. Every upload now disables that optional index, including
+existing materialization jobs. The Python SDK uses persisted job resources, so
+creation options alone cannot update an old job. The pipeline retains the
+original JSON resource, uploads and reads back a checked replacement, and passes
+that replacement to the individual execution. It does not delete stored events
+or overwrite the registered job definition. This also avoids an unrelated
+generated-job `Job.save` validation error for the server-local runtime JAR path.
+The content-addressed resources are immutable: existing resources are read back
+and reused, and new resources are created without overwrite. No `DATASET_DELETE`
+permission is required. A real existing agent-call table subsequently completed
+materialization using this replacement resource successfully.
 At job start, persisted source records are merged with the repository cache;
 newer collection times win per source hour. Thus a failure after raw-record
 storage does not lose those readings on the next run. Queued production jobs
 check out current main, and record its actual code revision, rather than using a
 potentially older cache captured when the workflow was dispatched.
+After a scheduled historical request received HTTP 429, repeated full-archive
+downloads were replaced with an incremental refresh. Each run restores Hopsworks
+observations, verifies a complete older prefix and fetches the last three calendar
+days. It retains cached missingness flags and the same 90-day training span. A
+missing/gapped cache performs a full bootstrap rather than silently dropping
+history. This lowers free-API request volume without inventing observations.
 
 ## Missing values and features
 
@@ -111,12 +129,21 @@ the current model stays deployed. If no uncontaminated matured comparison window
 exists, training reports that condition instead of claiming a measured improvement.
 Model retrieval explicitly selects the highest registered promoted version.
 
-The corrected initial evaluation is in `reports/training/model_metrics.csv`,
+The latest evaluation is in `reports/training/model_metrics.csv`,
 `best_models_by_metric.csv`, `validation_predictions.csv` and `evaluation_protocol.json`.
 The promotion comparison is in `promotion_comparison.csv`. On December 30 the
 candidate's mean per-output RMSE ratio was 0.893 on the 24-hour matured comparison
 window, and Hopsworks registered it as version 7. This narrow comparison is evidence
 of a measured gate, not a claim of universal improvement on every metric.
+The December 31 evaluation at 01:28 UTC used 1,922 training rows, a 24-hour purge
+and 168 validation hours. Its candidate passed a 168-hour matched comparison with
+mean RMSE ratio **0.963188**, and was registered as **version 10**. All eight new
+SARIMAX fits converged. A bundle-level average improvement does not imply that
+every individual output improved; the per-output comparison is published directly.
+The final daily verification at 18:16 UTC used 1,939 training rows and 168
+validation hours, retained the 24-hour purge, and promoted version 12 with a
+matched-window mean RMSE ratio of **0.996234**. All eight statistical fits converged,
+and all 16 current training-evidence files passed the publication checks.
 
 The original Kaggle notebook and executed notebook are retained as development
 history. Their original scores are superseded by the corrected evaluation above.
@@ -125,11 +152,25 @@ by `agentweather/evaluation.py`.
 
 ## Model performance and limitations
 
-The corrected initial holdout selected SARIMAX for AQI, humidity, precipitation,
-rain probability, temperature and wind speed; Ridge for UV; persistence for wind
-direction. The saved tables, rather than an embedded stale table, are authoritative.
-For example the corrected temperature R2 was approximately 0.804 and UV R2 0.937.
-Precipitation and wind direction remained negative on that holdout. Such values
+The verified forecast uses registry bundle **12**, evaluated on December 31 at
+18:16 UTC. The scores below belong to that actual served bundle. Subsequent
+training tables may describe a later candidate; the dashboard always uses its
+served bundle's scores and protocol so a rejected candidate is not presented as
+the deployed model.
+
+| Output | RMSE | MAE | R² |
+|---|---:|---:|---:|
+| AQI (Random Forest) | 77.211 | 55.497 | -0.135 |
+| Temperature (°C, SARIMAX) | 2.055 | 1.557 | 0.656 |
+| Precipitation (mm, SARIMAX) | 0.863 | 0.239 | -0.050 |
+| Rain probability (percentage points, SARIMAX) | 27.474 | 13.692 | 0.305 |
+| Humidity (percentage points, SARIMAX) | 10.456 | 8.101 | 0.534 |
+| UV index (Ridge) | 0.298 | 0.158 | 0.934 |
+| Wind speed (m/s, SARIMAX) | 0.671 | 0.516 | 0.017 |
+| Wind direction (angular degrees, persistence) | 78.337 | 59.994 | 0.103 |
+
+AQI and precipitation have negative R² on this holdout, and wind-speed skill is
+weak. Such values
 are reported directly; a negative R2 means the prediction is worse than the
 evaluation's constant reference under that score.
 
@@ -181,9 +222,12 @@ concerns exposed work and loose objects. Audience advice is fixed and auditable;
 LLM text cannot change thresholds. AQI labels follow the
 [AirNow U.S. AQI categories](https://www.airnow.gov/aqi/aqi-basics/); activity advice
 is adapted from its [particle-pollution guidance](https://www.airnow.gov/sites/default/files/2023-03/air-quality-guide-for-particle-pollution_0.pdf).
-One highest-severity alert is retained per metric/hour. If generated text omits a
-required hazardous-AQI label, it is rejected in favor of the factual fallback and
-the original provider response is retained in the failed-call audit.
+One highest-severity alert is retained per metric/hour. Generated reports must
+cover all six categories, precipitation amount, and the correct peak AQI category.
+Missing coverage and overstated or understated AQI severity are rejected in favor
+of the complete factual fallback. The original provider response and rejection
+reason remain in the failed-call audit. Word boundaries prevent unrelated words
+such as "window" from satisfying required wind coverage.
 
 Automated tests cover threshold boundaries across all hazard categories and
 check distinct audience advice. Alert counts are per forecast hour and metric, so
@@ -204,6 +248,17 @@ Earlier HTTP 403 and empty-completion failures remain in development evidence.
 The corrected direct report call succeeded on December 30. Runtime calls can
 still fail due to provider/account limits; this is why failure logging and fallback
 behaviour are part of the implementation.
+
+The final hourly call returned text successfully, but a semantic review found
+that it called AQI 253 hazardous and omitted wind. The correct category is very
+unhealthy. The published report was replaced with the complete deterministic
+fallback, preserving the original provider response. A separate failed quality
+review and revised shared-state checkpoint were stored and read back from the
+ledger, call log and failure log at 19:02 UTC on December 31. This maintenance
+revision is a partial checkpoint cohort, not a new forecast: original forecast
+values, issue time, registered model and SHAP explanations remain unchanged.
+Complete-horizon model monitoring excludes such partial review cohorts. Future
+and cached reports pass the same coverage and severity checks before serving.
 
 ## Drift monitoring and notification
 
@@ -230,6 +285,12 @@ Threshold crossings are logged with time, metric, drift type, score, threshold a
 action. The hourly workflow emits a warning, opens a repository issue for the team
 if one is not already open, and runs extra training from Feature Store data using
 the same measured promotion gate. Healthy runs leave the current model in place.
+This path was exercised by the [scheduled December 31 run](https://github.com/Wajdan126/agentweather-lahore/actions/runs/52964033764):
+`aqi_change_24h` scored 3.478807 against the data-drift threshold of 3.0. The run
+persisted the event, emitted the team warning and executed extra model-family
+training. Its candidate passed the 168-hour comparison with mean RMSE ratio
+0.996911 and was registered as version 11. This is real operational evidence;
+full-horizon model-error monitoring still waits for matured targets.
 
 ## Logging, dashboard and automation
 
@@ -257,13 +318,18 @@ time steps. Explanations target the 24-hour-ahead raw model output. Physical
 clipping/angle wrapping occur afterward and are labelled. The sum of the base
 value and contributions is exported; approximate permutation explanations use a
 fixed seed and a documented reference background.
+Explanation exports accumulate contributions in double precision using a stable
+sum. A later AQI input exposed float32 accumulation loss of 0.0000123, which the
+strict additive check correctly rejected. Replaying that exact registered model
+and feature row with the corrected serialization passes both additivity and the
+unchanged served-forecast tolerance; no prediction or contribution is fabricated.
 
 GitHub Actions provides hourly ingestion/inference, daily complete evaluation,
 drift-triggered training, and push/PR regression tests. A shared concurrency group
 serializes production workflows with a multi-run queue, preserving pending daily
 training when recovery ticks arrive. The primary tick is minute 17 of each hour and a
-minute-47 recovery tick reruns stale work, skipping publications less than 60 minutes
-old. Daily training is scheduled at 00:43 UTC. Scheduling can be delayed or dropped
+minute-47 recovery tick reruns stale work, skipping forecasts whose issue time is
+less than 60 minutes old. Daily training is scheduled at 00:43 UTC. Scheduling can be delayed or dropped
 by the hosting service, so these free services provide no exact-time SLA;
 the dashboard's freshness indicator makes delays visible. The architecture runs
 on managed Hopsworks, GitHub Actions and Streamlit services with no always-on
@@ -271,6 +337,10 @@ user-managed server.
 Every training publication now includes matching CSVs, regenerated figures, fit
 diagnostics and metadata. The dashboard separates latest station observations
 from forecasts and flags large AQI drops for inspection without altering predictions.
+CSV/JSON evidence hashes normalize only Git's LF/CRLF line endings, allowing the
+same publication to verify on Linux and Windows; image hashes remain byte-exact.
+Measured drift scores and thresholds, including checks below threshold, are
+persisted in shared state and displayed in the activity panel.
 
 The identity-aware ledger starts a new monitoring history. Model-error monitoring
 is explicitly labelled as warming up until a 24-hour run has matured; data-drift
@@ -312,18 +382,35 @@ future API availability, but they exercise the corrected contracts and failure p
 
 ## Verified cloud evidence
 
-- [Corrected hourly run](https://github.com/Wajdan126/agentweather-lahore/actions/runs/52655732105)
+- [Final hourly run](https://github.com/Wajdan126/agentweather-lahore/actions/runs/53014674546)
   completed ingestion, Feature Store readback, inference, four agents, champion
   SHAP, packet validation, audit submission and publication.
-- [Corrected daily run](https://github.com/Wajdan126/agentweather-lahore/actions/runs/52655942248)
-  completed fresh Feature Store training, all model-family evaluation, validation
-  and publication. It retained registry version 7 because the new candidate did
-  not pass the matched-window improvement gate (`promoted: false`).
-- A subsequent direct readback detected and repaired one asynchronous ledger
+- [Final daily run](https://github.com/Wajdan126/agentweather-lahore/actions/runs/53014038834)
+  completed fresh source ingestion, all four Hudi writes, Feature Store training
+  readback, all model-family evaluation, bundle validation and version-12
+  promotion. All 16 freshly generated evidence files passed timestamp/hash checks
+  before publication. Local verification of the GitHub-published files also passes.
+- An earlier direct readback detected and repaired one asynchronous ledger
   materialization failure caused by the free-tier CPU quota. Uploads now wait
   sequentially, and the hourly workflow includes a persisted-audit verification
   step rather than accepting queued writes as completed storage.
 - [Feature Store readback evidence](feature_store_verification.json) confirms
-  192 persisted forecasts, full 873-character prompts, response records up to
-  14,531 characters, and the saved checkpoint. A subsequent invocation restored
-  the graph state from that ledger successfully.
+  192 persisted forecasts, all 23 normalized source payloads, full prompts up to
+  1,007 characters, response records up to 14,459 characters, and the saved
+  checkpoint. The graph restored state from the previous ledger checkpoint.
+  Its separate report-quality appendix confirms one exact review record in each
+  of the ledger, call log and failure log after the factual report correction.
+- The final hourly run measured 111 data-drift features and one threshold event
+  (`aqi_change_24h`, score 3.222848 against 3.0). The extra training branch ran
+  successfully after publication. Its later candidate evidence is timestamped
+  separately from the version-12 bundle serving this forecast.
+- [Regression run](https://github.com/Wajdan126/agentweather-lahore/actions/runs/53019089893)
+  passed all 72 tests. Local packet validation confirms 24 future hours, eight
+  outputs, genuine champion SHAP and five model comparisons; all 16 current
+  training-evidence artifacts pass their timestamp/hash checks.
+
+The current AQICN feed's last station reading is stale. Its fresh collection is
+flagged unavailable and the last observed value remains explicitly labelled;
+supplemental data support the forecast. The app does not present these forecasts
+as newly measured station readings. Free scheduling delays and the initial
+24-hour model-error monitoring warm-up remain visible operational limitations.

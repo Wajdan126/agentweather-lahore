@@ -8,6 +8,7 @@ Hourly weather and air-quality forecasting for Lahore, Pakistan (31.5204 N,
 - [Public dashboard](https://agentweather-lahore-7gsfcdwn32dpmzayww5gr2.streamlit.app/)
 - [Final project report](docs/final_report.md)
 - [Requirements and evidence checklist](docs/compliance.md)
+- [Final submission review](docs/submission_review.md)
 - [Repository](https://github.com/Wajdan126/agentweather-lahore)
 - [Automation and run evidence](https://github.com/Wajdan126/agentweather-lahore/actions)
 
@@ -28,6 +29,9 @@ with the Lahore timezone. The dashboard exposes publication and observation time
    carries forward for at most six hours, and is superseded by a newer reading.
    Before collection, the pipeline restores source records from Hopsworks and
    merges them with the cache, retaining readings from failed/unpublished runs.
+   After the initial backfill it reuses a complete persisted observation prefix
+   and refreshes the last three calendar days, reducing historical API usage.
+   Missing or gapped caches use a full bootstrap; training history is not shortened.
 2. Open-Meteo archived forecasts and CAMS model estimates supplement history,
    gaps, UV, rain probability and pollutant concentrations. They are explicitly
    distinguished from measured station observations. No paid historical API is needed.
@@ -121,7 +125,7 @@ visible warning identifies stale forecasts. API credentials are not needed in St
 ## Automation
 
 - Hourly: primary schedule at minute 17 and recovery check at minute 47 UTC;
-  snapshots less than 60 minutes old skip redundant scheduled work. Live ingestion,
+  forecast issue times less than 60 minutes old skip redundant scheduled work. Live ingestion,
   feature upload/readback, registered-model download,
   four agents, real champion SHAP, lossless audit upload and snapshot publication.
 - Daily at 00:43 UTC: fresh ingestion, Feature Store training readback, all model
@@ -141,6 +145,11 @@ Hopsworks background Spark statistics are disabled on both new and existing
 groups to avoid competing with materialization on the free instance. Historical
 EDA and drift statistics are computed by the pipeline instead. Readback compares
 actual stored values, not just the newest timestamp.
+The optional Hudi internal metadata index is also disabled for every write.
+Existing Python materialization jobs keep their original configuration resource;
+the pipeline uploads a checked replacement resource and passes it to that
+execution. This avoids the Hudi metadata-index Avro bounds failure without
+deleting tables, changing their versions or rewriting registered job definitions.
 Each feature/audit group uses its own short-lived Hopsworks client process.
 Transient Hopsworks/HDFS connection failures retry only that idempotent group
 in a fresh process, at most three times. Invalid schemas and other permanent

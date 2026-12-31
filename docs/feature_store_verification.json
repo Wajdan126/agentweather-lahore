@@ -55,5 +55,23 @@
       "format": "HUDI",
       "automatic_statistics": false
     }
+  },
+  "report_quality_review": {
+    "verified_at_utc": "2026-12-31T19:02:12.941951+00:00",
+    "run_id": "report_quality_review_b5a7df8feacd434a9df870e61dd1e80c",
+    "groups": {
+      "lahore_forecast_ledger": {
+        "version": 3,
+        "verified_review_rows": 1
+      },
+      "lahore_agent_calls": {
+        "version": 2,
+        "verified_review_rows": 1
+      },
+      "lahore_failure_log": {
+        "version": 2,
+        "verified_review_rows": 1
+      }
+    }
   }
 }

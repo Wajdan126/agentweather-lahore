@@ -18,6 +18,7 @@ from agentweather.observability import prepare_log_groups
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apply',action='store_true')
+    parser.add_argument('--resume',type=Path,help='Resume a retained review after a transient storage failure')
     args=parser.parse_args()
     destination=ROOT/'data/processed/dashboard_snapshot'
     path=destination/'dashboard_data.json'
@@ -56,9 +57,22 @@ def main():
         'model_bundle_id':packet['model_bundle']['id'],'model_version':packet['model_bundle']['registry_version'],
         'model_family':packet['champions'][metric],'validation_rmse':baseline,'state_snapshot':json.dumps(state)}
     logdir=ROOT/'artifacts'/run_id
-    _append_jsonl(logdir/'agent_calls.jsonl',[row])
-    _append_jsonl(logdir/'failure_log.jsonl',[row])
-    _append_jsonl(logdir/'forecast_ledger.jsonl',[checkpoint])
+    if args.resume:
+        logdir=args.resume.resolve()
+        if logdir.parent!=ROOT/'artifacts' or not logdir.name.startswith('report_quality_review_'):
+            raise ValueError('Resume requires a retained project review directory')
+        row=json.loads((logdir/'agent_calls.jsonl').read_text(encoding='utf-8').splitlines()[0])
+        checkpoint=json.loads((logdir/'forecast_ledger.jsonl').read_text(encoding='utf-8').splitlines()[0])
+        saved=json.loads(checkpoint['state_snapshot'])
+        if (saved['report_signature']!=state['report_signature'] or
+                checkpoint['model_bundle_id']!=packet['model_bundle']['id'] or
+                saved['report_quality']['original_report_sha256']!=hashlib.sha256(original.encode()).hexdigest()):
+            raise ValueError('Published forecast/report changed; create a new quality review')
+        state=saved;review=state['report_quality'];replacement=state['report'];run_id=checkpoint['run_id']
+    else:
+        _append_jsonl(logdir/'agent_calls.jsonl',[row])
+        _append_jsonl(logdir/'failure_log.jsonl',[row])
+        _append_jsonl(logdir/'forecast_ledger.jsonl',[checkpoint])
     subprocess.run([sys.executable,str(ROOT/'scripts/upload_agent_logs.py'),'--log-dir',str(logdir),
                     '--manifest',str(logdir/'manifest.json')],cwd=ROOT,check=True)
     project=_login(HopsworksConfig.from_env());store=project.get_feature_store()

@@ -10,6 +10,7 @@ sequential runner preserves the exact node order and state contract.
 from __future__ import annotations
 
 import json
+import re
 import hashlib
 import os
 import time
@@ -253,15 +254,15 @@ def aqi_category(value: float) -> str:
 
 
 def report_quality_issues(forecast: pd.DataFrame, report: str) -> list[str]:
-    text=report.lower()
+    text=' '.join(report.lower().split())
     issues=[]
-    required={'temperature':('temperature','°c'),'precipitation':('rain','precipitation'),
-              'humidity':('humidity',),'UV':('uv','ultraviolet'),'wind':('wind',),
-              'AQI':('aqi','air quality')}
-    for label,words in required.items():
-        if not any(word in text for word in words):
+    required={'temperature':r'\btemperatures?\b|°\s*c','precipitation':r'\brain(?:fall)?\b|\bprecipitation\b',
+              'humidity':r'\bhumidity\b','UV':r'\buv\b|\bultraviolet\b','wind':r'\bwinds?\b',
+              'AQI':r'\baqi\b|\bair\s+quality\b'}
+    for label,pattern in required.items():
+        if not re.search(pattern,text):
             issues.append(f'missing {label} coverage')
-    if 'mm' not in text:
+    if not re.search(r'\bmm\b',text):
         issues.append('missing precipitation amount in mm')
     peak=float(forecast.aqi.max())
     category=aqi_category(peak)

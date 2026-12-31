@@ -12,7 +12,7 @@ def forecast(aqi=253):
 
 
 def test_overstated_aqi_and_missing_wind_use_factual_fallback_and_preserve_response(tmp_path,monkeypatch):
-    original='Temperature 12 C, rain 3% and 0.02 mm, UV 3, humidity 89%. AQI 253 is hazardous and very unhealthy.'
+    original='Forecast window: tomorrow. Temperature 12 C, rain 3% and 0.02 mm, UV 3, humidity 89%. AQI 253 is hazardous and very unhealthy.'
     monkeypatch.setattr('agentweather.agents._groq_report',lambda prompt,fallback:
         (original,{'provider':'groq','status':'success','prompt':prompt,'response':original}))
     run_agent_graph(forecast(),output_dir=tmp_path)
