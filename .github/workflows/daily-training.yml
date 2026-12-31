@@ -37,26 +37,37 @@ jobs:
         id: deps
         run: python -m pip install -r ci/requirements-full.txt
       - name: Restore durable source readings
+        id: restore_sources
         run: python scripts/retry_command.py -- python scripts/restore_source_history.py
       - name: Build the latest training data
+        id: build_data
         run: python scripts/refresh_live_features.py
       - name: Upload refreshed features to Hopsworks
+        id: upload_features
         run: python scripts/upload_hopsworks.py
       - name: Fetch training features from Hopsworks
+        id: read_training
         run: python scripts/retry_command.py -- python scripts/fetch_training_features.py
       - name: Download incumbent for a fair validation comparison
+        id: incumbent
         run: python scripts/download_models.py --output-dir artifacts/incumbent
       - name: Finalize champion models
+        id: train
         run: python scripts/finalize_models.py --training-path data/processed/training_from_feature_store.csv --output-dir artifacts/candidate
       - name: Validate the model registry bundle
+        id: validate_bundle
         run: python scripts/register_models.py --bundle-dir artifacts/candidate --dry-run
       - name: Register the champion bundle in Hopsworks
+        id: register
         run: python scripts/register_models.py --bundle-dir artifacts/candidate
       - name: Regenerate all figures and matching training metadata
+        id: figures
         run: python scripts/render_training_evidence.py
       - name: Verify matching figures, CSVs and metadata
+        id: verify_evidence
         run: python scripts/verify_training_evidence.py
       - name: Publish fresh evaluation evidence
+        id: publish
         run: python scripts/publish_outputs.py --training
       - name: Record failed training steps
         if: failure() && steps.deps.outcome == 'success'

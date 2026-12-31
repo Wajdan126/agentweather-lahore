@@ -53,18 +53,25 @@ jobs:
         id: deps
         run: python -m pip install -r ci/requirements-full.txt
       - name: Restore durable source readings
+        id: restore_sources
         run: python scripts/retry_command.py -- python scripts/restore_source_history.py
       - name: Refresh hourly feature data
+        id: refresh_features
         run: python scripts/refresh_live_features.py
       - name: Upload refreshed feature groups
+        id: upload_features
         run: python scripts/upload_hopsworks.py
       - name: Read inference history from Hopsworks
+        id: read_features
         run: python scripts/retry_command.py -- python scripts/fetch_live_features.py
       - name: Download the registered champion bundle
+        id: download_model
         run: python scripts/download_models.py
       - name: Compute recent model errors
+        id: model_monitoring
         run: python scripts/compute_recent_errors.py
       - name: Run the four-agent workflow
+        id: agents
         run: >-
           python scripts/run_agents.py
           --features data/processed/features_from_store.csv
@@ -72,13 +79,17 @@ jobs:
           --live-features data/processed/forecast_input.csv
           --recent-errors data/processed/recent_forecast_errors.json
       - name: Build dashboard packet and production SHAP explanations
+        id: snapshot
         run: python scripts/build_dashboard_snapshot.py
       - name: Verify submission packet contract
+        id: verify_packet
         run: python scripts/verify_submission.py
       # Complete and persist the forecast before optional drift-triggered training.
       - name: Upload agent audit logs
+        id: upload_audit
         run: python scripts/upload_agent_logs.py
       - name: Verify persisted full audit records and checkpoint
+        id: verify_store
         run: python scripts/retry_command.py -- python scripts/verify_feature_store.py
       - name: Publish latest dashboard snapshot
         id: publish

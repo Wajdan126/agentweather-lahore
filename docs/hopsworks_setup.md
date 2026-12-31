@@ -47,12 +47,14 @@ python scripts/refresh_live_features.py
 python scripts/upload_hopsworks.py
 ```
 
-The upload uses the Python engine and creates or upserts three groups:
+The upload uses the Python engine and creates or upserts four groups:
 
 - `lahore_observations` v2: offline hourly observations.
 - `lahore_engineered_features` v2: offline inference history.
 - `lahore_training_features` v2: offline features and 24-hour labels.
-- `lahore_live_api_records` Hudi v1: normalized source payloads and collection times.
+- `lahore_live_api_records` Hudi v2: normalized source payloads and collection times,
+  with the optional Hudi metadata index disabled at creation. Legacy v1 is retained
+  as migration recovery input after an internal metadata-index failure.
 
 The three v2 groups use `city`/`timestamp_utc` keys and `timestamp_utc` event time.
 The raw-payload group uses `city`/`source` keys with source-hour event time.
