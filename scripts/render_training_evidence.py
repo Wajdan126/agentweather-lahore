@@ -1,9 +1,11 @@
 """Render current evaluation figures and metadata, replacing superseded report plots."""
 import json
 import joblib
-import hashlib
+import sys
 import argparse
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from agentweather.provenance import evidence_digest
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
@@ -44,5 +46,5 @@ else:
     raise FileNotFoundError('Fresh evaluation LSTM history is required to publish matching training evidence')
 evidence_files=[p for p in root.iterdir() if p.is_file() and p.suffix in {'.csv','.json','.png'} and p.name!='evidence_manifest.json']
 (root/'evidence_manifest.json').write_text(json.dumps({'evaluated_at_utc':protocol['evaluated_at_utc'],
-    'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(evidence_files)}},indent=2))
+    'files':{p.name:evidence_digest(p) for p in sorted(evidence_files)}},indent=2))
 print('Rendered current model comparison, validation forecasts, correlations, LSTM history and metadata')

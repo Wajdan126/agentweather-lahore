@@ -14,6 +14,17 @@ from agentweather.monitoring import recent_forecast_errors
 from scripts.check_freshness import needs_refresh
 
 
+def test_evidence_hash_accepts_git_line_endings_but_rejects_changed_values(tmp_path):
+    from agentweather.provenance import evidence_digest
+    path=tmp_path/'scores.csv'
+    path.write_bytes(b'metric,rmse\naqi,42\n')
+    original=evidence_digest(path)
+    path.write_bytes(b'metric,rmse\r\naqi,42\r\n')
+    assert evidence_digest(path)==original
+    path.write_bytes(b'metric,rmse\r\naqi,43\r\n')
+    assert evidence_digest(path)!=original
+
+
 @pytest.mark.parametrize('payload', [{}, {'choices':[]}, {'choices':None},
     {'choices':[{'message':{'content':None}}]}, {'choices':[{'message':{'content':12}}]},
     {'choices':[None]}, {'choices':[{'message':{'content':''}}]}])

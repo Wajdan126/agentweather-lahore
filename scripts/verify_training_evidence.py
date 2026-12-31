@@ -1,8 +1,10 @@
 """Reject stale or mismatched figures/metadata before publishing evaluation evidence."""
-import hashlib
 import json
+import sys
 from pathlib import Path
 import pandas as pd
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from agentweather.provenance import evidence_digest
 
 
 def verify(root=Path('reports/training')):
@@ -16,7 +18,7 @@ def verify(root=Path('reports/training')):
               'best_model_validation_forecasts.png','eda_all_metrics.png','training_metadata.json'}
     assert required.issubset(evidence['files']), 'Required training evidence is missing'
     for name,digest in evidence['files'].items():
-        assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest, f'Stale or modified evidence: {name}'
+        assert evidence_digest(root/name)==digest, f'Stale or modified evidence: {name}'
     scores=pd.read_csv(root/'model_metrics.csv')
     expected=pd.DataFrame(metadata['scores'])
     pd.testing.assert_frame_equal(scores,expected,check_exact=False,rtol=1e-10)

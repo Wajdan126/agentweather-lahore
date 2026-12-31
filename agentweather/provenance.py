@@ -5,6 +5,15 @@ import subprocess
 from pathlib import Path
 
 
+def evidence_digest(path):
+    """Hash text consistently across Git's LF/CRLF checkouts; images stay byte-exact."""
+    path=Path(path)
+    data=path.read_bytes()
+    if path.suffix.lower() in {'.csv','.json'}:
+        data=data.replace(b'\r\n',b'\n')
+    return hashlib.sha256(data).hexdigest()
+
+
 def code_revision():
     try:
         return subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[1],
