@@ -20,11 +20,11 @@
   "imputation": "Past-only forward fill for gaps up to 6 hours, then expanding hour-of-day median, then expanding overall median. Missingness flags are retained.",
   "target_definition": "Each target is the observed metric 24 hours ahead.",
   "rows": {
-    "raw": 2162,
-    "featured": 2162,
-    "training": 2114,
+    "raw": 2163,
+    "featured": 2163,
+    "training": 2115,
     "forecast_input": 24
   },
-  "data_cutoff_utc": "2026-12-31T01:00:00+00:00",
+  "data_cutoff_utc": "2026-12-31T02:00:00+00:00",
   "live_source_carry_hours": 6
 }

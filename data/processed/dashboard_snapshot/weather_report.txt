@@ -1,2 +1,2 @@
-**Lahore Weather Report (2026‑12‑31 01:00 UTC – 2027‑01‑01 00:00 UTC)**
-Temperatures will range from 6.0 °C to 15.0 °C, with a peak rain probability of 3 % and a maximum hourly precipitation of 0.0 mm. UV index will peak at 3.2. Air quality will be unhealthy to very unhealthy, with AQI values between 394 and 439, and very high humidity (53 %–94 %) is expected. Wind will be light, peaking at 1.5 m/s from 310° in the final hour.
+**Lahore Weather Report (UTC 2026‑12‑31 03:00 – 2027‑01‑01 02:00)**
+The forecast calls for temperatures ranging from 7.9 °C to 15.4 °C, with a peak rain probability of only 3 % and no precipitation expected. UV exposure will peak at an index of 3.2. Air quality is hazardous throughout the period, with AQI values between 432 and 462, prompting repeated hazardous alerts for all residents. Humidity will vary from 52 % to 88 %, and wind speeds will not exceed 1.9 m s⁻¹, blowing from a final‑hour direction of 220°.

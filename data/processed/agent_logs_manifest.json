@@ -2,8 +2,10 @@
   "feature_groups": [
     {
       "name": "lahore_forecast_ledger",
-      "rows": 385,
-      "features": 7,
+      "version": 3,
+      "storage_format": "HUDI",
+      "rows": 192,
+      "features": 14,
       "primary_key": [
         "city",
         "event_id"
@@ -13,7 +15,9 @@
     },
     {
       "name": "lahore_agent_calls",
-      "rows": 12,
+      "version": 2,
+      "storage_format": "HUDI",
+      "rows": 4,
       "features": 12,
       "primary_key": [
         "city",
@@ -24,7 +28,9 @@
     },
     {
       "name": "lahore_alerts",
-      "rows": 50,
+      "version": 2,
+      "storage_format": "HUDI",
+      "rows": 25,
       "features": 12,
       "primary_key": [
         "city",
@@ -35,7 +41,9 @@
     },
     {
       "name": "lahore_drift_log",
-      "rows": 0,
+      "version": 2,
+      "storage_format": "HUDI",
+      "rows": 1,
       "features": 8,
       "primary_key": [
         "city",
@@ -46,7 +54,9 @@
     },
     {
       "name": "lahore_failure_log",
-      "rows": 1,
+      "version": 2,
+      "storage_format": "HUDI",
+      "rows": 0,
       "features": 10,
       "primary_key": [
         "city",
