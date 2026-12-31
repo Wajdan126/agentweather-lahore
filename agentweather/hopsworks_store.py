@@ -15,6 +15,11 @@ from .config import load_dotenv
 # Version 1 was originally created as Delta; get_or_create cannot migrate its
 # storage format. Preserve it and use explicit Hudi groups for production writes.
 FEATURE_GROUP_VERSION = 2
+RAW_RECORD_GROUP_VERSION = 2
+# The legacy source table's internal metadata index failed with an Avro
+# ArrayIndexOutOfBoundsException. Keep that table intact and initialize v2
+# without this optional file/column-statistics index; the data remain Hudi.
+RAW_RECORD_WRITE_OPTIONS = {'hoodie.metadata.enable': 'false'}
 
 
 @dataclass(frozen=True)
@@ -252,7 +257,7 @@ def upload_to_hopsworks(
                               'collected_at_utc':r['collected_at_utc'],
                               'payload':json.dumps(r['payload'])} for r in rows])
         if not live.empty:
-            uploads.append(FeatureGroupUpload('lahore_live_api_records',1,'Unmodified normalized live OpenWeather/AQICN payloads with source timestamps.',live,False))
+            uploads.append(FeatureGroupUpload('lahore_live_api_records',RAW_RECORD_GROUP_VERSION,'Unmodified normalized live OpenWeather/AQICN payloads with source timestamps.',live,False))
     manifest_path = write_manifest(uploads, Path(data_dir) / "processed" / "hopsworks_manifest.json")
     if only_group:
         uploads=[upload for upload in uploads if upload.name==only_group]
@@ -277,7 +282,8 @@ def upload_to_hopsworks(
             statistics_config=False,
         )
         disable_background_statistics(feature_group)
-        feature_group.insert(upload.frame, operation="upsert", wait=True)
+        options = {'write_options': dict(RAW_RECORD_WRITE_OPTIONS)} if upload.name == 'lahore_live_api_records' else {}
+        feature_group.insert(upload.frame, operation="upsert", wait=True, **options)
         row_counts[upload.name] = len(upload.frame)
 
     return UploadSummary(

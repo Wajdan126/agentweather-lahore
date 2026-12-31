@@ -50,7 +50,12 @@ groups version 2, with explicit city/timestamp keys. The original version-1 grou
 were stored as Delta despite later creation options requesting Hudi; those legacy
 groups are preserved. Using new versions performs a real storage migration and
 avoids the Delta client adapter that produced HDFS connection resets/stalled writes.
-Source-payload Hudi v1 and audit/ledger groups retain their own versions.
+Source payloads use Hudi v2, with legacy v1 retained for migration recovery;
+audit/ledger groups retain their own versions. A subsequent daily run exposed
+an internal Hudi metadata-index Avro bounds error in the legacy raw-record table.
+The new raw-record version disables that optional metadata index at creation;
+it does not disable source storage, transactional upserts or readback validation.
+See [Hudi's metadata configuration](https://hudi.apache.org/docs/metadata/).
 At job start, persisted source records are merged with the repository cache;
 newer collection times win per source hour. Thus a failure after raw-record
 storage does not lose those readings on the next run. Queued production jobs

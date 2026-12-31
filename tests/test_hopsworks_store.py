@@ -18,8 +18,9 @@ class FakeFeatureGroup:
     def __init__(self):
         self.inserted = []
 
-    def insert(self, frame, operation, wait=False):
+    def insert(self, frame, operation, wait=False, write_options=None):
         self.inserted.append((frame.copy(), operation))
+        self.write_options = write_options
 
 
 class FakeFeatureStore:
@@ -163,6 +164,34 @@ class HopsworksStoreTests(unittest.TestCase):
         self.assertEqual(summary.groups,{'lahore_engineered_features':3})
         self.assertEqual(len(fake.project.feature_store.calls),1)
         self.assertEqual(fake.project.feature_store.calls[0]['name'],'lahore_engineered_features')
+
+    def test_raw_source_migration_preserves_payload_and_disables_broken_metadata_index(self):
+        import json
+        path=self.root/'processed/dashboard_snapshot/live_history.json'
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps([{'source':'aqicn','timestamp_utc':'2026-01-01T00:00:00Z',
+            'collected_at_utc':'2026-01-01T00:10:00Z','payload':{'aqi':321}}]))
+        fake=FakeHopsworks()
+        upload_to_hopsworks(HopsworksConfig('agentweather','secret'),self.root,
+            hopsworks_module=fake,only_group='lahore_live_api_records')
+        self.assertEqual(fake.project.feature_store.calls[0]['version'],2)
+        group=fake.project.feature_store.groups[0]
+        self.assertEqual(group.write_options,{'hoodie.metadata.enable':'false'})
+        self.assertEqual(json.loads(group.inserted[0][0].payload.iloc[0]),{'aqi':321})
+
+    def test_restore_source_history_uses_legacy_only_during_migration(self):
+        from scripts.restore_source_history import restore_records
+        frame=pd.DataFrame([{'source':'aqicn','timestamp_utc':pd.Timestamp('2026-01-01',tz='UTC'),
+            'collected_at_utc':'2026-01-01T00:10:00Z','payload':'{"aqi":321}'}])
+        class Store:
+            def __init__(self): self.versions=[]
+            def get_feature_group(self,name,version):
+                self.versions.append(version)
+                if version==2: raise RuntimeError('Feature group not found')
+                return FakeReadableFeatureGroup(frame)
+        store=Store()
+        self.assertEqual(restore_records(store)[0]['payload'],{'aqi':321})
+        self.assertEqual(store.versions,[2,1])
 
 
 if __name__ == "__main__":

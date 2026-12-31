@@ -1,4 +1,4 @@
-"""Retrain validated AgentWeather champions on all available training rows."""
+"""Evaluate and fit champions on the purged training partition, preserving holdout labels."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
 """Four-agent reasoning workflow for AgentWeather.
 
 The workflow is deliberately deterministic by default.  It can run in a local
-checkout and in CI without an LLM, while the report node exposes a small
-fallback interface for a future LLM provider.  If LangGraph is installed, the
+checkout and in CI without an LLM, while the report node uses Groq when
+configured and retains deterministic fallbacks. If LangGraph is installed, the
 same four functions are wired as graph nodes.  Otherwise a dependency-free
 sequential runner preserves the exact node order and state contract.
 """

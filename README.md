@@ -37,7 +37,9 @@ with the Lahore timezone. The dashboard exposes publication and observation time
 4. Raw readings, observations, engineered features and training frames are
    uploaded to Hopsworks. Observations/features/training use offline Hudi groups
    version 2; the original Delta version-1 groups remain as history. Source payloads
-   use their existing Hudi version-1 group. Inference and training read back and
+   use Hudi version 2 with the optional internal metadata index disabled after a
+   legacy-index failure; version 1 is retained and used for migration recovery.
+   Inference and training read back and
    validate stored values before use.
 5. The Forecast Agent loads features and the latest registered bundle through
    its forecast callback; Alert, Weather Report and Drift nodes share graph state.

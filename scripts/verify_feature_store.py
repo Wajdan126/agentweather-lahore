@@ -40,8 +40,9 @@ def main():
                 state = max(checkpoints,key=lambda value:value['last_run_utc'])
                 evidence.update(ledger_checkpoint_utc=state['last_run_utc'],
                                 ledger_previous_run_utc=state.get('previous_run_utc'), checkpoint_restorable=True)
-        raw = store.get_feature_group(name='lahore_live_api_records',version=1).select_all().read()
-        evidence['groups']['lahore_live_api_records'] = {'version':1,'persisted_rows':len(raw)}
+        from agentweather.hopsworks_store import RAW_RECORD_GROUP_VERSION
+        raw = store.get_feature_group(name='lahore_live_api_records',version=RAW_RECORD_GROUP_VERSION).select_all().read()
+        evidence['groups']['lahore_live_api_records'] = {'version':RAW_RECORD_GROUP_VERSION,'persisted_rows':len(raw)}
         evidence['feature_storage'] = {}
         for name in ('lahore_observations','lahore_engineered_features','lahore_training_features'):
             group=store.get_feature_group(name=name,version=FEATURE_GROUP_VERSION)

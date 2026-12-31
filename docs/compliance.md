@@ -3,7 +3,7 @@
 | Requirement | Implementation / evidence |
 |---|---|
 | Lahore, next 24 hours, all six categories | `forecast.py`, eight outputs in dashboard packet |
-| OpenWeather + AQICN ingestion | `refresh_live_features.py`, `live_history.json`, Hopsworks `lahore_live_api_records` |
+| OpenWeather + AQICN ingestion | `refresh_live_features.py`, `live_history.json`, Hopsworks `lahore_live_api_records` v2 (legacy v1 recovery) |
 | Alignment, documented imputation, derived features | `features.py`, causal-imputation regression test |
 | Historical backfill with same feature code | `backfill.py`, current data-status provenance |
 | Shift targets 24h, latest 24 inference-only | `split_training_and_forecast` |
