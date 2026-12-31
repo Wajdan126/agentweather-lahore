@@ -120,6 +120,7 @@ def main():
         packet[name]=[json.loads(line) for line in (out/f'{name}.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     monitoring=Path('data/processed/recent_forecast_errors.status.json')
     packet['monitoring']=json.loads(monitoring.read_text()) if monitoring.exists() else {'status':'available'}
+    packet['drift_checks']=json.loads(Path('artifacts/agent_logs/run_summary.json').read_text(encoding='utf-8')).get('drift_checks',[])
     (out/'dashboard_data.json').write_text(json.dumps(packet,indent=2,allow_nan=False),encoding='utf-8')
     print(f'Published {len(explanations)} genuine champion SHAP explanations and dashboard packet')
 if __name__=='__main__': main()

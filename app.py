@@ -92,6 +92,10 @@ with tabs[2]:
     st.dataframe(pd.DataFrame(packet['agent_calls']),hide_index=True,width='stretch')
     st.subheader('Drift events and monitoring')
     st.json(packet.get('monitoring',{}))
+    checks=packet.get('drift_checks',[])
+    if checks:
+        st.caption('Measured drift scores and thresholds, including checks below the retraining threshold.')
+        st.dataframe(pd.DataFrame(checks),hide_index=True,width='stretch')
     if packet.get('monitoring',{}).get('status')=='insufficient_history':
         st.info('Model-error monitoring is warming up: a complete 24-hour forecast must mature before it can be compared with observations. Data-drift checks still run.')
     if packet['drift_log']: st.dataframe(pd.DataFrame(packet['drift_log']),hide_index=True)

@@ -48,3 +48,14 @@ def test_drift_agent_requests_training_for_large_feature_shift(tmp_path):
     assert summary.drift_count == len(METRICS)
     assert summary.retrain_requested is True
     assert len((tmp_path / "drift_log.jsonl").read_text().splitlines()) == len(METRICS)
+
+
+def test_healthy_drift_scores_persist_even_without_threshold_crossings(tmp_path):
+    training=pd.DataFrame({metric: np.arange(10,dtype=float) for metric in METRICS})
+    summary=run_agent_graph(_forecast(),output_dir=tmp_path,training_features=training,live_features=training.copy())
+    assert summary.drift_count==0
+    checks=json.loads((tmp_path/'run_summary.json').read_text())['drift_checks']
+    assert len(checks)==len(METRICS)
+    assert all(row['type']=='data' and row['score']==0 and row['threshold']==3 for row in checks)
+    ledger=[json.loads(line) for line in (tmp_path/'forecast_ledger.jsonl').read_text().splitlines()]
+    assert json.loads(ledger[-1]['state_snapshot'])['drift_checks']==checks

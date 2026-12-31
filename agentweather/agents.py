@@ -510,6 +510,7 @@ def run_agent_graph(
              'report_provider_status':result.get('_llm_call',{}).get('status',previous.get('report_provider_status')),
              'alert_signature':[list(x) for x in sorted({(a['metric'],a['severity']) for a in result.get('alerts',[])})],
              'alerts':result.get('alerts',[]),'drift_events':result.get('drift_events',[]),
+             'drift_checks':result.get('drift_checks',[]),
              'last_run_utc':pd.Timestamp.now(tz='UTC').isoformat(),
              'retrain_requested':result.get('retrain_requested',False),
              'previous_run_utc':previous.get('last_run_utc')}
