@@ -45,6 +45,12 @@ Current API records survive fresh runners through the published history cache
 and are also uploaded to Hopsworks. Features and daily training rows are read
 back from the Feature Store. The inference read checks that its latest timestamp
 matches the uploaded current-hour data; stale readback fails visibly.
+Production observations, engineered features and training frames use offline Hudi
+groups version 2, with explicit city/timestamp keys. The original version-1 groups
+were stored as Delta despite later creation options requesting Hudi; those legacy
+groups are preserved. Using new versions performs a real storage migration and
+avoids the Delta client adapter that produced HDFS connection resets/stalled writes.
+Source-payload Hudi v1 and audit/ledger groups retain their own versions.
 
 ## Missing values and features
 

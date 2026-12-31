@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from agentweather.hopsworks_store import HopsworksConfig, _login
+from agentweather.hopsworks_store import HopsworksConfig, _login, FEATURE_GROUP_VERSION
 from agentweather.monitoring import recent_forecast_errors
 
 
@@ -20,7 +20,7 @@ def compute_recent_errors(config, output_path):
             status['reason'] = 'Ledger v3 starts with this release; awaiting a matured 24-hour run'
             return {}
         errors, status = recent_forecast_errors(ledger_group.select_all().read(),
-            store.get_feature_group(name='lahore_observations', version=1).select_all().read())
+            store.get_feature_group(name='lahore_observations', version=FEATURE_GROUP_VERSION).select_all().read())
         return errors
     except Exception as exc:
         missing = any(word in str(exc).lower() for word in ('not found', 'does not exist', 'could not find'))

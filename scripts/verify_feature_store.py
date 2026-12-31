@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from agentweather.hopsworks_store import HopsworksConfig, _login
+from agentweather.hopsworks_store import HopsworksConfig, _login, FEATURE_GROUP_VERSION
 from agentweather.observability import prepare_log_groups
 
 
@@ -40,6 +40,12 @@ def main():
                                 ledger_previous_run_utc=state.get('previous_run_utc'), checkpoint_restorable=True)
         raw = store.get_feature_group(name='lahore_live_api_records',version=1).select_all().read()
         evidence['groups']['lahore_live_api_records'] = {'version':1,'persisted_rows':len(raw)}
+        evidence['feature_storage'] = {}
+        for name in ('lahore_observations','lahore_engineered_features','lahore_training_features'):
+            group=store.get_feature_group(name=name,version=FEATURE_GROUP_VERSION)
+            assert group.time_travel_format=='HUDI', f'{name} must use the verified Hudi backend'
+            assert not group.statistics_config.enabled
+            evidence['feature_storage'][name]={'version':FEATURE_GROUP_VERSION,'format':'HUDI','automatic_statistics':False}
         Path('docs/feature_store_verification.json').write_text(json.dumps(evidence,indent=2),encoding='utf-8')
         print(json.dumps(evidence,indent=2))
     finally:

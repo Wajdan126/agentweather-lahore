@@ -105,6 +105,8 @@ class HopsworksStoreTests(unittest.TestCase):
         self.assertNotIn("target_aqi_t_plus_24h", uploads[1].frame.columns)
         self.assertIn("target_aqi_t_plus_24h", uploads[2].frame.columns)
         self.assertFalse(uploads[2].online_enabled)
+        self.assertTrue(all(upload.version==2 for upload in uploads))
+        self.assertTrue(all(not upload.online_enabled for upload in uploads))
 
     def test_upload_uses_python_engine_and_upserts(self):
         fake = FakeHopsworks()

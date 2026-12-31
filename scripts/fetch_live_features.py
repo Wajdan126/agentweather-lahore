@@ -3,10 +3,10 @@ import sys
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from agentweather.hopsworks_store import HopsworksConfig, _login, validate_readback
+from agentweather.hopsworks_store import HopsworksConfig, _login, validate_readback, FEATURE_GROUP_VERSION
 project=_login(HopsworksConfig.from_env())
 store=project.get_feature_store()
-frame=store.get_feature_group(name='lahore_engineered_features',version=1).select_all().read()
+frame=store.get_feature_group(name='lahore_engineered_features',version=FEATURE_GROUP_VERSION).select_all().read()
 frame=frame.drop(columns=['city'],errors='ignore')
 frame['timestamp_utc']=pd.to_datetime(frame.timestamp_utc,utc=True)
 frame=frame.sort_values('timestamp_utc').drop_duplicates('timestamp_utc',keep='last')

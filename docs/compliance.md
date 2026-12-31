@@ -7,7 +7,7 @@
 | Alignment, documented imputation, derived features | `features.py`, causal-imputation regression test |
 | Historical backfill with same feature code | `backfill.py`, current data-status provenance |
 | Shift targets 24h, latest 24 inference-only | `split_training_and_forecast` |
-| Features and observations in Hopsworks | `hopsworks_store.py`, upload/readback workflow steps |
+| Features and observations in Hopsworks | offline Hudi v2 groups, isolated uploads and value-checked readback; legacy Delta v1 retained |
 | Training reads Feature Store | `fetch_training_features.py`, daily workflow |
 | Statistical, classical ML, LSTM | `evaluation.py`, fresh `model_metrics.csv` |
 | Chronological split, baseline, RMSE/MAE/R2 | `evaluation_protocol.json`, 24h purge and shared target blocks |

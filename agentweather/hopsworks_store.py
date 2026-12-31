@@ -12,6 +12,10 @@ import pandas as pd
 
 from .config import load_dotenv
 
+# Version 1 was originally created as Delta; get_or_create cannot migrate its
+# storage format. Preserve it and use explicit Hudi groups for production writes.
+FEATURE_GROUP_VERSION = 2
+
 
 @dataclass(frozen=True)
 class HopsworksConfig:
@@ -112,7 +116,7 @@ def fetch_training_features_from_hopsworks(
     project = _login(config, hopsworks_module)
     feature_store = project.get_feature_store()
     feature_group = feature_store.get_feature_group(
-        name="lahore_training_features", version=1
+        name="lahore_training_features", version=FEATURE_GROUP_VERSION
     )
     frame = feature_group.select_all().read()
     if not isinstance(frame, pd.DataFrame) or frame.empty:
@@ -183,21 +187,21 @@ def prepare_feature_groups(data_dir: str | Path = "data") -> list[FeatureGroupUp
     return [
         FeatureGroupUpload(
             name="lahore_observations",
-            version=1,
+            version=FEATURE_GROUP_VERSION,
             description="Aligned and imputed hourly Lahore weather and air-quality observations.",
             frame=observations,
-            online_enabled=True,
+            online_enabled=False,
         ),
         FeatureGroupUpload(
             name="lahore_engineered_features",
-            version=1,
+            version=FEATURE_GROUP_VERSION,
             description="Hourly Lahore time, lag, rolling, change, and missingness features.",
             frame=engineered,
-            online_enabled=True,
+            online_enabled=False,
         ),
         FeatureGroupUpload(
             name="lahore_training_features",
-            version=1,
+            version=FEATURE_GROUP_VERSION,
             description="Model-ready Lahore features with 24-hour-ahead labels.",
             frame=training,
             online_enabled=False,
@@ -219,7 +223,7 @@ def write_manifest(
                 "description": upload.description,
                 "rows": len(upload.frame),
                 "features": len(upload.frame.columns),
-                "primary_key": ["city"],
+                "primary_key": ["city", "timestamp_utc"],
                 "event_time": "timestamp_utc",
                 "online_enabled": upload.online_enabled,
             }
@@ -263,7 +267,7 @@ def upload_to_hopsworks(
             name=upload.name,
             version=upload.version,
             description=upload.description,
-            primary_key=["city", "source"] if upload.name=='lahore_live_api_records' else ["city"],
+            primary_key=["city", "source"] if upload.name=='lahore_live_api_records' else ["city", "timestamp_utc"],
             event_time="timestamp_utc",
             online_enabled=upload.online_enabled,
             # Hudi is supported by the Python engine without requiring the
