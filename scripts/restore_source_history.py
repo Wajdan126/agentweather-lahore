@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from agentweather.hopsworks_store import HopsworksConfig,_login,RAW_RECORD_GROUP_VERSION
+from agentweather.hopsworks_store import HopsworksConfig,_login,RAW_RECORD_GROUP_VERSION,FEATURE_GROUP_VERSION
 from agentweather.fusion import merge_source_history
 
 
@@ -33,6 +33,17 @@ def main():
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(merged,indent=2),encoding='utf-8')
     print(f'Restored {len(restored)} durable source records; {len(merged)} merged source hours')
+    try:
+        group=project.get_feature_store().get_feature_group(name='lahore_observations',version=FEATURE_GROUP_VERSION)
+    except Exception as exc:
+        if any(word in str(exc).lower() for word in ('not found','does not exist','could not find')):
+            group=None
+        else:
+            raise
+    if group is not None:
+        frame=group.select_all().read().drop(columns=['city'],errors='ignore')
+        frame.to_csv('data/processed/observation_history.csv',index=False)
+        print(f'Restored {len(frame)} persisted observation hours for incremental historical refresh')
 
 
 if __name__=='__main__':

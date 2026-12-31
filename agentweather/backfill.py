@@ -131,6 +131,7 @@ def run_backfill(
     start_date: date,
     end_date: date,
     output_dir: str | Path = "data",
+    history_frame: pd.DataFrame | None = None,
 ) -> BackfillArtifacts:
     if start_date > end_date:
         raise ValueError("start_date must be on or before end_date")
@@ -141,10 +142,36 @@ def run_backfill(
     raw_dir.mkdir(parents=True, exist_ok=True)
     processed_dir.mkdir(parents=True, exist_ok=True)
 
-    weather = fetch_historical_weather(settings, start_date, end_date)
-    air_quality = fetch_historical_air_quality(settings, start_date, end_date)
+    # Reuse only a complete persisted prefix. A missing/gapped cache performs
+    # the normal full bootstrap instead of silently shortening training history.
+    fetch_start=max(start_date,end_date-timedelta(days=2))
+    columns=[*WEATHER_VARIABLES.values(),*AIR_QUALITY_VARIABLES.values()]
+    prefix=pd.DataFrame()
+    if history_frame is not None and {'timestamp_utc',*columns}.issubset(history_frame):
+        cached=history_frame.copy()
+        cached['timestamp_utc']=pd.to_datetime(cached.timestamp_utc,utc=True).astype('datetime64[ns, UTC]')
+        begin=pd.Timestamp(start_date,tz='UTC'); boundary=pd.Timestamp(fetch_start,tz='UTC')
+        cached=cached.loc[cached.timestamp_utc.between(begin,boundary,inclusive='left')]
+        cached=cached.sort_values('timestamp_utc').drop_duplicates('timestamp_utc',keep='last')
+        expected=pd.date_range(begin,boundary,freq='h',inclusive='left')
+        if not expected.empty and pd.DatetimeIndex(cached.timestamp_utc).equals(expected):
+            prefix=cached
+    if prefix.empty:
+        fetch_start=start_date
+    weather = fetch_historical_weather(settings, fetch_start, end_date)
+    air_quality = fetch_historical_air_quality(settings, fetch_start, end_date)
     aligned = align_hourly(weather, air_quality)
+    if not prefix.empty:
+        aligned=pd.concat([prefix[['timestamp_utc',*columns]],aligned],ignore_index=True)
     imputed = impute_hourly(aligned)
+    if not prefix.empty:
+        # Cached values were already causally imputed; retain their original
+        # missingness evidence rather than relabelling them as observations.
+        flags=[c for c in prefix if c.endswith('_was_missing')]
+        saved=prefix.set_index('timestamp_utc')
+        for flag in flags:
+            if flag in imputed:
+                imputed.loc[:len(prefix)-1,flag]=saved[flag].to_numpy(dtype='int8')
     featured = engineer_features(imputed)
     training, forecast_input = split_training_and_forecast(featured)
 
@@ -167,6 +194,8 @@ def run_backfill(
         "timezone": settings.timezone,
         "period": {"start": start_date.isoformat(), "end": end_date.isoformat()},
         "frequency": "hourly",
+        "historical_refresh": {"fetched_start":fetch_start.isoformat(),"cached_prefix_rows":len(prefix),
+            "cache_source":"Hopsworks persisted observations" if not prefix.empty else "full bootstrap"},
         "live_sources": ["OpenWeather", "AQICN station A541198"],
         "historical_sources": [
             "Open-Meteo Historical Forecast API",

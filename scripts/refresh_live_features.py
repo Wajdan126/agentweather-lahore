@@ -41,7 +41,9 @@ def main():
     history = [r for r in history if pd.Timestamp(r["timestamp_utc"]) >= now-pd.Timedelta(days=90)]
     history = list({(r["source"], r["timestamp_utc"]): r for r in history}.values())
     path.write_text(json.dumps(history, indent=2), encoding="utf-8")
-    artifacts = run_backfill(settings, (now-timedelta(days=90)).date(), now.date())
+    cache=ROOT/'data/processed/observation_history.csv'
+    artifacts = run_backfill(settings, (now-timedelta(days=90)).date(), now.date(),
+        history_frame=pd.read_csv(cache) if cache.exists() else None)
     frame = pd.read_csv(artifacts.raw_path)
     original_flags=frame[['timestamp_utc',*[c for c in frame if c.endswith('_was_missing')]]].copy()
     original_flags['timestamp_utc']=pd.to_datetime(original_flags.timestamp_utc,utc=True)

@@ -10,6 +10,7 @@ reports/training/evaluation_models/
 data/processed/latest_features.csv
 data/processed/features_from_store.csv
 data/processed/training_from_feature_store.csv
+data/processed/observation_history.csv
 data/processed/lahore_features_*.csv
 data/raw/lahore_hourly_*.csv
 
