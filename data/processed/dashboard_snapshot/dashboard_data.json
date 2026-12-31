@@ -1,679 +1,535 @@
 {
-  "generated_at_utc": "2026-12-31T04:03:19.158844+00:00",
+  "generated_at_utc": "2026-12-31T12:33:40.147399+00:00",
   "forecast": [
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 04:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2026-12-31 13:00:00+00:00",
       "lead_hours": 1,
-      "aqi": 397.4717022035609,
-      "temperature_c": 8.036664473455183,
+      "aqi": 159.59316812201214,
+      "temperature_c": 16.89721864723607,
       "precipitation_mm": 0.0174605188832472,
       "precipitation_probability_pct": 0.2031765528570603,
-      "humidity_pct": 80.79452937937364,
-      "uv_index": 0.853231,
-      "wind_speed_mps": 1.0817848775807335,
-      "wind_direction_deg": 340.0
+      "humidity_pct": 42.78880557988862,
+      "uv_index": 0.0,
+      "wind_speed_mps": 1.0933837001498354,
+      "wind_direction_deg": 320.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 05:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2026-12-31 14:00:00+00:00",
       "lead_hours": 2,
-      "aqi": 396.94474242570345,
-      "temperature_c": 8.080076585062105,
+      "aqi": 159.6477072301555,
+      "temperature_c": 16.81090385263976,
       "precipitation_mm": 0.0243440046521128,
       "precipitation_probability_pct": 0.397237640390903,
-      "humidity_pct": 80.6075844693446,
-      "uv_index": 1.7924697,
-      "wind_speed_mps": 1.12172914699394,
-      "wind_direction_deg": 340.0
+      "humidity_pct": 43.50649060810896,
+      "uv_index": 0.0,
+      "wind_speed_mps": 1.142274722268093,
+      "wind_direction_deg": 320.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 06:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2026-12-31 15:00:00+00:00",
       "lead_hours": 3,
-      "aqi": 389.598739760605,
-      "temperature_c": 8.120463013851065,
+      "aqi": 159.58031575156727,
+      "temperature_c": 16.730604918163568,
       "precipitation_mm": 0.027057691264006,
       "precipitation_probability_pct": 0.582592225677682,
-      "humidity_pct": 80.43749494861785,
-      "uv_index": 2.6963701,
-      "wind_speed_mps": 1.1525401623616465,
-      "wind_direction_deg": 340.0
+      "humidity_pct": 44.159467479550926,
+      "uv_index": 0.0,
+      "wind_speed_mps": 1.1799868160416862,
+      "wind_direction_deg": 320.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 07:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2026-12-31 16:00:00+00:00",
       "lead_hours": 4,
-      "aqi": 389.0744458621042,
-      "temperature_c": 13.40747142793314,
+      "aqi": 159.63457894741404,
+      "temperature_c": 16.655902557946312,
       "precipitation_mm": 0.0281275118861211,
       "precipitation_probability_pct": 0.7596309237672326,
-      "humidity_pct": 65.91854738271692,
-      "uv_index": 3.2344716,
-      "wind_speed_mps": 1.3275130001848643,
+      "humidity_pct": 44.75357043261856,
+      "uv_index": 0.018405318,
+      "wind_speed_mps": 1.2090760425534228,
       "wind_direction_deg": 320.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 08:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2026-12-31 17:00:00+00:00",
       "lead_hours": 5,
-      "aqi": 388.5514798415222,
-      "temperature_c": 13.442424434140149,
+      "aqi": 159.56691225533163,
+      "temperature_c": 16.586406708986036,
       "precipitation_mm": 0.0285492688268403,
       "precipitation_probability_pct": 0.928726824862692,
-      "humidity_pct": 65.77774649851818,
-      "uv_index": 3.1156402,
-      "wind_speed_mps": 1.3458449672057198,
+      "humidity_pct": 45.29410767716789,
+      "uv_index": 0.1002661,
+      "wind_speed_mps": 1.2315140197214691,
       "wind_direction_deg": 320.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 09:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2026-12-31 18:00:00+00:00",
       "lead_hours": 6,
-      "aqi": 388.0298383357458,
-      "temperature_c": 13.474941329630536,
+      "aqi": 178.01156173955525,
+      "temperature_c": 12.680916577942876,
       "precipitation_mm": 0.0287155386793444,
       "precipitation_probability_pct": 1.090236280568371,
-      "humidity_pct": 65.6496405505812,
-      "uv_index": 2.654041,
-      "wind_speed_mps": 1.359985331415589,
-      "wind_direction_deg": 320.0
-    },
-    {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 10:00:00+00:00",
-      "lead_hours": 7,
-      "aqi": 387.5095179901794,
-      "temperature_c": 13.505191903388646,
-      "precipitation_mm": 0.0287810874852622,
-      "precipitation_probability_pct": 1.2444996548628124,
-      "humidity_pct": 65.53308493383045,
-      "uv_index": 1.8708423,
-      "wind_speed_mps": 1.3708925024660428,
-      "wind_direction_deg": 320.0
-    },
-    {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 11:00:00+00:00",
-      "lead_hours": 8,
-      "aqi": 386.9905154587237,
-      "temperature_c": 15.28314637328318,
-      "precipitation_mm": 0.0288069288864095,
-      "precipitation_probability_pct": 1.3918420413796295,
-      "humidity_pct": 51.818854725641984,
-      "uv_index": 0.87924504,
-      "wind_speed_mps": 1.2788264197526114,
-      "wind_direction_deg": 320.0
-    },
-    {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 12:00:00+00:00",
-      "lead_hours": 9,
-      "aqi": 386.472827403754,
-      "temperature_c": 15.309327160345536,
-      "precipitation_mm": 0.0288171163795896,
-      "precipitation_probability_pct": 1.53257394850772,
-      "humidity_pct": 51.72236945231818,
-      "uv_index": 0.17642897,
-      "wind_speed_mps": 1.2853159786847494,
-      "wind_direction_deg": 320.0
-    },
-    {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 13:00:00+00:00",
-      "lead_hours": 10,
-      "aqi": 384.4949410281647,
-      "temperature_c": 15.333683231801045,
-      "precipitation_mm": 0.0288211326098514,
-      "precipitation_probability_pct": 1.6669919537546278,
-      "humidity_pct": 51.63458351637435,
+      "humidity_pct": 69.22222488092373,
       "uv_index": 0.0,
-      "wind_speed_mps": 1.2903217004797674,
-      "wind_direction_deg": 320.0
-    },
-    {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 14:00:00+00:00",
-      "lead_hours": 11,
-      "aqi": 383.9798719470843,
-      "temperature_c": 15.35634176438576,
-      "precipitation_mm": 0.0288227159341522,
-      "precipitation_probability_pct": 1.7953793287520583,
-      "humidity_pct": 51.55471256525343,
-      "uv_index": 0.0,
-      "wind_speed_mps": 1.2941828643818356,
-      "wind_direction_deg": 320.0
-    },
-    {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 15:00:00+00:00",
-      "lead_hours": 12,
-      "aqi": 383.3443149245883,
-      "temperature_c": 15.377421071031348,
-      "precipitation_mm": 0.0288233401303954,
-      "precipitation_probability_pct": 1.918006636220676,
-      "humidity_pct": 51.48204296545508,
-      "uv_index": 0.0,
-      "wind_speed_mps": 1.2971611734627504,
-      "wind_direction_deg": 320.0
-    },
-    {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 16:00:00+00:00",
-      "lead_hours": 13,
-      "aqi": 382.8318515680588,
-      "temperature_c": 15.3970312186434,
-      "precipitation_mm": 0.0288235862081887,
-      "precipitation_probability_pct": 2.0351323001522266,
-      "humidity_pct": 51.41592542634056,
-      "uv_index": 0.018405318,
-      "wind_speed_mps": 1.2994584924076178,
-      "wind_direction_deg": 320.0
-    },
-    {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 17:00:00+00:00",
-      "lead_hours": 14,
-      "aqi": 382.1988936706012,
-      "temperature_c": 15.415274602822596,
-      "precipitation_mm": 0.0288236832197953,
-      "precipitation_probability_pct": 2.147003150410577,
-      "humidity_pct": 51.35576919883015,
-      "uv_index": 0.1002661,
-      "wind_speed_mps": 1.3012305295572428,
-      "wind_direction_deg": 320.0
-    },
-    {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
-      "forecast_for_utc": "2026-12-31 18:00:00+00:00",
-      "lead_hours": 15,
-      "aqi": 400.0796836611508,
-      "temperature_c": 11.591408566070667,
-      "precipitation_mm": 0.0288237214648222,
-      "precipitation_probability_pct": 2.253854942899371,
-      "humidity_pct": 74.73735285561506,
-      "uv_index": 0.0,
-      "wind_speed_mps": 1.2421146870785724,
+      "wind_speed_mps": 1.1883388517087377,
       "wind_direction_deg": 304.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
       "forecast_for_utc": "2026-12-31 19:00:00+00:00",
-      "lead_hours": 16,
-      "aqi": 399.5711041954695,
-      "temperature_c": 11.07350482092675,
-      "precipitation_mm": 0.0288237365422147,
-      "precipitation_probability_pct": 2.3559128563924894,
-      "humidity_pct": 75.44356545042481,
+      "lead_hours": 7,
+      "aqi": 178.0654136819396,
+      "temperature_c": 12.087077672090713,
+      "precipitation_mm": 0.0287810874852622,
+      "precipitation_probability_pct": 1.2444996548628124,
+      "humidity_pct": 70.42569428283743,
       "uv_index": 0.13639826,
-      "wind_speed_mps": 1.2031723889244428,
+      "wind_speed_mps": 1.161692394063316,
       "wind_direction_deg": 350.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
       "forecast_for_utc": "2026-12-31 20:00:00+00:00",
-      "lead_hours": 17,
-      "aqi": 399.0638128078,
-      "temperature_c": 11.088193374347648,
-      "precipitation_mm": 0.0288237424861972,
-      "precipitation_probability_pct": 2.453391967074336,
-      "humidity_pct": 75.3982577176697,
+      "lead_hours": 8,
+      "aqi": 178.11912923363658,
+      "temperature_c": 12.031123498240246,
+      "precipitation_mm": 0.0288069288864095,
+      "precipitation_probability_pct": 1.3918420413796295,
+      "humidity_pct": 70.83280952316717,
       "uv_index": 0.12494731,
-      "wind_speed_mps": 1.2039856451703042,
+      "wind_speed_mps": 1.1719900478570129,
       "wind_direction_deg": 350.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
       "forecast_for_utc": "2026-12-31 21:00:00+00:00",
-      "lead_hours": 18,
-      "aqi": 398.5578062358304,
-      "temperature_c": 11.101858183424826,
-      "precipitation_mm": 0.028823744829502,
-      "precipitation_probability_pct": 2.5464977017899915,
-      "humidity_pct": 75.35703503582006,
+      "lead_hours": 9,
+      "aqi": 178.17270874008264,
+      "temperature_c": 11.979069148105928,
+      "precipitation_mm": 0.0288171163795896,
+      "precipitation_probability_pct": 1.53257394850772,
+      "humidity_pct": 71.20321830347302,
       "uv_index": 0.04974556,
-      "wind_speed_mps": 1.204612950439801,
+      "wind_speed_mps": 1.1799331439243552,
       "wind_direction_deg": 350.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
       "forecast_for_utc": "2026-12-31 22:00:00+00:00",
-      "lead_hours": 19,
-      "aqi": 399.87996806042855,
-      "temperature_c": 11.11457059980547,
-      "precipitation_mm": 0.0288237457533065,
-      "precipitation_probability_pct": 2.6354262709604166,
-      "humidity_pct": 75.3195290871543,
+      "lead_hours": 10,
+      "aqi": 180.05303938075696,
+      "temperature_c": 11.930642816673576,
+      "precipitation_mm": 0.0288211326098514,
+      "precipitation_probability_pct": 1.6669919537546278,
+      "humidity_pct": 71.54023016384095,
       "uv_index": 0.037326694,
-      "wind_speed_mps": 1.2050968224089884,
+      "wind_speed_mps": 1.1860600517034507,
       "wind_direction_deg": 350.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
       "forecast_for_utc": "2026-12-31 23:00:00+00:00",
-      "lead_hours": 20,
-      "aqi": 413.504446222648,
-      "temperature_c": 11.126397002159292,
-      "precipitation_mm": 0.0288237461174993,
-      "precipitation_probability_pct": 2.7203650820750163,
-      "humidity_pct": 75.28540476233597,
+      "lead_hours": 11,
+      "aqi": 194.23427268621,
+      "temperature_c": 11.885591642853424,
+      "precipitation_mm": 0.0288227159341522,
+      "precipitation_probability_pct": 1.7953793287520583,
+      "humidity_pct": 71.84685624850036,
       "uv_index": 0.0,
-      "wind_speed_mps": 1.2552219583354205,
+      "wind_speed_mps": 1.2405379437476882,
       "wind_direction_deg": 240.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
       "forecast_for_utc": "2027-01-01 00:00:00+00:00",
-      "lead_hours": 21,
-      "aqi": 401.7973686855961,
-      "temperature_c": 10.262493011467027,
-      "precipitation_mm": 0.0288237462610755,
-      "precipitation_probability_pct": 2.801493134632967,
-      "humidity_pct": 83.57046931604292,
-      "uv_index": 0.19369727,
-      "wind_speed_mps": 1.2555098529366076,
+      "lead_hours": 12,
+      "aqi": 183.0825401999549,
+      "temperature_c": 10.968774257838447,
+      "precipitation_mm": 0.0288233401303954,
+      "precipitation_probability_pct": 1.918006636220676,
+      "humidity_pct": 80.44194835966532,
+      "uv_index": 0.18331742,
+      "wind_speed_mps": 1.2441833371242377,
       "wind_direction_deg": 310.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
       "forecast_for_utc": "2027-01-01 01:00:00+00:00",
-      "lead_hours": 22,
-      "aqi": 413.1103371173743,
-      "temperature_c": 9.397822207399386,
-      "precipitation_mm": 0.0288237463176778,
-      "precipitation_probability_pct": 2.8789813973656,
-      "humidity_pct": 88.07828221628701,
+      "lead_hours": 13,
+      "aqi": 194.94944716143095,
+      "temperature_c": 10.05487795073272,
+      "precipitation_mm": 0.0288235862081887,
+      "precipitation_probability_pct": 2.0351323001522266,
+      "humidity_pct": 85.23183600937398,
       "uv_index": 0.0,
-      "wind_speed_mps": 1.306459349180137,
+      "wind_speed_mps": 1.2977226403134048,
       "wind_direction_deg": 310.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
       "forecast_for_utc": "2027-01-01 02:00:00+00:00",
-      "lead_hours": 23,
-      "aqi": 412.61070597767593,
-      "temperature_c": 8.53243803435169,
-      "precipitation_mm": 0.0288237463399922,
-      "precipitation_probability_pct": 2.9529931685347965,
-      "humidity_pct": 83.51651970147256,
-      "uv_index": 0.072715044,
-      "wind_speed_mps": 1.306630640981834,
+      "lead_hours": 14,
+      "aqi": 195.00235159262428,
+      "temperature_c": 9.143699131917751,
+      "precipitation_mm": 0.0288236832197953,
+      "precipitation_probability_pct": 2.147003150410577,
+      "humidity_pct": 80.92671572642396,
+      "uv_index": 0.063441634,
+      "wind_speed_mps": 1.299891579907229,
       "wind_direction_deg": 220.0
     },
     {
-      "issued_at_utc": "2026-12-31 03:00:00+00:00",
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
       "forecast_for_utc": "2027-01-01 03:00:00+00:00",
+      "lead_hours": 15,
+      "aqi": 188.72191433850813,
+      "temperature_c": 9.98486066393221,
+      "precipitation_mm": 0.0288237214648222,
+      "precipitation_probability_pct": 2.253854942899371,
+      "humidity_pct": 76.60077327398918,
+      "uv_index": 0.3395834,
+      "wind_speed_mps": 1.2010852616693553,
+      "wind_direction_deg": 270.0
+    },
+    {
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2027-01-01 04:00:00+00:00",
+      "lead_hours": 16,
+      "aqi": 188.774551127204,
+      "temperature_c": 9.953467953324727,
+      "precipitation_mm": 0.0288237365422147,
+      "precipitation_probability_pct": 2.3559128563924894,
+      "humidity_pct": 76.79194720006073,
+      "uv_index": 0.99993265,
+      "wind_speed_mps": 1.202375739397197,
+      "wind_direction_deg": 270.0
+    },
+    {
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2027-01-01 05:00:00+00:00",
+      "lead_hours": 17,
+      "aqi": 188.82705460282935,
+      "temperature_c": 9.92426321242382,
+      "precipitation_mm": 0.0288237424861972,
+      "precipitation_probability_pct": 2.453391967074336,
+      "humidity_pct": 76.96588443887569,
+      "uv_index": 1.9679419,
+      "wind_speed_mps": 1.203371149494523,
+      "wind_direction_deg": 270.0
+    },
+    {
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2027-01-01 06:00:00+00:00",
+      "lead_hours": 18,
+      "aqi": 188.879425103026,
+      "temperature_c": 9.897093946865532,
+      "precipitation_mm": 0.028823744829502,
+      "precipitation_probability_pct": 2.5464977017899915,
+      "humidity_pct": 77.1241390903769,
+      "uv_index": 2.6835718,
+      "wind_speed_mps": 1.2041389591517386,
+      "wind_direction_deg": 270.0
+    },
+    {
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2027-01-01 07:00:00+00:00",
+      "lead_hours": 19,
+      "aqi": 188.93166296458048,
+      "temperature_c": 9.87181829064652,
+      "precipitation_mm": 0.0288237457533065,
+      "precipitation_probability_pct": 2.6354262709604166,
+      "humidity_pct": 77.26812513323006,
+      "uv_index": 3.132396,
+      "wind_speed_mps": 1.2047312091914937,
+      "wind_direction_deg": 270.0
+    },
+    {
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2027-01-01 08:00:00+00:00",
+      "lead_hours": 20,
+      "aqi": 188.9837685234263,
+      "temperature_c": 9.84830426536191,
+      "precipitation_mm": 0.0288237461174993,
+      "precipitation_probability_pct": 2.7203650820750163,
+      "humidity_pct": 77.39912905848499,
+      "uv_index": 3.0612054,
+      "wind_speed_mps": 1.2051880413064495,
+      "wind_direction_deg": 270.0
+    },
+    {
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2027-01-01 09:00:00+00:00",
+      "lead_hours": 21,
+      "aqi": 189.03574211464627,
+      "temperature_c": 9.826429091071905,
+      "precipitation_mm": 0.0288237462610755,
+      "precipitation_probability_pct": 2.801493134632967,
+      "humidity_pct": 77.5183213641566,
+      "uv_index": 2.542561,
+      "wind_speed_mps": 1.2055404187944132,
+      "wind_direction_deg": 270.0
+    },
+    {
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2027-01-01 10:00:00+00:00",
+      "lead_hours": 22,
+      "aqi": 160.22277208077435,
+      "temperature_c": 17.2515297226625,
+      "precipitation_mm": 0.0288237463176778,
+      "precipitation_probability_pct": 2.8789813973656,
+      "humidity_pct": 56.458481541274246,
+      "uv_index": 2.1597443,
+      "wind_speed_mps": 1.2223961922791842,
+      "wind_direction_deg": 265.0
+    },
+    {
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2027-01-01 11:00:00+00:00",
+      "lead_hours": 23,
+      "aqi": 160.27448273859838,
+      "temperature_c": 16.532672638520552,
+      "precipitation_mm": 0.0288237463399922,
+      "precipitation_probability_pct": 2.9529931685347965,
+      "humidity_pct": 62.60523104123409,
+      "uv_index": 0.82057536,
+      "wind_speed_mps": 1.1982176632850603,
+      "wind_direction_deg": 252.0
+    },
+    {
+      "issued_at_utc": "2026-12-31 12:00:00+00:00",
+      "forecast_for_utc": "2027-01-01 12:00:00+00:00",
       "lead_hours": 24,
-      "aqi": 405.7791325582039,
-      "temperature_c": 9.416202474442628,
+      "aqi": 160.32606242896142,
+      "temperature_c": 17.64368888005504,
       "precipitation_mm": 0.0288237463487892,
       "precipitation_probability_pct": 3.0236844200666835,
-      "humidity_pct": 78.95707447964286,
-      "uv_index": 0.34423137,
-      "wind_speed_mps": 1.2062834369616768,
-      "wind_direction_deg": 270.0
+      "humidity_pct": 48.33080913309087,
+      "uv_index": 0.06565952,
+      "wind_speed_mps": 1.2061836027186152,
+      "wind_direction_deg": 290.0
     }
   ],
-  "report": "**Lahore Weather Report (2026\u201112\u201131 04:00\u202fUTC \u2013 2027\u201101\u201101 03:00\u202fUTC)**\nTemperatures will range from 8.0\u202f\u00b0C to 15.4\u202f\u00b0C, with a maximum rain probability of 3\u202f% and no precipitation expected. The UV index will peak at 3.2. Air quality will remain hazardous throughout the period, with AQI values between 382 and 414. Wind speeds will stay light, peaking at 1.4\u202fm\u202fs\u207b\u00b9 from the west (270\u00b0).\n",
+  "report": "**Lahore Weather Report (2026\u201112\u201131\u202f13:00\u202f\u2013\u202f2027\u201101\u201101\u202f12:00\u202fUTC)**\nTemperatures will range from 9.1\u202f\u00b0C to 17.6\u202f\u00b0C with a peak rain probability of 3\u202f% and a maximum hourly precipitation of 0.0\u202fmm. The UV index will peak at 3.1, and wind speeds will top out at 1.3\u202fm\u202fs\u207b\u00b9 from a final\u2011hour direction of 290\u00b0. Air quality will be unhealthy for the general public, with AQI values between 160 and 195, triggering multiple unhealthy\u2011AQI alerts.\n",
   "alerts": [
-    {
-      "timestamp_utc": "2026-12-31T04:00:00+00:00",
-      "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 397.4717022035609,
-      "audiences": [
-        "general_public",
-        "sensitive_groups",
-        "outdoor_workers"
-      ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-    },
-    {
-      "timestamp_utc": "2026-12-31T05:00:00+00:00",
-      "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 396.94474242570345,
-      "audiences": [
-        "general_public",
-        "sensitive_groups",
-        "outdoor_workers"
-      ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-    },
-    {
-      "timestamp_utc": "2026-12-31T06:00:00+00:00",
-      "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 389.598739760605,
-      "audiences": [
-        "general_public",
-        "sensitive_groups",
-        "outdoor_workers"
-      ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-    },
-    {
-      "timestamp_utc": "2026-12-31T07:00:00+00:00",
-      "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 389.0744458621042,
-      "audiences": [
-        "general_public",
-        "sensitive_groups",
-        "outdoor_workers"
-      ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-    },
-    {
-      "timestamp_utc": "2026-12-31T08:00:00+00:00",
-      "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 388.5514798415222,
-      "audiences": [
-        "general_public",
-        "sensitive_groups",
-        "outdoor_workers"
-      ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-    },
-    {
-      "timestamp_utc": "2026-12-31T09:00:00+00:00",
-      "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 388.0298383357458,
-      "audiences": [
-        "general_public",
-        "sensitive_groups",
-        "outdoor_workers"
-      ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-    },
-    {
-      "timestamp_utc": "2026-12-31T10:00:00+00:00",
-      "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 387.5095179901794,
-      "audiences": [
-        "general_public",
-        "sensitive_groups",
-        "outdoor_workers"
-      ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-    },
-    {
-      "timestamp_utc": "2026-12-31T11:00:00+00:00",
-      "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 386.99051545872373,
-      "audiences": [
-        "general_public",
-        "sensitive_groups",
-        "outdoor_workers"
-      ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-    },
-    {
-      "timestamp_utc": "2026-12-31T12:00:00+00:00",
-      "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 386.472827403754,
-      "audiences": [
-        "general_public",
-        "sensitive_groups",
-        "outdoor_workers"
-      ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
-    },
     {
       "timestamp_utc": "2026-12-31T13:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 384.49494102816465,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 159.59316812201214,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2026-12-31T14:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 383.9798719470843,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 159.6477072301555,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2026-12-31T15:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 383.3443149245883,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 159.58031575156727,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2026-12-31T16:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 382.83185156805877,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 159.63457894741404,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2026-12-31T17:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 382.1988936706012,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 159.56691225533163,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2026-12-31T18:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 400.0796836611508,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 178.01156173955525,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2026-12-31T19:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 399.57110419546945,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 178.0654136819396,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2026-12-31T20:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 399.0638128078,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 178.11912923363658,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2026-12-31T21:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 398.55780623583036,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 178.17270874008264,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2026-12-31T22:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 399.87996806042855,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 180.05303938075696,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2026-12-31T23:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 413.504446222648,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 194.23427268621,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2027-01-01T00:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 401.7973686855961,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 183.0825401999549,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2027-01-01T01:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 413.1103371173743,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 194.94944716143098,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2027-01-01T01:00:00+00:00",
       "metric": "humidity_pct",
       "severity": "high",
       "threshold": 85.0,
-      "value": 88.07828221628701,
+      "value": 85.23183600937398,
       "audiences": [
         "general_public",
         "sensitive_groups",
@@ -687,34 +543,178 @@
     {
       "timestamp_utc": "2027-01-01T02:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 412.61070597767593,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 195.00235159262428,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     },
     {
       "timestamp_utc": "2027-01-01T03:00:00+00:00",
       "metric": "aqi",
-      "severity": "hazardous",
-      "threshold": 301.0,
-      "value": 405.7791325582039,
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 188.72191433850813,
       "audiences": [
         "general_public",
         "sensitive_groups",
         "outdoor_workers"
       ],
-      "message": "AQI is hazardous for everyone",
-      "advice_general_public": "Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.",
-      "advice_sensitive_groups": "Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.",
-      "advice_outdoor_workers": "Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements."
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    },
+    {
+      "timestamp_utc": "2027-01-01T04:00:00+00:00",
+      "metric": "aqi",
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 188.77455112720398,
+      "audiences": [
+        "general_public",
+        "sensitive_groups",
+        "outdoor_workers"
+      ],
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    },
+    {
+      "timestamp_utc": "2027-01-01T05:00:00+00:00",
+      "metric": "aqi",
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 188.82705460282938,
+      "audiences": [
+        "general_public",
+        "sensitive_groups",
+        "outdoor_workers"
+      ],
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    },
+    {
+      "timestamp_utc": "2027-01-01T06:00:00+00:00",
+      "metric": "aqi",
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 188.87942510302602,
+      "audiences": [
+        "general_public",
+        "sensitive_groups",
+        "outdoor_workers"
+      ],
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    },
+    {
+      "timestamp_utc": "2027-01-01T07:00:00+00:00",
+      "metric": "aqi",
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 188.93166296458048,
+      "audiences": [
+        "general_public",
+        "sensitive_groups",
+        "outdoor_workers"
+      ],
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    },
+    {
+      "timestamp_utc": "2027-01-01T08:00:00+00:00",
+      "metric": "aqi",
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 188.9837685234263,
+      "audiences": [
+        "general_public",
+        "sensitive_groups",
+        "outdoor_workers"
+      ],
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    },
+    {
+      "timestamp_utc": "2027-01-01T09:00:00+00:00",
+      "metric": "aqi",
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 189.03574211464627,
+      "audiences": [
+        "general_public",
+        "sensitive_groups",
+        "outdoor_workers"
+      ],
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    },
+    {
+      "timestamp_utc": "2027-01-01T10:00:00+00:00",
+      "metric": "aqi",
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 160.22277208077435,
+      "audiences": [
+        "general_public",
+        "sensitive_groups",
+        "outdoor_workers"
+      ],
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    },
+    {
+      "timestamp_utc": "2027-01-01T11:00:00+00:00",
+      "metric": "aqi",
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 160.27448273859838,
+      "audiences": [
+        "general_public",
+        "sensitive_groups",
+        "outdoor_workers"
+      ],
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    },
+    {
+      "timestamp_utc": "2027-01-01T12:00:00+00:00",
+      "metric": "aqi",
+      "severity": "high",
+      "threshold": 151.0,
+      "value": 160.32606242896142,
+      "audiences": [
+        "general_public",
+        "sensitive_groups",
+        "outdoor_workers"
+      ],
+      "message": "AQI is unhealthy for the general public",
+      "advice_general_public": "Reduce strenuous outdoor activity.",
+      "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+      "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
     }
   ],
   "explanations": {
@@ -722,52 +722,52 @@
       "model": "SARIMAX",
       "method": "SHAP",
       "horizon_hours": 24,
-      "base_value": 161.34762597325212,
-      "raw_prediction": 405.7791325582039,
+      "base_value": 167.7652821945904,
+      "raw_prediction": 160.32606242896142,
       "contributions": [
         {
           "feature": "aqi_observation_23h_ago",
-          "shap_value": 0.0
+          "shap_value": -1.4210854715202004e-14
         },
         {
           "feature": "aqi_observation_22h_ago",
-          "shap_value": 0.0
+          "shap_value": 1.4210854715202004e-14
         },
         {
           "feature": "aqi_observation_21h_ago",
-          "shap_value": 1.4210854715202004e-14
+          "shap_value": 0.0
         },
         {
           "feature": "aqi_observation_20h_ago",
-          "shap_value": -1.4210854715202004e-14
+          "shap_value": 1.4210854715202004e-14
         },
         {
           "feature": "aqi_observation_19h_ago",
-          "shap_value": 1.4210854715202004e-14
+          "shap_value": 0.0
         },
         {
           "feature": "aqi_observation_18h_ago",
-          "shap_value": -2.842170943040401e-14
+          "shap_value": 0.0
         },
         {
           "feature": "aqi_observation_17h_ago",
-          "shap_value": 0.0
-        },
-        {
-          "feature": "aqi_observation_16h_ago",
           "shap_value": -1.4210854715202004e-14
         },
         {
-          "feature": "aqi_observation_15h_ago",
-          "shap_value": 0.0
+          "feature": "aqi_observation_16h_ago",
+          "shap_value": 2.842170943040401e-14
         },
         {
-          "feature": "aqi_observation_14h_ago",
+          "feature": "aqi_observation_15h_ago",
           "shap_value": 1.4210854715202004e-14
         },
         {
+          "feature": "aqi_observation_14h_ago",
+          "shap_value": 0.0
+        },
+        {
           "feature": "aqi_observation_13h_ago",
-          "shap_value": 2.842170943040401e-14
+          "shap_value": -1.4210854715202004e-14
         },
         {
           "feature": "aqi_observation_12h_ago",
@@ -775,31 +775,31 @@
         },
         {
           "feature": "aqi_observation_11h_ago",
-          "shap_value": -1.4210854715202004e-14
+          "shap_value": 0.0
         },
         {
           "feature": "aqi_observation_10h_ago",
-          "shap_value": 0.0
+          "shap_value": -1.4210854715202004e-14
         },
         {
           "feature": "aqi_observation_9h_ago",
-          "shap_value": -2.842170943040401e-14
+          "shap_value": -1.4210854715202004e-14
         },
         {
           "feature": "aqi_observation_8h_ago",
-          "shap_value": 2.842170943040401e-14
-        },
-        {
-          "feature": "aqi_observation_7h_ago",
           "shap_value": 0.0
         },
         {
+          "feature": "aqi_observation_7h_ago",
+          "shap_value": -1.4210854715202004e-14
+        },
+        {
           "feature": "aqi_observation_6h_ago",
-          "shap_value": -2.842170943040401e-14
+          "shap_value": 1.4210854715202004e-14
         },
         {
           "feature": "aqi_observation_5h_ago",
-          "shap_value": 2.842170943040401e-14
+          "shap_value": 0.0
         },
         {
           "feature": "aqi_observation_4h_ago",
@@ -811,15 +811,15 @@
         },
         {
           "feature": "aqi_observation_2h_ago",
-          "shap_value": 2.842170943040401e-14
+          "shap_value": 1.4210854715202004e-14
         },
         {
           "feature": "aqi_observation_1h_ago",
-          "shap_value": -2.842170943040401e-14
+          "shap_value": 0.0
         },
         {
           "feature": "aqi_observation_0h_ago",
-          "shap_value": 244.43150658495182
+          "shap_value": -7.439219765628977
         }
       ]
     },
@@ -827,8 +827,8 @@
       "model": "SARIMAX",
       "method": "SHAP",
       "horizon_hours": 24,
-      "base_value": 22.675686005190276,
-      "raw_prediction": 9.416202474442628,
+      "base_value": 21.43962349908748,
+      "raw_prediction": 17.64368888005504,
       "contributions": [
         {
           "feature": "temperature_c_observation_23h_ago",
@@ -844,7 +844,7 @@
         },
         {
           "feature": "temperature_c_observation_20h_ago",
-          "shap_value": 0.0
+          "shap_value": -1.7763568394002505e-15
         },
         {
           "feature": "temperature_c_observation_19h_ago",
@@ -856,7 +856,7 @@
         },
         {
           "feature": "temperature_c_observation_17h_ago",
-          "shap_value": 0.0
+          "shap_value": -1.7763568394002505e-15
         },
         {
           "feature": "temperature_c_observation_16h_ago",
@@ -864,7 +864,7 @@
         },
         {
           "feature": "temperature_c_observation_15h_ago",
-          "shap_value": 0.0
+          "shap_value": 1.7763568394002505e-15
         },
         {
           "feature": "temperature_c_observation_14h_ago",
@@ -872,11 +872,11 @@
         },
         {
           "feature": "temperature_c_observation_13h_ago",
-          "shap_value": -1.7763568394002505e-15
+          "shap_value": 0.0
         },
         {
           "feature": "temperature_c_observation_12h_ago",
-          "shap_value": 0.0
+          "shap_value": 1.7763568394002505e-15
         },
         {
           "feature": "temperature_c_observation_11h_ago",
@@ -884,27 +884,27 @@
         },
         {
           "feature": "temperature_c_observation_10h_ago",
-          "shap_value": 1.7763568394002505e-15
-        },
-        {
-          "feature": "temperature_c_observation_9h_ago",
-          "shap_value": 0.0
-        },
-        {
-          "feature": "temperature_c_observation_8h_ago",
           "shap_value": -1.7763568394002505e-15
         },
         {
-          "feature": "temperature_c_observation_7h_ago",
-          "shap_value": 8.881784197001252e-16
+          "feature": "temperature_c_observation_9h_ago",
+          "shap_value": 1.7763568394002505e-15
         },
         {
-          "feature": "temperature_c_observation_6h_ago",
+          "feature": "temperature_c_observation_8h_ago",
           "shap_value": 0.0
         },
         {
+          "feature": "temperature_c_observation_7h_ago",
+          "shap_value": 0.0
+        },
+        {
+          "feature": "temperature_c_observation_6h_ago",
+          "shap_value": 1.7763568394002505e-15
+        },
+        {
           "feature": "temperature_c_observation_5h_ago",
-          "shap_value": -8.881784197001252e-16
+          "shap_value": 0.0
         },
         {
           "feature": "temperature_c_observation_4h_ago",
@@ -912,19 +912,19 @@
         },
         {
           "feature": "temperature_c_observation_3h_ago",
-          "shap_value": 3.552713678800501e-15
+          "shap_value": 0.0
         },
         {
           "feature": "temperature_c_observation_2h_ago",
-          "shap_value": -2.6645352591003757e-15
+          "shap_value": 1.7763568394002505e-15
         },
         {
           "feature": "temperature_c_observation_1h_ago",
-          "shap_value": 8.881784197001252e-16
+          "shap_value": 0.0
         },
         {
           "feature": "temperature_c_observation_0h_ago",
-          "shap_value": -13.259483530747646
+          "shap_value": -3.795934619032442
         }
       ]
     },
@@ -1142,8 +1142,8 @@
       "model": "SARIMAX",
       "method": "SHAP",
       "horizon_hours": 24,
-      "base_value": 72.08062382988633,
-      "raw_prediction": 78.95707447964286,
+      "base_value": 74.97705540089737,
+      "raw_prediction": 48.33080913309087,
       "contributions": [
         {
           "feature": "humidity_pct_observation_23h_ago",
@@ -1195,11 +1195,11 @@
         },
         {
           "feature": "humidity_pct_observation_11h_ago",
-          "shap_value": 0.0
+          "shap_value": -7.105427357601002e-15
         },
         {
           "feature": "humidity_pct_observation_10h_ago",
-          "shap_value": 7.105427357601002e-15
+          "shap_value": 0.0
         },
         {
           "feature": "humidity_pct_observation_9h_ago",
@@ -1227,19 +1227,19 @@
         },
         {
           "feature": "humidity_pct_observation_3h_ago",
-          "shap_value": 7.105427357601002e-15
+          "shap_value": 0.0
         },
         {
           "feature": "humidity_pct_observation_2h_ago",
-          "shap_value": 0.0
+          "shap_value": 1.0658141036401503e-14
         },
         {
           "feature": "humidity_pct_observation_1h_ago",
-          "shap_value": 0.0
+          "shap_value": 3.552713678800501e-15
         },
         {
           "feature": "humidity_pct_observation_0h_ago",
-          "shap_value": 6.8764506497565066
+          "shap_value": -26.64624626780651
         }
       ]
     },
@@ -1248,15 +1248,15 @@
       "method": "SHAP",
       "horizon_hours": 24,
       "base_value": 1.2157375812530518,
-      "raw_prediction": 0.34423142671585083,
+      "raw_prediction": 0.0656595230102539,
       "contributions": [
         {
           "feature": "temperature_c",
-          "shap_value": -0.03877517953515053
+          "shap_value": -0.010943884961307049
         },
         {
           "feature": "humidity_pct",
-          "shap_value": 0.016455426812171936
+          "shap_value": -0.04231395199894905
         },
         {
           "feature": "precipitation_mm",
@@ -1268,7 +1268,7 @@
         },
         {
           "feature": "uv_index",
-          "shap_value": -0.28977036476135254
+          "shap_value": -0.261513888835907
         },
         {
           "feature": "wind_speed_mps",
@@ -1276,35 +1276,35 @@
         },
         {
           "feature": "wind_direction_deg",
-          "shap_value": 0.002850176999345422
+          "shap_value": 0.003572655376046896
         },
         {
           "feature": "aqi",
-          "shap_value": -0.01514505036175251
+          "shap_value": 0.0017572708893567324
         },
         {
           "feature": "pm25_ug_m3",
-          "shap_value": -0.012248117476701736
+          "shap_value": -0.01840546727180481
         },
         {
           "feature": "pm10_ug_m3",
-          "shap_value": 0.012668358162045479
+          "shap_value": 0.016555629670619965
         },
         {
           "feature": "ozone_ug_m3",
-          "shap_value": 0.05679171159863472
+          "shap_value": 0.024548960849642754
         },
         {
           "feature": "nitrogen_dioxide_ug_m3",
-          "shap_value": 0.005523107945919037
+          "shap_value": -0.024717334657907486
         },
         {
           "feature": "sulphur_dioxide_ug_m3",
-          "shap_value": 0.004674781113862991
+          "shap_value": -0.002114037750288844
         },
         {
           "feature": "carbon_monoxide_ug_m3",
-          "shap_value": -0.014374452643096447
+          "shap_value": -0.014550329186022282
         },
         {
           "feature": "temperature_c_was_missing",
@@ -1364,7 +1364,7 @@
         },
         {
           "feature": "hour",
-          "shap_value": -0.018903281539678574
+          "shap_value": 0.0027416979428380728
         },
         {
           "feature": "day_of_week",
@@ -1380,11 +1380,11 @@
         },
         {
           "feature": "hour_sin",
-          "shap_value": 0.09816723316907883
+          "shap_value": 0.0005716991727240384
         },
         {
           "feature": "hour_cos",
-          "shap_value": -0.04765273258090019
+          "shap_value": 0.05670241639018059
         },
         {
           "feature": "day_of_year_sin",
@@ -1396,11 +1396,11 @@
         },
         {
           "feature": "wind_direction_sin",
-          "shap_value": 0.011536135338246822
+          "shap_value": 0.010774536989629269
         },
         {
           "feature": "wind_direction_cos",
-          "shap_value": 0.0077423048205673695
+          "shap_value": -0.0021693857852369547
         },
         {
           "feature": "rain_occurrence",
@@ -1408,75 +1408,75 @@
         },
         {
           "feature": "aqi_lag_1h",
-          "shap_value": -0.01664254441857338
+          "shap_value": 0.0016008758684620261
         },
         {
           "feature": "aqi_lag_3h",
-          "shap_value": -0.023020770400762558
+          "shap_value": -0.029268870130181313
         },
         {
           "feature": "aqi_lag_6h",
-          "shap_value": 0.042824506759643555
+          "shap_value": 0.07111150771379471
         },
         {
           "feature": "aqi_lag_24h",
-          "shap_value": -0.010692819021642208
+          "shap_value": 0.0021074777469038963
         },
         {
           "feature": "aqi_rolling_mean_3h",
-          "shap_value": -0.031242704018950462
+          "shap_value": 0.0032121199183166027
         },
         {
           "feature": "aqi_rolling_mean_6h",
-          "shap_value": -0.013549171388149261
+          "shap_value": -0.005785317160189152
         },
         {
           "feature": "aqi_rolling_mean_24h",
-          "shap_value": -0.019807903096079826
+          "shap_value": -0.033242929726839066
         },
         {
           "feature": "aqi_change_1h",
-          "shap_value": 0.11230116337537766
+          "shap_value": -0.001576770911924541
         },
         {
           "feature": "aqi_change_24h",
-          "shap_value": 0.055337850004434586
+          "shap_value": -0.005153458099812269
         },
         {
           "feature": "temperature_c_lag_1h",
-          "shap_value": -0.044435352087020874
+          "shap_value": -0.01530454307794571
         },
         {
           "feature": "temperature_c_lag_3h",
-          "shap_value": -0.042537104338407516
+          "shap_value": -0.0463242381811142
         },
         {
           "feature": "temperature_c_lag_6h",
-          "shap_value": -0.05603030323982239
+          "shap_value": -0.0670827329158783
         },
         {
           "feature": "temperature_c_lag_24h",
-          "shap_value": -0.032781511545181274
+          "shap_value": -0.013627837412059307
         },
         {
           "feature": "temperature_c_rolling_mean_3h",
-          "shap_value": -0.0677843764424324
+          "shap_value": -0.02106601744890213
         },
         {
           "feature": "temperature_c_rolling_mean_6h",
-          "shap_value": -0.034847769886255264
+          "shap_value": -0.02416827343404293
         },
         {
           "feature": "temperature_c_rolling_mean_24h",
-          "shap_value": 0.15736623108386993
+          "shap_value": 0.16159483790397644
         },
         {
           "feature": "temperature_c_change_1h",
-          "shap_value": -0.004969892092049122
+          "shap_value": -0.006899300962686539
         },
         {
           "feature": "temperature_c_change_24h",
-          "shap_value": 0.014323580078780651
+          "shap_value": 0.026746461167931557
         },
         {
           "feature": "precipitation_mm_lag_1h",
@@ -1552,83 +1552,83 @@
         },
         {
           "feature": "humidity_pct_lag_1h",
-          "shap_value": 0.02253567986190319
+          "shap_value": -0.01450146920979023
         },
         {
           "feature": "humidity_pct_lag_3h",
-          "shap_value": -0.017478803172707558
+          "shap_value": -0.010610904544591904
         },
         {
           "feature": "humidity_pct_lag_6h",
-          "shap_value": -0.010798884555697441
+          "shap_value": -0.02304251678287983
         },
         {
           "feature": "humidity_pct_lag_24h",
-          "shap_value": 0.014601497910916805
+          "shap_value": -0.03764757886528969
         },
         {
           "feature": "humidity_pct_rolling_mean_3h",
-          "shap_value": 0.02827458456158638
+          "shap_value": -0.033077578991651535
         },
         {
           "feature": "humidity_pct_rolling_mean_6h",
-          "shap_value": -0.023166349157691002
+          "shap_value": 0.00948963314294815
         },
         {
           "feature": "humidity_pct_rolling_mean_24h",
-          "shap_value": -0.015338517725467682
+          "shap_value": -0.006534522399306297
         },
         {
           "feature": "humidity_pct_change_1h",
-          "shap_value": -0.0039709447883069515
+          "shap_value": -0.014506104402244091
         },
         {
           "feature": "humidity_pct_change_24h",
-          "shap_value": 0.00021789474703837186
+          "shap_value": -0.0005334664019756019
         },
         {
           "feature": "uv_index_lag_1h",
-          "shap_value": -0.2809942066669464
+          "shap_value": -0.04456661269068718
         },
         {
           "feature": "uv_index_lag_3h",
-          "shap_value": 0.08161982148885727
+          "shap_value": -0.12988919019699097
         },
         {
           "feature": "uv_index_lag_6h",
-          "shap_value": 0.039697952568531036
+          "shap_value": -0.06118404120206833
         },
         {
           "feature": "uv_index_lag_24h",
-          "shap_value": -0.29589399695396423
+          "shap_value": -0.28194332122802734
         },
         {
           "feature": "uv_index_rolling_mean_3h",
-          "shap_value": -0.23714689910411835
+          "shap_value": -0.02853401191532612
         },
         {
           "feature": "uv_index_rolling_mean_6h",
-          "shap_value": -0.04423151910305023
+          "shap_value": 0.0375678613781929
         },
         {
           "feature": "uv_index_rolling_mean_24h",
-          "shap_value": 0.13058242201805115
+          "shap_value": 0.11200365424156189
         },
         {
           "feature": "uv_index_change_1h",
-          "shap_value": 0.05453832074999809
+          "shap_value": -0.24659352004528046
         },
         {
           "feature": "uv_index_change_24h",
-          "shap_value": -0.003775445045903325
+          "shap_value": -0.009168937802314758
         },
         {
           "feature": "wind_speed_mps_lag_1h",
-          "shap_value": 0.0012101609027013183
+          "shap_value": -0.00032536566141061485
         },
         {
           "feature": "wind_speed_mps_lag_3h",
-          "shap_value": 0.00032876033219508827
+          "shap_value": -0.000232376842177473
         },
         {
           "feature": "wind_speed_mps_lag_6h",
@@ -1636,63 +1636,63 @@
         },
         {
           "feature": "wind_speed_mps_lag_24h",
-          "shap_value": -0.0037155437748879194
+          "shap_value": -0.010214310139417648
         },
         {
           "feature": "wind_speed_mps_rolling_mean_3h",
-          "shap_value": -0.017008841037750244
+          "shap_value": 0.004643772263079882
         },
         {
           "feature": "wind_speed_mps_rolling_mean_6h",
-          "shap_value": -0.009169304743409157
+          "shap_value": 0.00489101791754365
         },
         {
           "feature": "wind_speed_mps_rolling_mean_24h",
-          "shap_value": 0.06815831363201141
+          "shap_value": 0.016061309725046158
         },
         {
           "feature": "wind_speed_mps_change_1h",
-          "shap_value": 0.0053095705807209015
+          "shap_value": -0.00014143144653644413
         },
         {
           "feature": "wind_speed_mps_change_24h",
-          "shap_value": -0.0037410417571663857
+          "shap_value": -0.007603144738823175
         },
         {
           "feature": "wind_direction_deg_lag_1h",
-          "shap_value": 0.0030840574763715267
+          "shap_value": 0.006482467520982027
         },
         {
           "feature": "wind_direction_deg_lag_3h",
-          "shap_value": 0.007660252507776022
+          "shap_value": 0.005096795037388802
         },
         {
           "feature": "wind_direction_deg_lag_6h",
-          "shap_value": -0.003207986243069172
+          "shap_value": -0.0015473230741918087
         },
         {
           "feature": "wind_direction_deg_lag_24h",
-          "shap_value": 0.0021671373397111893
+          "shap_value": 0.001861109514720738
         },
         {
           "feature": "wind_direction_deg_rolling_mean_3h",
-          "shap_value": -0.007176075596362352
+          "shap_value": -0.007359639275819063
         },
         {
           "feature": "wind_direction_deg_rolling_mean_6h",
-          "shap_value": 0.012599574401974678
+          "shap_value": 0.010568927973508835
         },
         {
           "feature": "wind_direction_deg_rolling_mean_24h",
-          "shap_value": -0.02865384891629219
+          "shap_value": -0.022829391062259674
         },
         {
           "feature": "wind_direction_deg_change_1h",
-          "shap_value": 0.004878262523561716
+          "shap_value": 0.00361282448284328
         },
         {
           "feature": "wind_direction_deg_change_24h",
-          "shap_value": 0.0005016391514800489
+          "shap_value": 0.00021470127103384584
         }
       ]
     },
@@ -1700,8 +1700,8 @@
       "model": "SARIMAX",
       "method": "SHAP",
       "horizon_hours": 24,
-      "base_value": 1.224197180969189,
-      "raw_prediction": 1.2062834369616768,
+      "base_value": 1.2240973467261271,
+      "raw_prediction": 1.2061836027186152,
       "contributions": [
         {
           "feature": "wind_speed_mps_observation_23h_ago",
@@ -1781,7 +1781,7 @@
         },
         {
           "feature": "wind_speed_mps_observation_4h_ago",
-          "shap_value": -1.1102230246251565e-16
+          "shap_value": 0.0
         },
         {
           "feature": "wind_speed_mps_observation_3h_ago",
@@ -1793,11 +1793,11 @@
         },
         {
           "feature": "wind_speed_mps_observation_1h_ago",
-          "shap_value": -1.1102230246251565e-16
+          "shap_value": 1.1102230246251565e-16
         },
         {
           "feature": "wind_speed_mps_observation_0h_ago",
-          "shap_value": -0.01791374400751189
+          "shap_value": -0.017913744007512
         }
       ]
     },
@@ -1806,11 +1806,11 @@
       "method": "SHAP",
       "horizon_hours": 24,
       "base_value": 191.1,
-      "raw_prediction": 270.0,
+      "raw_prediction": 290.0,
       "contributions": [
         {
           "feature": "wind_direction_deg",
-          "shap_value": 78.9
+          "shap_value": 98.9
         }
       ]
     }
@@ -1819,31 +1819,31 @@
     "summary": [
       {
         "metric": "aqi",
-        "count": 2140.0,
-        "mean": 187.49065420560748,
-        "std": 51.52782539231247,
+        "count": 2149.0,
+        "mean": 188.04141461144718,
+        "std": 52.61607419360828,
         "min": 80.0,
         "25%": 155.0,
         "50%": 173.0,
-        "75%": 205.0,
+        "75%": 206.0,
         "max": 450.0
       },
       {
         "metric": "temperature_c",
-        "count": 2140.0,
-        "mean": 19.600953271028036,
-        "std": 5.959953729662125,
+        "count": 2149.0,
+        "mean": 19.564062354583527,
+        "std": 5.980147706382432,
         "min": 5.9,
         "25%": 14.7,
         "50%": 19.5,
-        "75%": 24.125,
+        "75%": 24.1,
         "max": 34.5
       },
       {
         "metric": "precipitation_mm",
-        "count": 2140.0,
-        "mean": 0.043457943925233646,
-        "std": 0.3309204944386632,
+        "count": 2149.0,
+        "mean": 0.043275942298743604,
+        "std": 0.33023842845806844,
         "min": 0.0,
         "25%": 0.0,
         "50%": 0.0,
@@ -1852,9 +1852,9 @@
       },
       {
         "metric": "precipitation_probability_pct",
-        "count": 2140.0,
-        "mean": 5.698130841121495,
-        "std": 17.097375225714213,
+        "count": 2149.0,
+        "mean": 5.6742671009771986,
+        "std": 17.065488753942354,
         "min": 0.0,
         "25%": 0.0,
         "50%": 0.0,
@@ -1863,9 +1863,9 @@
       },
       {
         "metric": "humidity_pct",
-        "count": 2140.0,
-        "mean": 71.94906542056074,
-        "std": 15.570699400414389,
+        "count": 2149.0,
+        "mean": 71.94648673801768,
+        "std": 15.565995233948614,
         "min": 31.0,
         "25%": 60.0,
         "50%": 75.0,
@@ -1874,9 +1874,9 @@
       },
       {
         "metric": "uv_index",
-        "count": 2140.0,
-        "mean": 1.100607476635514,
-        "std": 1.6737997255952395,
+        "count": 2149.0,
+        "mean": 1.104606793857608,
+        "std": 1.6727383898910417,
         "min": 0.0,
         "25%": 0.0,
         "50%": 0.0,
@@ -1885,9 +1885,9 @@
       },
       {
         "metric": "wind_speed_mps",
-        "count": 2140.0,
-        "mean": 1.233196261682243,
-        "std": 0.6667917148629409,
+        "count": 2149.0,
+        "mean": 1.2323871568171243,
+        "std": 0.6655223840776104,
         "min": 0.0,
         "25%": 0.76,
         "50%": 1.2,
@@ -1896,95 +1896,95 @@
       },
       {
         "metric": "wind_direction_deg",
-        "count": 2140.0,
-        "mean": 196.69205607476636,
-        "std": 116.61633603118247,
+        "count": 2149.0,
+        "mean": 196.99767333643555,
+        "std": 116.46869407053009,
         "min": 1.0,
         "25%": 82.0,
-        "50%": 237.0,
-        "75%": 305.25,
+        "50%": 239.0,
+        "75%": 305.0,
         "max": 360.0
       }
     ],
     "correlation": {
       "aqi": {
         "aqi": 1.0,
-        "temperature_c": -0.30882705765971596,
-        "precipitation_mm": 0.026281320847361945,
-        "precipitation_probability_pct": -0.07903946568489909,
-        "humidity_pct": 0.146096390492212,
-        "uv_index": -0.1045920190210074,
-        "wind_speed_mps": -0.21468495865949375,
-        "wind_direction_deg": -0.07378007607496115
+        "temperature_c": -0.3214123596462914,
+        "precipitation_mm": 0.024310493231504787,
+        "precipitation_probability_pct": -0.08070647779394367,
+        "humidity_pct": 0.14991929326601053,
+        "uv_index": -0.0923289965395568,
+        "wind_speed_mps": -0.21297945167770102,
+        "wind_direction_deg": -0.06547244677996292
       },
       "temperature_c": {
-        "aqi": -0.30882705765971596,
+        "aqi": -0.3214123596462914,
         "temperature_c": 1.0,
-        "precipitation_mm": -0.039545157463074125,
-        "precipitation_probability_pct": -0.05288886275563794,
-        "humidity_pct": -0.664222704589071,
-        "uv_index": 0.5340413406333921,
-        "wind_speed_mps": 0.09971587067955787,
-        "wind_direction_deg": -0.0266589692787757
+        "precipitation_mm": -0.03851876952935294,
+        "precipitation_probability_pct": -0.050535377564774796,
+        "humidity_pct": -0.6616612317450046,
+        "uv_index": 0.5256400686424716,
+        "wind_speed_mps": 0.1010031942969115,
+        "wind_direction_deg": -0.030337220886307838
       },
       "precipitation_mm": {
-        "aqi": 0.026281320847361945,
-        "temperature_c": -0.039545157463074125,
+        "aqi": 0.024310493231504787,
+        "temperature_c": -0.03851876952935294,
         "precipitation_mm": 1.0,
-        "precipitation_probability_pct": 0.47986148226089625,
-        "humidity_pct": 0.15270423170332365,
-        "uv_index": -0.0470395062246371,
-        "wind_speed_mps": 0.1991832721375058,
-        "wind_direction_deg": -0.11131984094197458
+        "precipitation_probability_pct": 0.47991586094536287,
+        "humidity_pct": 0.1524462485238006,
+        "uv_index": -0.04728240052960871,
+        "wind_speed_mps": 0.19929684631656935,
+        "wind_direction_deg": -0.11156720958923777
       },
       "precipitation_probability_pct": {
-        "aqi": -0.07903946568489909,
-        "temperature_c": -0.05288886275563794,
-        "precipitation_mm": 0.47986148226089625,
+        "aqi": -0.08070647779394367,
+        "temperature_c": -0.050535377564774796,
+        "precipitation_mm": 0.47991586094536287,
         "precipitation_probability_pct": 1.0,
-        "humidity_pct": 0.2512432774742781,
-        "uv_index": -0.0415076412806272,
-        "wind_speed_mps": 0.3371724305202919,
-        "wind_direction_deg": -0.18299175205926058
+        "humidity_pct": 0.2507889162846339,
+        "uv_index": -0.04223256921263498,
+        "wind_speed_mps": 0.3374330595266739,
+        "wind_direction_deg": -0.18366983462600253
       },
       "humidity_pct": {
-        "aqi": 0.146096390492212,
-        "temperature_c": -0.664222704589071,
-        "precipitation_mm": 0.15270423170332365,
-        "precipitation_probability_pct": 0.2512432774742781,
+        "aqi": 0.14991929326601053,
+        "temperature_c": -0.6616612317450046,
+        "precipitation_mm": 0.1524462485238006,
+        "precipitation_probability_pct": 0.2507889162846339,
         "humidity_pct": 1.0,
-        "uv_index": -0.6612428955209753,
-        "wind_speed_mps": 0.01887557317863777,
-        "wind_direction_deg": -0.24628079322906507
+        "uv_index": -0.6574789289022959,
+        "wind_speed_mps": 0.01878302701188424,
+        "wind_direction_deg": -0.24581674971966083
       },
       "uv_index": {
-        "aqi": -0.1045920190210074,
-        "temperature_c": 0.5340413406333921,
-        "precipitation_mm": -0.0470395062246371,
-        "precipitation_probability_pct": -0.0415076412806272,
-        "humidity_pct": -0.6612428955209753,
+        "aqi": -0.0923289965395568,
+        "temperature_c": 0.5256400686424716,
+        "precipitation_mm": -0.04728240052960871,
+        "precipitation_probability_pct": -0.04223256921263498,
+        "humidity_pct": -0.6574789289022959,
         "uv_index": 1.0,
-        "wind_speed_mps": 0.041083196650379544,
-        "wind_direction_deg": 0.08776479047747696
+        "wind_speed_mps": 0.04034432636545814,
+        "wind_direction_deg": 0.08901977995087461
       },
       "wind_speed_mps": {
-        "aqi": -0.21468495865949375,
-        "temperature_c": 0.09971587067955787,
-        "precipitation_mm": 0.1991832721375058,
-        "precipitation_probability_pct": 0.3371724305202919,
-        "humidity_pct": 0.01887557317863777,
-        "uv_index": 0.041083196650379544,
+        "aqi": -0.21297945167770102,
+        "temperature_c": 0.1010031942969115,
+        "precipitation_mm": 0.19929684631656935,
+        "precipitation_probability_pct": 0.3374330595266739,
+        "humidity_pct": 0.01878302701188424,
+        "uv_index": 0.04034432636545814,
         "wind_speed_mps": 1.0,
-        "wind_direction_deg": -0.05938854098169303
+        "wind_direction_deg": -0.06008278896908723
       },
       "wind_direction_deg": {
-        "aqi": -0.07378007607496115,
-        "temperature_c": -0.0266589692787757,
-        "precipitation_mm": -0.11131984094197458,
-        "precipitation_probability_pct": -0.18299175205926058,
-        "humidity_pct": -0.24628079322906507,
-        "uv_index": 0.08776479047747696,
-        "wind_speed_mps": -0.05938854098169303,
+        "aqi": -0.06547244677996292,
+        "temperature_c": -0.030337220886307838,
+        "precipitation_mm": -0.11156720958923777,
+        "precipitation_probability_pct": -0.18366983462600253,
+        "humidity_pct": -0.24581674971966083,
+        "uv_index": 0.08901977995087461,
+        "wind_speed_mps": -0.06008278896908723,
         "wind_direction_deg": 1.0
       }
     },
@@ -2035,102 +2035,102 @@
       },
       {
         "hour": 4,
-        "aqi": 186.2134831460674,
-        "temperature_c": 18.9661797752809,
-        "precipitation_mm": 0.14157303370786517,
-        "precipitation_probability_pct": 7.112359550561798,
-        "humidity_pct": 75.85393258426966,
-        "uv_index": 1.7735955056179775,
-        "wind_speed_mps": 0.9473033707865168,
-        "wind_direction_deg": 161.68539325842696
+        "aqi": 188.56666666666666,
+        "temperature_c": 18.84422222222222,
+        "precipitation_mm": 0.13999999999999999,
+        "precipitation_probability_pct": 7.033333333333333,
+        "humidity_pct": 75.91111111111111,
+        "uv_index": 1.7655555555555555,
+        "wind_speed_mps": 0.9482222222222223,
+        "wind_direction_deg": 162.88888888888889
       },
       {
         "hour": 5,
-        "aqi": 186.20224719101122,
-        "temperature_c": 20.967303370786517,
-        "precipitation_mm": 0.041573033707865165,
-        "precipitation_probability_pct": 5.617977528089888,
-        "humidity_pct": 67.37078651685393,
-        "uv_index": 2.9842696629213488,
-        "wind_speed_mps": 0.9365168539325842,
-        "wind_direction_deg": 170.9438202247191
+        "aqi": 188.55555555555554,
+        "temperature_c": 20.82311111111111,
+        "precipitation_mm": 0.041111111111111105,
+        "precipitation_probability_pct": 5.555555555555555,
+        "humidity_pct": 67.52222222222223,
+        "uv_index": 2.9744444444444444,
+        "wind_speed_mps": 0.9375555555555555,
+        "wind_direction_deg": 172.04444444444445
       },
       {
         "hour": 6,
-        "aqi": 185.57303370786516,
-        "temperature_c": 22.729101123595505,
-        "precipitation_mm": 0.006741573033707865,
-        "precipitation_probability_pct": 4.595505617977528,
-        "humidity_pct": 59.943820224719104,
-        "uv_index": 3.9477528089887644,
-        "wind_speed_mps": 1.171685393258427,
-        "wind_direction_deg": 216.92134831460675
+        "aqi": 187.93333333333334,
+        "temperature_c": 22.565333333333335,
+        "precipitation_mm": 0.006666666666666666,
+        "precipitation_probability_pct": 4.544444444444444,
+        "humidity_pct": 60.17777777777778,
+        "uv_index": 3.9355555555555553,
+        "wind_speed_mps": 1.170111111111111,
+        "wind_direction_deg": 217.51111111111112
       },
       {
         "hour": 7,
-        "aqi": 185.59550561797752,
-        "temperature_c": 23.82460674157303,
-        "precipitation_mm": 0.051685393258426963,
-        "precipitation_probability_pct": 4.966292134831461,
-        "humidity_pct": 55.02247191011236,
-        "uv_index": 4.4696629213483146,
-        "wind_speed_mps": 1.2813483146067415,
-        "wind_direction_deg": 227.80898876404495
+        "aqi": 187.95555555555555,
+        "temperature_c": 23.648666666666667,
+        "precipitation_mm": 0.05111111111111111,
+        "precipitation_probability_pct": 4.911111111111111,
+        "humidity_pct": 55.31111111111111,
+        "uv_index": 4.456111111111111,
+        "wind_speed_mps": 1.2785555555555554,
+        "wind_direction_deg": 228.27777777777777
       },
       {
         "hour": 8,
-        "aqi": 185.62921348314606,
-        "temperature_c": 24.435842696629212,
-        "precipitation_mm": 0.0044943820224719105,
-        "precipitation_probability_pct": 5.876404494382022,
-        "humidity_pct": 51.943820224719104,
-        "uv_index": 4.391011235955056,
-        "wind_speed_mps": 1.3717977528089889,
-        "wind_direction_deg": 233.75280898876406
+        "aqi": 187.98888888888888,
+        "temperature_c": 24.253111111111114,
+        "precipitation_mm": 0.0044444444444444444,
+        "precipitation_probability_pct": 5.811111111111111,
+        "humidity_pct": 52.266666666666666,
+        "uv_index": 4.3788888888888895,
+        "wind_speed_mps": 1.368,
+        "wind_direction_deg": 234.15555555555557
       },
       {
         "hour": 9,
-        "aqi": 185.7078651685393,
-        "temperature_c": 24.635842696629215,
-        "precipitation_mm": 0.019101123595505618,
-        "precipitation_probability_pct": 6.415730337078652,
-        "humidity_pct": 50.49438202247191,
-        "uv_index": 3.700561797752809,
-        "wind_speed_mps": 1.4379775280898877,
-        "wind_direction_deg": 225.58426966292134
+        "aqi": 188.06666666666666,
+        "temperature_c": 24.450888888888887,
+        "precipitation_mm": 0.01888888888888889,
+        "precipitation_probability_pct": 6.344444444444444,
+        "humidity_pct": 50.833333333333336,
+        "uv_index": 3.690555555555555,
+        "wind_speed_mps": 1.4334444444444443,
+        "wind_direction_deg": 226.07777777777778
       },
       {
         "hour": 10,
-        "aqi": 185.73033707865167,
-        "temperature_c": 24.486404494382022,
-        "precipitation_mm": 0.030337078651685397,
-        "precipitation_probability_pct": 6.213483146067416,
-        "humidity_pct": 50.46067415730337,
-        "uv_index": 2.628651685393258,
-        "wind_speed_mps": 1.4607865168539325,
-        "wind_direction_deg": 227.79775280898878
+        "aqi": 185.45555555555555,
+        "temperature_c": 24.397666666666666,
+        "precipitation_mm": 0.030000000000000002,
+        "precipitation_probability_pct": 6.144444444444445,
+        "humidity_pct": 50.48888888888889,
+        "uv_index": 2.62,
+        "wind_speed_mps": 1.457888888888889,
+        "wind_direction_deg": 228.2111111111111
       },
       {
         "hour": 11,
-        "aqi": 186.76404494382024,
-        "temperature_c": 23.744831460674156,
-        "precipitation_mm": 0.030337078651685397,
-        "precipitation_probability_pct": 5.662921348314606,
-        "humidity_pct": 56.97752808988764,
-        "uv_index": 1.400561797752809,
-        "wind_speed_mps": 1.1970786516853933,
-        "wind_direction_deg": 210.07865168539325
+        "aqi": 186.4777777777778,
+        "temperature_c": 23.65544444444444,
+        "precipitation_mm": 0.030000000000000002,
+        "precipitation_probability_pct": 5.6,
+        "humidity_pct": 57.022222222222226,
+        "uv_index": 1.396111111111111,
+        "wind_speed_mps": 1.1943333333333332,
+        "wind_direction_deg": 210.54444444444445
       },
       {
         "hour": 12,
-        "aqi": 188.20224719101122,
-        "temperature_c": 22.677415730337078,
-        "precipitation_mm": 0.019101123595505618,
-        "precipitation_probability_pct": 5.134831460674158,
-        "humidity_pct": 61.82022471910113,
-        "uv_index": 0.39831460674157304,
-        "wind_speed_mps": 1.279438202247191,
-        "wind_direction_deg": 211.86516853932585
+        "aqi": 187.9,
+        "temperature_c": 22.61422222222222,
+        "precipitation_mm": 0.01888888888888889,
+        "precipitation_probability_pct": 5.0777777777777775,
+        "humidity_pct": 61.6,
+        "uv_index": 0.3972222222222222,
+        "wind_speed_mps": 1.2766666666666668,
+        "wind_direction_deg": 212.73333333333332
       },
       {
         "hour": 13,
@@ -2255,105 +2255,6 @@
       }
     ],
     "history": [
-      {
-        "timestamp_utc": "2026-12-17 04:00:00+00:00",
-        "aqi": 196.0,
-        "temperature_c": 11.1,
-        "precipitation_mm": 0.0,
-        "precipitation_probability_pct": 0.0,
-        "humidity_pct": 84.0,
-        "uv_index": 1.15,
-        "wind_speed_mps": 0.57,
-        "wind_direction_deg": 308.0
-      },
-      {
-        "timestamp_utc": "2026-12-17 05:00:00+00:00",
-        "aqi": 196.0,
-        "temperature_c": 13.4,
-        "precipitation_mm": 0.0,
-        "precipitation_probability_pct": 0.0,
-        "humidity_pct": 74.0,
-        "uv_index": 2.2,
-        "wind_speed_mps": 0.68,
-        "wind_direction_deg": 287.0
-      },
-      {
-        "timestamp_utc": "2026-12-17 06:00:00+00:00",
-        "aqi": 195.0,
-        "temperature_c": 15.3,
-        "precipitation_mm": 0.0,
-        "precipitation_probability_pct": 0.0,
-        "humidity_pct": 67.0,
-        "uv_index": 3.15,
-        "wind_speed_mps": 1.23,
-        "wind_direction_deg": 297.0
-      },
-      {
-        "timestamp_utc": "2026-12-17 07:00:00+00:00",
-        "aqi": 195.0,
-        "temperature_c": 16.7,
-        "precipitation_mm": 0.0,
-        "precipitation_probability_pct": 0.0,
-        "humidity_pct": 61.0,
-        "uv_index": 3.7,
-        "wind_speed_mps": 1.66,
-        "wind_direction_deg": 299.0
-      },
-      {
-        "timestamp_utc": "2026-12-17 08:00:00+00:00",
-        "aqi": 194.0,
-        "temperature_c": 17.6,
-        "precipitation_mm": 0.0,
-        "precipitation_probability_pct": 0.0,
-        "humidity_pct": 53.0,
-        "uv_index": 3.7,
-        "wind_speed_mps": 2.03,
-        "wind_direction_deg": 308.0
-      },
-      {
-        "timestamp_utc": "2026-12-17 09:00:00+00:00",
-        "aqi": 193.0,
-        "temperature_c": 17.9,
-        "precipitation_mm": 0.0,
-        "precipitation_probability_pct": 0.0,
-        "humidity_pct": 49.0,
-        "uv_index": 3.15,
-        "wind_speed_mps": 2.3,
-        "wind_direction_deg": 318.0
-      },
-      {
-        "timestamp_utc": "2026-12-17 10:00:00+00:00",
-        "aqi": 192.0,
-        "temperature_c": 17.7,
-        "precipitation_mm": 0.0,
-        "precipitation_probability_pct": 0.0,
-        "humidity_pct": 49.0,
-        "uv_index": 2.15,
-        "wind_speed_mps": 2.19,
-        "wind_direction_deg": 313.0
-      },
-      {
-        "timestamp_utc": "2026-12-17 11:00:00+00:00",
-        "aqi": 191.0,
-        "temperature_c": 16.5,
-        "precipitation_mm": 0.0,
-        "precipitation_probability_pct": 0.0,
-        "humidity_pct": 58.0,
-        "uv_index": 1.1,
-        "wind_speed_mps": 1.48,
-        "wind_direction_deg": 303.0
-      },
-      {
-        "timestamp_utc": "2026-12-17 12:00:00+00:00",
-        "aqi": 190.0,
-        "temperature_c": 14.5,
-        "precipitation_mm": 0.0,
-        "precipitation_probability_pct": 0.0,
-        "humidity_pct": 65.0,
-        "uv_index": 0.25,
-        "wind_speed_mps": 1.66,
-        "wind_direction_deg": 291.0
-      },
       {
         "timestamp_utc": "2026-12-17 13:00:00+00:00",
         "aqi": 188.0,
@@ -5950,6 +5851,105 @@
         "uv_index": 0.2,
         "wind_speed_mps": 1.03,
         "wind_direction_deg": 270.0
+      },
+      {
+        "timestamp_utc": "2026-12-31 04:00:00+00:00",
+        "aqi": 398.0,
+        "temperature_c": 7.99,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_pct": 0.0,
+        "humidity_pct": 81.0,
+        "uv_index": 1.05,
+        "wind_speed_mps": 1.03,
+        "wind_direction_deg": 270.0
+      },
+      {
+        "timestamp_utc": "2026-12-31 05:00:00+00:00",
+        "aqi": 398.0,
+        "temperature_c": 7.99,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_pct": 0.0,
+        "humidity_pct": 81.0,
+        "uv_index": 2.1,
+        "wind_speed_mps": 1.03,
+        "wind_direction_deg": 270.0
+      },
+      {
+        "timestamp_utc": "2026-12-31 06:00:00+00:00",
+        "aqi": 398.0,
+        "temperature_c": 7.99,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_pct": 0.0,
+        "humidity_pct": 81.0,
+        "uv_index": 2.85,
+        "wind_speed_mps": 1.03,
+        "wind_direction_deg": 270.0
+      },
+      {
+        "timestamp_utc": "2026-12-31 07:00:00+00:00",
+        "aqi": 398.0,
+        "temperature_c": 7.99,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_pct": 0.0,
+        "humidity_pct": 81.0,
+        "uv_index": 3.25,
+        "wind_speed_mps": 1.03,
+        "wind_direction_deg": 270.0
+      },
+      {
+        "timestamp_utc": "2026-12-31 08:00:00+00:00",
+        "aqi": 398.0,
+        "temperature_c": 7.99,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_pct": 0.0,
+        "humidity_pct": 81.0,
+        "uv_index": 3.3,
+        "wind_speed_mps": 1.03,
+        "wind_direction_deg": 270.0
+      },
+      {
+        "timestamp_utc": "2026-12-31 09:00:00+00:00",
+        "aqi": 398.0,
+        "temperature_c": 7.99,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_pct": 0.0,
+        "humidity_pct": 81.0,
+        "uv_index": 2.8,
+        "wind_speed_mps": 1.03,
+        "wind_direction_deg": 270.0
+      },
+      {
+        "timestamp_utc": "2026-12-31 10:00:00+00:00",
+        "aqi": 161.0,
+        "temperature_c": 16.5,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_pct": 0.0,
+        "humidity_pct": 53.0,
+        "uv_index": 1.85,
+        "wind_speed_mps": 1.2,
+        "wind_direction_deg": 265.0
+      },
+      {
+        "timestamp_utc": "2026-12-31 11:00:00+00:00",
+        "aqi": 161.0,
+        "temperature_c": 15.7,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_pct": 0.0,
+        "humidity_pct": 61.0,
+        "uv_index": 1.0,
+        "wind_speed_mps": 0.95,
+        "wind_direction_deg": 252.0
+      },
+      {
+        "timestamp_utc": "2026-12-31 12:00:00+00:00",
+        "aqi": 161.0,
+        "temperature_c": 16.99,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_pct": 0.0,
+        "humidity_pct": 42.0,
+        "uv_index": 0.3,
+        "wind_speed_mps": 1.03,
+        "wind_direction_deg": 290.0
       }
     ],
     "missing_fraction": {
@@ -6425,14 +6425,14 @@
   },
   "data_status": {
     "openweather": "success",
-    "aqicn": "success",
-    "latest_observation_utc": "2026-12-31T03:00:00+00:00",
-    "live_records": 20,
-    "code_revision": "7b43cc4cc316f131d53cefc4e75574cd808c81cd",
+    "aqicn": "AQICN returned status: error",
+    "latest_observation_utc": "2026-12-31T12:00:00+00:00",
+    "live_records": 21,
+    "code_revision": "3835d10cecf87e8ea2ad94461b39c8ea189d2b87",
     "priority": "Recent OpenWeather/AQICN readings carry forward causally for at most 6 hours; then supplemental estimates",
     "station_carry_forward_hours": 6,
     "latest_source_times": {
-      "openweather": "2026-12-31T03:00:00+00:00",
+      "openweather": "2026-12-31T12:00:00+00:00",
       "aqicn": "2026-12-31T03:00:00+00:00"
     },
     "historical_kind": "Archived forecasts and CAMS model estimates, not station ground truth"
@@ -6445,24 +6445,24 @@
     "status": "success"
   },
   "report_context": {
-    "issued_at_utc": "2026-12-31 03:00:00+00:00",
-    "start_utc": "2026-12-31 04:00:00+00:00",
-    "end_utc": "2027-01-01 03:00:00+00:00"
+    "issued_at_utc": "2026-12-31 12:00:00+00:00",
+    "start_utc": "2026-12-31 13:00:00+00:00",
+    "end_utc": "2027-01-01 12:00:00+00:00"
   },
   "latest_source_observations": {
     "openweather": {
       "source": "openweather",
-      "timestamp_utc": "2026-12-31T03:00:00+00:00",
-      "collected_at_utc": "2026-12-31T03:55:49.514239+00:00",
+      "timestamp_utc": "2026-12-31T12:00:00+00:00",
+      "collected_at_utc": "2026-12-31T12:25:41.679186+00:00",
       "payload": {
         "source": "openweather",
-        "source_timestamp_utc": "2026-12-31T03:51:46+00:00",
-        "temperature_c": 7.99,
-        "humidity_pct": 81.0,
+        "source_timestamp_utc": "2026-12-31T12:23:52+00:00",
+        "temperature_c": 16.99,
+        "humidity_pct": 42.0,
         "wind_speed_mps": 1.03,
-        "wind_direction_deg": 270.0,
+        "wind_direction_deg": 290.0,
         "precipitation_mm_1h": 0.0,
-        "weather_description": "mist"
+        "weather_description": "haze"
       }
     },
     "aqicn": {
@@ -6484,58 +6484,67 @@
     }
   },
   "quality": {
-    "input_aqi": 398.0,
+    "input_aqi": 161.0,
     "forecast_aqi_range": [
-      382.1988936706012,
-      413.504446222648
+      159.56691225533163,
+      195.00235159262428
     ],
     "station_aqi": 398.0,
-    "station_age_hours": 1.0553229219444444,
+    "station_age_hours": 9.561153289722222,
     "large_aqi_drop_flag": false
   },
   "agent_calls": [
     {
       "agent": "forecast",
       "error": null,
-      "latency_ms": 1732.55,
+      "latency_ms": 2385.18,
       "prompt": "Run forecast on the current AgentWeather state",
       "response": "{}",
       "status": "success",
-      "timestamp_utc": "2026-12-31T04:02:49.423301+00:00"
+      "timestamp_utc": "2026-12-31T12:32:50.744006+00:00"
     },
     {
       "agent": "alert",
       "error": null,
-      "latency_ms": 1.186,
+      "latency_ms": 3.589,
       "prompt": "Run alert on the current AgentWeather state",
-      "response": "{\"alerts\": [{\"timestamp_utc\": \"2026-12-31T04:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 397.4717022035609, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T05:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 396.94474242570345, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T06:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 389.598739760605, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T07:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 389.0744458621042, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T08:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 388.5514798415222, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T09:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 388.0298383357458, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T10:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 387.5095179901794, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T11:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 386.99051545872373, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T12:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 386.472827403754, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T13:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 384.49494102816465, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T14:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 383.9798719470843, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T15:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 383.3443149245883, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T16:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 382.83185156805877, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T17:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 382.1988936706012, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T18:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 400.0796836611508, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T19:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 399.57110419546945, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T20:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 399.0638128078, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T21:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 398.55780623583036, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T22:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 399.87996806042855, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2026-12-31T23:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 413.504446222648, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2027-01-01T00:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 401.7973686855961, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2027-01-01T01:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 413.1103371173743, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2027-01-01T01:00:00+00:00\", \"metric\": \"humidity_pct\", \"severity\": \"high\", \"threshold\": 85.0, \"value\": 88.07828221628701, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"Very high humidity is expected; assess it alongside temperature\", \"advice_general_public\": \"Pace outdoor activity and seek ventilation.\", \"advice_sensitive_groups\": \"Reduce exertion when heat and humidity combine; follow existing care advice.\", \"advice_outdoor_workers\": \"Use work-rest cycles and ventilation, considering temperature as well as humidity.\"}, {\"timestamp_utc\": \"2027-01-01T02:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 412.61070597767593, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}, {\"timestamp_utc\": \"2027-01-01T03:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"hazardous\", \"threshold\": 301.0, \"value\": 405.7791325582039, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is hazardous for everyone\", \"advice_general_public\": \"Avoid physical activity outdoors and seek a temperature-safe space with cleaner air.\", \"advice_sensitive_groups\": \"Remain in a temperature-safe indoor space with cleaner air and limit exertion; follow your existing care plan.\", \"advice_outdoor_workers\": \"Move outdoor tasks indoors or postpone them where possible; follow employer exposure and respiratory-protection requirements.\"}]}",
+      "response": "{\"alerts\": [{\"timestamp_utc\": \"2026-12-31T13:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 159.59316812201214, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2026-12-31T14:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 159.6477072301555, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2026-12-31T15:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 159.58031575156727, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2026-12-31T16:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 159.63457894741404, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2026-12-31T17:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 159.56691225533163, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2026-12-31T18:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 178.01156173955525, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2026-12-31T19:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 178.0654136819396, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2026-12-31T20:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 178.11912923363658, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2026-12-31T21:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 178.17270874008264, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2026-12-31T22:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 180.05303938075696, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2026-12-31T23:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 194.23427268621, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T00:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 183.0825401999549, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T01:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 194.94944716143098, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T01:00:00+00:00\", \"metric\": \"humidity_pct\", \"severity\": \"high\", \"threshold\": 85.0, \"value\": 85.23183600937398, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"Very high humidity is expected; assess it alongside temperature\", \"advice_general_public\": \"Pace outdoor activity and seek ventilation.\", \"advice_sensitive_groups\": \"Reduce exertion when heat and humidity combine; follow existing care advice.\", \"advice_outdoor_workers\": \"Use work-rest cycles and ventilation, considering temperature as well as humidity.\"}, {\"timestamp_utc\": \"2027-01-01T02:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 195.00235159262428, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T03:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 188.72191433850813, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T04:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 188.77455112720398, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T05:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 188.82705460282938, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T06:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 188.87942510302602, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T07:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 188.93166296458048, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T08:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 188.9837685234263, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T09:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 189.03574211464627, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T10:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 160.22277208077435, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T11:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 160.27448273859838, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}, {\"timestamp_utc\": \"2027-01-01T12:00:00+00:00\", \"metric\": \"aqi\", \"severity\": \"high\", \"threshold\": 151.0, \"value\": 160.32606242896142, \"audiences\": [\"general_public\", \"sensitive_groups\", \"outdoor_workers\"], \"message\": \"AQI is unhealthy for the general public\", \"advice_general_public\": \"Reduce strenuous outdoor activity.\", \"advice_sensitive_groups\": \"Avoid prolonged outdoor exertion; follow your existing respiratory care plan.\", \"advice_outdoor_workers\": \"Move heavy work indoors where possible; use employer-approved respiratory protection and breaks.\"}]}",
       "status": "success",
-      "timestamp_utc": "2026-12-31T04:02:49.425696+00:00"
+      "timestamp_utc": "2026-12-31T12:32:50.749070+00:00"
     },
     {
       "agent": "weather_report",
       "error": null,
-      "latency_ms": 328.626,
-      "llm_latency_ms": 326.529,
+      "latency_ms": 472.661,
+      "llm_latency_ms": 469.822,
       "llm_status": "success",
       "model": "openai/gpt-oss-20b",
-      "prompt": "You are the AgentWeather Weather Report Agent for Lahore. Write a concise news-style report in 3 to 5 sentences using only the supplied facts. Do not invent values, locations, or warnings. Preserve the highest AQI severity; if the fixed-rule alerts say hazardous, explicitly call the air quality hazardous. Mention the forecast window, temperature range, rain probability, UV peak, and any threshold alerts.\n\nForecast window (UTC): Lahore weather report for 2026-12-31 04:00 to 2027-01-01 03:00 UTC.\nTemperature: 8.0 to 15.4 C\nPeak rain probability: 3%\nPeak UV index: 3.2\nAQI range: 382 to 414\nHumidity range: 51% to 88%\nPrecipitation maximum: 0.0 mm per hour\nPeak wind speed: 1.4 m/s; final-hour direction: 270 degrees\nAlerts: 25\nAlert messages: ['AQI is hazardous for everyone', 'AQI is hazardous for everyone', 'AQI is hazardous for everyone', 'AQI is hazardous for everyone', 'AQI is hazardous for everyone', 'AQI is hazardous for everyone', 'AQI is hazardous for everyone', 'AQI is hazardous for everyone']",
+      "prompt": "You are the AgentWeather Weather Report Agent for Lahore. Write a concise news-style report in 3 to 5 sentences using only the supplied facts. Do not invent values, locations, or warnings. Preserve the highest AQI severity; if the fixed-rule alerts say hazardous, explicitly call the air quality hazardous. Mention the forecast window, temperature range, rain probability, UV peak, and any threshold alerts.\n\nForecast window (UTC): Lahore weather report for 2026-12-31 13:00 to 2027-01-01 12:00 UTC.\nTemperature: 9.1 to 17.6 C\nPeak rain probability: 3%\nPeak UV index: 3.1\nAQI range: 160 to 195\nHumidity range: 43% to 85%\nPrecipitation maximum: 0.0 mm per hour\nPeak wind speed: 1.3 m/s; final-hour direction: 290 degrees\nAlerts: 25\nAlert messages: ['AQI is unhealthy for the general public', 'AQI is unhealthy for the general public', 'AQI is unhealthy for the general public', 'AQI is unhealthy for the general public', 'AQI is unhealthy for the general public', 'AQI is unhealthy for the general public', 'AQI is unhealthy for the general public', 'AQI is unhealthy for the general public']",
       "provider": "groq",
-      "response": "**Lahore Weather Report (2026\u201112\u201131 04:00\u202fUTC \u2013 2027\u201101\u201101 03:00\u202fUTC)**\nTemperatures will range from 8.0\u202f\u00b0C to 15.4\u202f\u00b0C, with a maximum rain probability of 3\u202f% and no precipitation expected. The UV index will peak at 3.2. Air quality will remain hazardous throughout the period, with AQI values between 382 and 414. Wind speeds will stay light, peaking at 1.4\u202fm\u202fs\u207b\u00b9 from the west (270\u00b0).",
+      "response": "**Lahore Weather Report (2026\u201112\u201131\u202f13:00\u202f\u2013\u202f2027\u201101\u201101\u202f12:00\u202fUTC)**\nTemperatures will range from 9.1\u202f\u00b0C to 17.6\u202f\u00b0C with a peak rain probability of 3\u202f% and a maximum hourly precipitation of 0.0\u202fmm. The UV index will peak at 3.1, and wind speeds will top out at 1.3\u202fm\u202fs\u207b\u00b9 from a final\u2011hour direction of 290\u00b0. Air quality will be unhealthy for the general public, with AQI values between 160 and 195, triggering multiple unhealthy\u2011AQI alerts.",
       "status": "success",
-      "timestamp_utc": "2026-12-31T04:02:49.755119+00:00"
+      "timestamp_utc": "2026-12-31T12:32:51.222838+00:00"
     },
     {
       "agent": "drift",
       "error": null,
-      "latency_ms": 16.462,
+      "latency_ms": 25.792,
       "prompt": "Run drift on the current AgentWeather state",
-      "response": "{\"drift_events\": [], \"retrain_requested\": false, \"drift_checks\": [{\"metric\": \"aqi\", \"type\": \"data\", \"score\": 1.7386794530485647, \"threshold\": 3.0}, {\"metric\": \"aqi_change_1h\", \"type\": \"data\", \"score\": 2.279475288423684, \"threshold\": 3.0}, {\"metric\": \"aqi_change_24h\", \"type\": \"data\", \"score\": 1.8959388524791119, \"threshold\": 3.0}, {\"metric\": \"aqi_lag_1h\", \"type\": \"data\", \"score\": 1.5850136016398975, \"threshold\": 3.0}, {\"metric\": \"aqi_lag_24h\", \"type\": \"data\", \"score\": 0.4377885663255584, \"threshold\": 3.0}, {\"metric\": \"aqi_lag_3h\", \"type\": \"data\", \"score\": 1.209468890907265, \"threshold\": 3.0}, {\"metric\": \"aqi_lag_6h\", \"type\": \"data\", \"score\": 0.8711740485452362, \"threshold\": 3.0}, {\"metric\": \"aqi_rolling_mean_24h\", \"type\": \"data\", \"score\": 0.7289962703743779, \"threshold\": 3.0}, {\"metric\": \"aqi_rolling_mean_3h\", \"type\": \"data\", \"score\": 1.570709747581361, \"threshold\": 3.0}, {\"metric\": \"aqi_rolling_mean_6h\", \"type\": \"data\", \"score\": 1.3489190322569111, \"threshold\": 3.0}, {\"metric\": \"aqi_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"carbon_monoxide_ug_m3\", \"type\": \"data\", \"score\": 0.16491092529784745, \"threshold\": 3.0}, {\"metric\": \"carbon_monoxide_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"day_of_week\", \"type\": \"data\", \"score\": 0.42109297567623744, \"threshold\": 3.0}, {\"metric\": \"day_of_year\", \"type\": \"data\", \"score\": 2.101364891714935, \"threshold\": 3.0}, {\"metric\": \"day_of_year_cos\", \"type\": \"data\", \"score\": 1.3604382640225476, \"threshold\": 3.0}, {\"metric\": \"day_of_year_sin\", \"type\": \"data\", \"score\": 2.663541806365668, \"threshold\": 3.0}, {\"metric\": \"hour\", \"type\": \"data\", \"score\": 0.14770850396116647, \"threshold\": 3.0}, {\"metric\": \"hour_cos\", \"type\": \"data\", \"score\": 0.0022045478230690967, \"threshold\": 3.0}, {\"metric\": \"hour_sin\", \"type\": \"data\", \"score\": 2.2915063130121506e-17, \"threshold\": 3.0}, {\"metric\": \"humidity_pct\", \"type\": \"data\", \"score\": 0.2639840693736209, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_change_1h\", \"type\": \"data\", \"score\": 0.07969401048928312, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_change_24h\", \"type\": \"data\", \"score\": 0.32981262200077144, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_lag_1h\", \"type\": \"data\", \"score\": 0.2903468295931916, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_lag_24h\", \"type\": \"data\", \"score\": 0.10298760116544112, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_lag_3h\", \"type\": \"data\", \"score\": 0.2800888712038971, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_lag_6h\", \"type\": \"data\", \"score\": 0.3038534648367812, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_rolling_mean_24h\", \"type\": \"data\", \"score\": 0.3087940021256141, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_rolling_mean_3h\", \"type\": \"data\", \"score\": 0.2778227385377726, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_rolling_mean_6h\", \"type\": \"data\", \"score\": 0.31855705230143433, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"month\", \"type\": \"data\", \"score\": 1.3994281656248517, \"threshold\": 3.0}, {\"metric\": \"nitrogen_dioxide_ug_m3\", \"type\": \"data\", \"score\": 0.4108472324761537, \"threshold\": 3.0}, {\"metric\": \"nitrogen_dioxide_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"ozone_ug_m3\", \"type\": \"data\", \"score\": 0.19592948969961838, \"threshold\": 3.0}, {\"metric\": \"ozone_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"pm10_ug_m3\", \"type\": \"data\", \"score\": 0.6435096208064399, \"threshold\": 3.0}, {\"metric\": \"pm10_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"pm25_ug_m3\", \"type\": \"data\", \"score\": 0.4872577761279618, \"threshold\": 3.0}, {\"metric\": \"pm25_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm\", \"type\": \"data\", \"score\": 0.15245426096631112, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_change_1h\", \"type\": \"data\", \"score\": 0.036843652372882466, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_change_24h\", \"type\": \"data\", \"score\": 0.0008017449565792329, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_lag_1h\", \"type\": \"data\", \"score\": 0.10175604533456192, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_lag_24h\", \"type\": \"data\", \"score\": 0.15139061649273333, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_lag_3h\", \"type\": \"data\", \"score\": 0.15245426096631112, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_lag_6h\", \"type\": \"data\", \"score\": 0.1524542609663111, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_rolling_mean_24h\", \"type\": \"data\", \"score\": 0.3277799359851872, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_rolling_mean_3h\", \"type\": \"data\", \"score\": 0.15792120364090398, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_rolling_mean_6h\", \"type\": \"data\", \"score\": 0.20078702533706436, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct\", \"type\": \"data\", \"score\": 0.3177524744024704, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_change_1h\", \"type\": \"data\", \"score\": 0.00579421758845642, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_change_24h\", \"type\": \"data\", \"score\": 0.0009612429263005266, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_lag_1h\", \"type\": \"data\", \"score\": 0.3344678856070202, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_lag_24h\", \"type\": \"data\", \"score\": 0.3164408408005782, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_lag_3h\", \"type\": \"data\", \"score\": 0.3177524744024704, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_lag_6h\", \"type\": \"data\", \"score\": 0.3177524744024704, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_rolling_mean_24h\", \"type\": \"data\", \"score\": 0.4616701000030139, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_rolling_mean_3h\", \"type\": \"data\", \"score\": 0.339830362965922, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_rolling_mean_6h\", \"type\": \"data\", \"score\": 0.3591009542381462, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"rain_occurrence\", \"type\": \"data\", \"score\": 0.2096996456078984, \"threshold\": 3.0}, {\"metric\": \"sulphur_dioxide_ug_m3\", \"type\": \"data\", \"score\": 0.41520915209522247, \"threshold\": 3.0}, {\"metric\": \"sulphur_dioxide_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"temperature_c\", \"type\": \"data\", \"score\": 1.6063913943421826, \"threshold\": 3.0}, {\"metric\": \"temperature_c_change_1h\", \"type\": \"data\", \"score\": 0.10879338278773021, \"threshold\": 3.0}, {\"metric\": \"temperature_c_change_24h\", \"type\": \"data\", \"score\": 1.1097715773393484, \"threshold\": 3.0}, {\"metric\": \"temperature_c_lag_1h\", \"type\": \"data\", \"score\": 1.586368652573886, \"threshold\": 3.0}, {\"metric\": \"temperature_c_lag_24h\", \"type\": \"data\", \"score\": 1.8454981434100208, \"threshold\": 3.0}, {\"metric\": \"temperature_c_lag_3h\", \"type\": \"data\", \"score\": 1.6413901498568222, \"threshold\": 3.0}, {\"metric\": \"temperature_c_lag_6h\", \"type\": \"data\", \"score\": 1.7022803443490933, \"threshold\": 3.0}, {\"metric\": \"temperature_c_rolling_mean_24h\", \"type\": \"data\", \"score\": 2.2024257366792037, \"threshold\": 3.0}, {\"metric\": \"temperature_c_rolling_mean_3h\", \"type\": \"data\", \"score\": 1.6184426019303775, \"threshold\": 3.0}, {\"metric\": \"temperature_c_rolling_mean_6h\", \"type\": \"data\", \"score\": 1.691739809621255, \"threshold\": 3.0}, {\"metric\": \"temperature_c_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"uv_index\", \"type\": \"data\", \"score\": 0.23556343019401552, \"threshold\": 3.0}, {\"metric\": \"uv_index_change_1h\", \"type\": \"data\", \"score\": 0.021556418557258396, \"threshold\": 3.0}, {\"metric\": \"uv_index_change_24h\", \"type\": \"data\", \"score\": 0.4648980644025878, \"threshold\": 3.0}, {\"metric\": \"uv_index_lag_1h\", \"type\": \"data\", \"score\": 0.2442079411781712, \"threshold\": 3.0}, {\"metric\": \"uv_index_lag_24h\", \"type\": \"data\", \"score\": 0.17308817887298314, \"threshold\": 3.0}, {\"metric\": \"uv_index_lag_3h\", \"type\": \"data\", \"score\": 0.23556343019401557, \"threshold\": 3.0}, {\"metric\": \"uv_index_lag_6h\", \"type\": \"data\", \"score\": 0.23556343019401552, \"threshold\": 3.0}, {\"metric\": \"uv_index_rolling_mean_24h\", \"type\": \"data\", \"score\": 1.3345223548298808, \"threshold\": 3.0}, {\"metric\": \"uv_index_rolling_mean_3h\", \"type\": \"data\", \"score\": 0.25412299998818066, \"threshold\": 3.0}, {\"metric\": \"uv_index_rolling_mean_6h\", \"type\": \"data\", \"score\": 0.290933997284128, \"threshold\": 3.0}, {\"metric\": \"uv_index_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"wind_direction_cos\", \"type\": \"data\", \"score\": 0.6604911969174329, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg\", \"type\": \"data\", \"score\": 1.0725290667593053, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_change_1h\", \"type\": \"data\", \"score\": 0.23058647314387998, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_change_24h\", \"type\": \"data\", \"score\": 0.07768549194478663, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_lag_1h\", \"type\": \"data\", \"score\": 1.072249272605414, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_lag_24h\", \"type\": \"data\", \"score\": 1.0711978229707246, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_lag_3h\", \"type\": \"data\", \"score\": 1.1047282689767064, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_lag_6h\", \"type\": \"data\", \"score\": 1.1295695009142426, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_rolling_mean_24h\", \"type\": \"data\", \"score\": 1.0436948263848413, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_rolling_mean_3h\", \"type\": \"data\", \"score\": 1.1032455016635785, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_rolling_mean_6h\", \"type\": \"data\", \"score\": 1.0752124732109427, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"wind_direction_sin\", \"type\": \"data\", \"score\": 0.6655057636201076, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps\", \"type\": \"data\", \"score\": 0.9544421726087516, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_change_1h\", \"type\": \"data\", \"score\": 0.1097738959680075, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_change_24h\", \"type\": \"data\", \"score\": 0.3333292105657177, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_lag_1h\", \"type\": \"data\", \"score\": 1.054258226351992, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_lag_24h\", \"type\": \"data\", \"score\": 0.5252713289457304, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_lag_3h\", \"type\": \"data\", \"score\": 0.9229881537023852, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_lag_6h\", \"type\": \"data\", \"score\": 1.0862198054571117, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_rolling_mean_24h\", \"type\": \"data\", \"score\": 1.6202446937004173, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_rolling_mean_3h\", \"type\": \"data\", \"score\": 1.103706745201191, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_rolling_mean_6h\", \"type\": \"data\", \"score\": 1.203656942279157, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}]}",
+      "response": "{\"drift_events\": [{\"timestamp_utc\": \"2026-12-31T12:32:51.226219+00:00\", \"metric\": \"aqi_change_24h\", \"drift_type\": \"data\", \"score\": 3.4788074716910504, \"threshold\": 3.0, \"action_taken\": \"request_training\"}], \"retrain_requested\": true, \"drift_checks\": [{\"metric\": \"aqi\", \"type\": \"data\", \"score\": 2.82921578842972, \"threshold\": 3.0}, {\"metric\": \"aqi_change_1h\", \"type\": \"data\", \"score\": 0.2439444190158871, \"threshold\": 3.0}, {\"metric\": \"aqi_change_24h\", \"type\": \"data\", \"score\": 3.4788074716910504, \"threshold\": 3.0}, {\"metric\": \"aqi_lag_1h\", \"type\": \"data\", \"score\": 2.8442434017182294, \"threshold\": 3.0}, {\"metric\": \"aqi_lag_24h\", \"type\": \"data\", \"score\": 0.44246216462505605, \"threshold\": 3.0}, {\"metric\": \"aqi_lag_3h\", \"type\": \"data\", \"score\": 2.874195136119444, \"threshold\": 3.0}, {\"metric\": \"aqi_lag_6h\", \"type\": \"data\", \"score\": 2.2543085807448797, \"threshold\": 3.0}, {\"metric\": \"aqi_rolling_mean_24h\", \"type\": \"data\", \"score\": 1.5240757097850288, \"threshold\": 3.0}, {\"metric\": \"aqi_rolling_mean_3h\", \"type\": \"data\", \"score\": 2.848011146833249, \"threshold\": 3.0}, {\"metric\": \"aqi_rolling_mean_6h\", \"type\": \"data\", \"score\": 2.766970599666372, \"threshold\": 3.0}, {\"metric\": \"aqi_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"carbon_monoxide_ug_m3\", \"type\": \"data\", \"score\": 0.043151538596042885, \"threshold\": 3.0}, {\"metric\": \"carbon_monoxide_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"day_of_week\", \"type\": \"data\", \"score\": 0.2364406971207332, \"threshold\": 3.0}, {\"metric\": \"day_of_year\", \"type\": \"data\", \"score\": 2.1175779646735227, \"threshold\": 3.0}, {\"metric\": \"day_of_year_cos\", \"type\": \"data\", \"score\": 1.3607255384911316, \"threshold\": 3.0}, {\"metric\": \"day_of_year_sin\", \"type\": \"data\", \"score\": 2.688902527305899, \"threshold\": 3.0}, {\"metric\": \"hour\", \"type\": \"data\", \"score\": 0.14770850396116647, \"threshold\": 3.0}, {\"metric\": \"hour_cos\", \"type\": \"data\", \"score\": 0.002204547823069106, \"threshold\": 3.0}, {\"metric\": \"hour_sin\", \"type\": \"data\", \"score\": 1.5693127127272587e-17, \"threshold\": 3.0}, {\"metric\": \"humidity_pct\", \"type\": \"data\", \"score\": 0.09250016058883605, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_change_1h\", \"type\": \"data\", \"score\": 0.06312985331560268, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_change_24h\", \"type\": \"data\", \"score\": 0.3242292211265242, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_lag_1h\", \"type\": \"data\", \"score\": 0.11331488861212345, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_lag_24h\", \"type\": \"data\", \"score\": 0.06543200403235999, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_lag_3h\", \"type\": \"data\", \"score\": 0.10849428285164593, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_lag_6h\", \"type\": \"data\", \"score\": 0.2629474138937021, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_rolling_mean_24h\", \"type\": \"data\", \"score\": 0.4629597890289624, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_rolling_mean_3h\", \"type\": \"data\", \"score\": 0.11436930303771864, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_rolling_mean_6h\", \"type\": \"data\", \"score\": 0.15416250348753208, \"threshold\": 3.0}, {\"metric\": \"humidity_pct_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"month\", \"type\": \"data\", \"score\": 1.3994281656248517, \"threshold\": 3.0}, {\"metric\": \"nitrogen_dioxide_ug_m3\", \"type\": \"data\", \"score\": 0.2982587858861694, \"threshold\": 3.0}, {\"metric\": \"nitrogen_dioxide_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"ozone_ug_m3\", \"type\": \"data\", \"score\": 0.16372724676753103, \"threshold\": 3.0}, {\"metric\": \"ozone_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"pm10_ug_m3\", \"type\": \"data\", \"score\": 0.5926269313837655, \"threshold\": 3.0}, {\"metric\": \"pm10_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"pm25_ug_m3\", \"type\": \"data\", \"score\": 0.44192275605351855, \"threshold\": 3.0}, {\"metric\": \"pm25_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm\", \"type\": \"data\", \"score\": 0.15245426096631112, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_change_1h\", \"type\": \"data\", \"score\": 0.036843652372882466, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_change_24h\", \"type\": \"data\", \"score\": 0.0008017449565792329, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_lag_1h\", \"type\": \"data\", \"score\": 0.10175604533456192, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_lag_24h\", \"type\": \"data\", \"score\": 0.15139061649273333, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_lag_3h\", \"type\": \"data\", \"score\": 0.15245426096631112, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_lag_6h\", \"type\": \"data\", \"score\": 0.1524542609663111, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_rolling_mean_24h\", \"type\": \"data\", \"score\": 0.3277799359851872, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_rolling_mean_3h\", \"type\": \"data\", \"score\": 0.15792120364090398, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_rolling_mean_6h\", \"type\": \"data\", \"score\": 0.20078702533706436, \"threshold\": 3.0}, {\"metric\": \"precipitation_mm_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct\", \"type\": \"data\", \"score\": 0.3177524744024704, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_change_1h\", \"type\": \"data\", \"score\": 0.00579421758845642, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_change_24h\", \"type\": \"data\", \"score\": 0.0009612429263005266, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_lag_1h\", \"type\": \"data\", \"score\": 0.3344678856070202, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_lag_24h\", \"type\": \"data\", \"score\": 0.3164408408005782, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_lag_3h\", \"type\": \"data\", \"score\": 0.3177524744024704, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_lag_6h\", \"type\": \"data\", \"score\": 0.3177524744024704, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_rolling_mean_24h\", \"type\": \"data\", \"score\": 0.4616701000030139, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_rolling_mean_3h\", \"type\": \"data\", \"score\": 0.339830362965922, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_rolling_mean_6h\", \"type\": \"data\", \"score\": 0.3591009542381462, \"threshold\": 3.0}, {\"metric\": \"precipitation_probability_pct_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"rain_occurrence\", \"type\": \"data\", \"score\": 0.2096996456078984, \"threshold\": 3.0}, {\"metric\": \"sulphur_dioxide_ug_m3\", \"type\": \"data\", \"score\": 0.3241699447426159, \"threshold\": 3.0}, {\"metric\": \"sulphur_dioxide_ug_m3_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"temperature_c\", \"type\": \"data\", \"score\": 1.6485108440720302, \"threshold\": 3.0}, {\"metric\": \"temperature_c_change_1h\", \"type\": \"data\", \"score\": 0.07070678619191648, \"threshold\": 3.0}, {\"metric\": \"temperature_c_change_24h\", \"type\": \"data\", \"score\": 1.4048458690279049, \"threshold\": 3.0}, {\"metric\": \"temperature_c_lag_1h\", \"type\": \"data\", \"score\": 1.6357999041693596, \"threshold\": 3.0}, {\"metric\": \"temperature_c_lag_24h\", \"type\": \"data\", \"score\": 1.954512443793546, \"threshold\": 3.0}, {\"metric\": \"temperature_c_lag_3h\", \"type\": \"data\", \"score\": 1.6997688912710514, \"threshold\": 3.0}, {\"metric\": \"temperature_c_lag_6h\", \"type\": \"data\", \"score\": 1.5951697776549942, \"threshold\": 3.0}, {\"metric\": \"temperature_c_rolling_mean_24h\", \"type\": \"data\", \"score\": 2.069636888415562, \"threshold\": 3.0}, {\"metric\": \"temperature_c_rolling_mean_3h\", \"type\": \"data\", \"score\": 1.665310342025449, \"threshold\": 3.0}, {\"metric\": \"temperature_c_rolling_mean_6h\", \"type\": \"data\", \"score\": 1.7182321424841245, \"threshold\": 3.0}, {\"metric\": \"temperature_c_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"uv_index\", \"type\": \"data\", \"score\": 0.2016725087902304, \"threshold\": 3.0}, {\"metric\": \"uv_index_change_1h\", \"type\": \"data\", \"score\": 0.02488437238558273, \"threshold\": 3.0}, {\"metric\": \"uv_index_change_24h\", \"type\": \"data\", \"score\": 0.33253708085402595, \"threshold\": 3.0}, {\"metric\": \"uv_index_lag_1h\", \"type\": \"data\", \"score\": 0.21141941316486956, \"threshold\": 3.0}, {\"metric\": \"uv_index_lag_24h\", \"type\": \"data\", \"score\": 0.24257239597378832, \"threshold\": 3.0}, {\"metric\": \"uv_index_lag_3h\", \"type\": \"data\", \"score\": 0.20530367894063595, \"threshold\": 3.0}, {\"metric\": \"uv_index_lag_6h\", \"type\": \"data\", \"score\": 0.2174075794419878, \"threshold\": 3.0}, {\"metric\": \"uv_index_rolling_mean_24h\", \"type\": \"data\", \"score\": 1.3549851874063839, \"threshold\": 3.0}, {\"metric\": \"uv_index_rolling_mean_3h\", \"type\": \"data\", \"score\": 0.22023094479051034, \"threshold\": 3.0}, {\"metric\": \"uv_index_rolling_mean_6h\", \"type\": \"data\", \"score\": 0.2574677119825668, \"threshold\": 3.0}, {\"metric\": \"uv_index_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"wind_direction_cos\", \"type\": \"data\", \"score\": 0.11394901709719694, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg\", \"type\": \"data\", \"score\": 0.8880701059668817, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_change_1h\", \"type\": \"data\", \"score\": 0.1919721620511422, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_change_24h\", \"type\": \"data\", \"score\": 0.29910085908621903, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_lag_1h\", \"type\": \"data\", \"score\": 0.874993527283367, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_lag_24h\", \"type\": \"data\", \"score\": 1.1443811831240214, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_lag_3h\", \"type\": \"data\", \"score\": 0.9466121777386788, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_lag_6h\", \"type\": \"data\", \"score\": 1.000682371694245, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_rolling_mean_24h\", \"type\": \"data\", \"score\": 0.974726932529617, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_rolling_mean_3h\", \"type\": \"data\", \"score\": 0.9143473037489473, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_rolling_mean_6h\", \"type\": \"data\", \"score\": 0.9070735318016578, \"threshold\": 3.0}, {\"metric\": \"wind_direction_deg_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}, {\"metric\": \"wind_direction_sin\", \"type\": \"data\", \"score\": 0.8820252673409684, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps\", \"type\": \"data\", \"score\": 0.2253304087404513, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_change_1h\", \"type\": \"data\", \"score\": 0.15625311424482147, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_change_24h\", \"type\": \"data\", \"score\": 0.6926765992670059, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_lag_1h\", \"type\": \"data\", \"score\": 0.3415245416057975, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_lag_24h\", \"type\": \"data\", \"score\": 1.1196646067318488, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_lag_3h\", \"type\": \"data\", \"score\": 0.47760381378429373, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_lag_6h\", \"type\": \"data\", \"score\": 0.8617599937373338, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_rolling_mean_24h\", \"type\": \"data\", \"score\": 1.4767825677366346, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_rolling_mean_3h\", \"type\": \"data\", \"score\": 0.3527208359036076, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_rolling_mean_6h\", \"type\": \"data\", \"score\": 0.5758906725921942, \"threshold\": 3.0}, {\"metric\": \"wind_speed_mps_was_missing\", \"type\": \"data\", \"score\": 0.0, \"threshold\": 3.0}]}",
       "status": "success",
-      "timestamp_utc": "2026-12-31T04:02:49.772399+00:00"
+      "timestamp_utc": "2026-12-31T12:32:51.249503+00:00"
     }
   ],
-  "drift_log": [],
+  "drift_log": [
+    {
+      "action_taken": "request_training",
+      "drift_type": "data",
+      "metric": "aqi_change_24h",
+      "score": 3.4788074716910504,
+      "threshold": 3.0,
+      "timestamp_utc": "2026-12-31T12:32:51.226219+00:00"
+    }
+  ],
   "failure_log": [],
   "monitoring": {
     "status": "insufficient_history",
@@ -6549,61 +6558,61 @@
     {
       "metric": "aqi",
       "type": "data",
-      "score": 1.7386794530485647,
+      "score": 2.82921578842972,
       "threshold": 3.0
     },
     {
       "metric": "aqi_change_1h",
       "type": "data",
-      "score": 2.279475288423684,
+      "score": 0.2439444190158871,
       "threshold": 3.0
     },
     {
       "metric": "aqi_change_24h",
       "type": "data",
-      "score": 1.8959388524791119,
+      "score": 3.4788074716910504,
       "threshold": 3.0
     },
     {
       "metric": "aqi_lag_1h",
       "type": "data",
-      "score": 1.5850136016398975,
+      "score": 2.8442434017182294,
       "threshold": 3.0
     },
     {
       "metric": "aqi_lag_24h",
       "type": "data",
-      "score": 0.4377885663255584,
+      "score": 0.44246216462505605,
       "threshold": 3.0
     },
     {
       "metric": "aqi_lag_3h",
       "type": "data",
-      "score": 1.209468890907265,
+      "score": 2.874195136119444,
       "threshold": 3.0
     },
     {
       "metric": "aqi_lag_6h",
       "type": "data",
-      "score": 0.8711740485452362,
+      "score": 2.2543085807448797,
       "threshold": 3.0
     },
     {
       "metric": "aqi_rolling_mean_24h",
       "type": "data",
-      "score": 0.7289962703743779,
+      "score": 1.5240757097850288,
       "threshold": 3.0
     },
     {
       "metric": "aqi_rolling_mean_3h",
       "type": "data",
-      "score": 1.570709747581361,
+      "score": 2.848011146833249,
       "threshold": 3.0
     },
     {
       "metric": "aqi_rolling_mean_6h",
       "type": "data",
-      "score": 1.3489190322569111,
+      "score": 2.766970599666372,
       "threshold": 3.0
     },
     {
@@ -6615,7 +6624,7 @@
     {
       "metric": "carbon_monoxide_ug_m3",
       "type": "data",
-      "score": 0.16491092529784745,
+      "score": 0.043151538596042885,
       "threshold": 3.0
     },
     {
@@ -6627,25 +6636,25 @@
     {
       "metric": "day_of_week",
       "type": "data",
-      "score": 0.42109297567623744,
+      "score": 0.2364406971207332,
       "threshold": 3.0
     },
     {
       "metric": "day_of_year",
       "type": "data",
-      "score": 2.101364891714935,
+      "score": 2.1175779646735227,
       "threshold": 3.0
     },
     {
       "metric": "day_of_year_cos",
       "type": "data",
-      "score": 1.3604382640225476,
+      "score": 1.3607255384911316,
       "threshold": 3.0
     },
     {
       "metric": "day_of_year_sin",
       "type": "data",
-      "score": 2.663541806365668,
+      "score": 2.688902527305899,
       "threshold": 3.0
     },
     {
@@ -6657,73 +6666,73 @@
     {
       "metric": "hour_cos",
       "type": "data",
-      "score": 0.0022045478230690967,
+      "score": 0.002204547823069106,
       "threshold": 3.0
     },
     {
       "metric": "hour_sin",
       "type": "data",
-      "score": 2.2915063130121506e-17,
+      "score": 1.5693127127272587e-17,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct",
       "type": "data",
-      "score": 0.2639840693736209,
+      "score": 0.09250016058883605,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_change_1h",
       "type": "data",
-      "score": 0.07969401048928312,
+      "score": 0.06312985331560268,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_change_24h",
       "type": "data",
-      "score": 0.32981262200077144,
+      "score": 0.3242292211265242,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_lag_1h",
       "type": "data",
-      "score": 0.2903468295931916,
+      "score": 0.11331488861212345,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_lag_24h",
       "type": "data",
-      "score": 0.10298760116544112,
+      "score": 0.06543200403235999,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_lag_3h",
       "type": "data",
-      "score": 0.2800888712038971,
+      "score": 0.10849428285164593,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_lag_6h",
       "type": "data",
-      "score": 0.3038534648367812,
+      "score": 0.2629474138937021,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_rolling_mean_24h",
       "type": "data",
-      "score": 0.3087940021256141,
+      "score": 0.4629597890289624,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_rolling_mean_3h",
       "type": "data",
-      "score": 0.2778227385377726,
+      "score": 0.11436930303771864,
       "threshold": 3.0
     },
     {
       "metric": "humidity_pct_rolling_mean_6h",
       "type": "data",
-      "score": 0.31855705230143433,
+      "score": 0.15416250348753208,
       "threshold": 3.0
     },
     {
@@ -6741,7 +6750,7 @@
     {
       "metric": "nitrogen_dioxide_ug_m3",
       "type": "data",
-      "score": 0.4108472324761537,
+      "score": 0.2982587858861694,
       "threshold": 3.0
     },
     {
@@ -6753,7 +6762,7 @@
     {
       "metric": "ozone_ug_m3",
       "type": "data",
-      "score": 0.19592948969961838,
+      "score": 0.16372724676753103,
       "threshold": 3.0
     },
     {
@@ -6765,7 +6774,7 @@
     {
       "metric": "pm10_ug_m3",
       "type": "data",
-      "score": 0.6435096208064399,
+      "score": 0.5926269313837655,
       "threshold": 3.0
     },
     {
@@ -6777,7 +6786,7 @@
     {
       "metric": "pm25_ug_m3",
       "type": "data",
-      "score": 0.4872577761279618,
+      "score": 0.44192275605351855,
       "threshold": 3.0
     },
     {
@@ -6927,7 +6936,7 @@
     {
       "metric": "sulphur_dioxide_ug_m3",
       "type": "data",
-      "score": 0.41520915209522247,
+      "score": 0.3241699447426159,
       "threshold": 3.0
     },
     {
@@ -6939,61 +6948,61 @@
     {
       "metric": "temperature_c",
       "type": "data",
-      "score": 1.6063913943421826,
+      "score": 1.6485108440720302,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_change_1h",
       "type": "data",
-      "score": 0.10879338278773021,
+      "score": 0.07070678619191648,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_change_24h",
       "type": "data",
-      "score": 1.1097715773393484,
+      "score": 1.4048458690279049,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_lag_1h",
       "type": "data",
-      "score": 1.586368652573886,
+      "score": 1.6357999041693596,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_lag_24h",
       "type": "data",
-      "score": 1.8454981434100208,
+      "score": 1.954512443793546,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_lag_3h",
       "type": "data",
-      "score": 1.6413901498568222,
+      "score": 1.6997688912710514,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_lag_6h",
       "type": "data",
-      "score": 1.7022803443490933,
+      "score": 1.5951697776549942,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_rolling_mean_24h",
       "type": "data",
-      "score": 2.2024257366792037,
+      "score": 2.069636888415562,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_rolling_mean_3h",
       "type": "data",
-      "score": 1.6184426019303775,
+      "score": 1.665310342025449,
       "threshold": 3.0
     },
     {
       "metric": "temperature_c_rolling_mean_6h",
       "type": "data",
-      "score": 1.691739809621255,
+      "score": 1.7182321424841245,
       "threshold": 3.0
     },
     {
@@ -7005,61 +7014,61 @@
     {
       "metric": "uv_index",
       "type": "data",
-      "score": 0.23556343019401552,
+      "score": 0.2016725087902304,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_change_1h",
       "type": "data",
-      "score": 0.021556418557258396,
+      "score": 0.02488437238558273,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_change_24h",
       "type": "data",
-      "score": 0.4648980644025878,
+      "score": 0.33253708085402595,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_lag_1h",
       "type": "data",
-      "score": 0.2442079411781712,
+      "score": 0.21141941316486956,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_lag_24h",
       "type": "data",
-      "score": 0.17308817887298314,
+      "score": 0.24257239597378832,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_lag_3h",
       "type": "data",
-      "score": 0.23556343019401557,
+      "score": 0.20530367894063595,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_lag_6h",
       "type": "data",
-      "score": 0.23556343019401552,
+      "score": 0.2174075794419878,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_rolling_mean_24h",
       "type": "data",
-      "score": 1.3345223548298808,
+      "score": 1.3549851874063839,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_rolling_mean_3h",
       "type": "data",
-      "score": 0.25412299998818066,
+      "score": 0.22023094479051034,
       "threshold": 3.0
     },
     {
       "metric": "uv_index_rolling_mean_6h",
       "type": "data",
-      "score": 0.290933997284128,
+      "score": 0.2574677119825668,
       "threshold": 3.0
     },
     {
@@ -7071,67 +7080,67 @@
     {
       "metric": "wind_direction_cos",
       "type": "data",
-      "score": 0.6604911969174329,
+      "score": 0.11394901709719694,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg",
       "type": "data",
-      "score": 1.0725290667593053,
+      "score": 0.8880701059668817,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_change_1h",
       "type": "data",
-      "score": 0.23058647314387998,
+      "score": 0.1919721620511422,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_change_24h",
       "type": "data",
-      "score": 0.07768549194478663,
+      "score": 0.29910085908621903,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_lag_1h",
       "type": "data",
-      "score": 1.072249272605414,
+      "score": 0.874993527283367,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_lag_24h",
       "type": "data",
-      "score": 1.0711978229707246,
+      "score": 1.1443811831240214,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_lag_3h",
       "type": "data",
-      "score": 1.1047282689767064,
+      "score": 0.9466121777386788,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_lag_6h",
       "type": "data",
-      "score": 1.1295695009142426,
+      "score": 1.000682371694245,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_rolling_mean_24h",
       "type": "data",
-      "score": 1.0436948263848413,
+      "score": 0.974726932529617,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_rolling_mean_3h",
       "type": "data",
-      "score": 1.1032455016635785,
+      "score": 0.9143473037489473,
       "threshold": 3.0
     },
     {
       "metric": "wind_direction_deg_rolling_mean_6h",
       "type": "data",
-      "score": 1.0752124732109427,
+      "score": 0.9070735318016578,
       "threshold": 3.0
     },
     {
@@ -7143,67 +7152,67 @@
     {
       "metric": "wind_direction_sin",
       "type": "data",
-      "score": 0.6655057636201076,
+      "score": 0.8820252673409684,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps",
       "type": "data",
-      "score": 0.9544421726087516,
+      "score": 0.2253304087404513,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_change_1h",
       "type": "data",
-      "score": 0.1097738959680075,
+      "score": 0.15625311424482147,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_change_24h",
       "type": "data",
-      "score": 0.3333292105657177,
+      "score": 0.6926765992670059,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_lag_1h",
       "type": "data",
-      "score": 1.054258226351992,
+      "score": 0.3415245416057975,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_lag_24h",
       "type": "data",
-      "score": 0.5252713289457304,
+      "score": 1.1196646067318488,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_lag_3h",
       "type": "data",
-      "score": 0.9229881537023852,
+      "score": 0.47760381378429373,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_lag_6h",
       "type": "data",
-      "score": 1.0862198054571117,
+      "score": 0.8617599937373338,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_rolling_mean_24h",
       "type": "data",
-      "score": 1.6202446937004173,
+      "score": 1.4767825677366346,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_rolling_mean_3h",
       "type": "data",
-      "score": 1.103706745201191,
+      "score": 0.3527208359036076,
       "threshold": 3.0
     },
     {
       "metric": "wind_speed_mps_rolling_mean_6h",
       "type": "data",
-      "score": 1.203656942279157,
+      "score": 0.5758906725921942,
       "threshold": 3.0
     },
     {
