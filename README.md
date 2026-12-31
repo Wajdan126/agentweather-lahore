@@ -145,6 +145,8 @@ Each feature/audit group uses its own short-lived Hopsworks client process.
 Transient Hopsworks/HDFS connection failures retry only that idempotent group
 in a fresh process, at most three times. Invalid schemas and other permanent
 failures stop immediately. Model registration is not automatically retried.
+Source HTTP reads also retry transient timeouts and HTTP 408/429/5xx responses
+up to three times; authentication errors and invalid JSON stop immediately.
 Reports are reused only for identical forecast facts and alerts. Model drift uses
 one complete, matured run per metric, with all leads 1–24 and the same bundle's
 validation RMSE. A new ledger needs 24 hours to mature; this is labelled

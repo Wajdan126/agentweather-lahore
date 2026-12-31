@@ -298,6 +298,11 @@ model immediately after migration.
   handler successfully persisted the pipeline failure. Idempotent reads/upserts
   now retry in fresh processes (maximum three attempts); schema errors stop
   immediately and model registration is never blindly repeated.
+- A later cloud refresh timed out while reading the historical weather endpoint.
+  Source HTTP reads now retry transient network failures and HTTP 408/429/5xx
+  responses up to three attempts with bounded backoff; permanent authentication
+  errors and invalid payloads still fail immediately. No synthetic data are
+  substituted for a failed historical download.
 - SHAP explains actual champions instead of a non-deployed Random Forest fallback.
 - Separate audience guidance, drift notification and a fresh dashboard packet are implemented.
 

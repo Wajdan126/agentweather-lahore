@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime, timezone
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -23,20 +24,30 @@ class IngestionError(RuntimeError):
 def _get_json(url: str, params: dict[str, Any], timeout: int = 20) -> dict[str, Any]:
     request_url = f"{url}?{urlencode(params)}"
     request = Request(request_url, headers={"User-Agent": "AgentWeather/0.1"})
-    try:
-        with urlopen(request, timeout=timeout) as response:
-            payload=json.loads(response.read().decode("utf-8"))
-            if not isinstance(payload,dict):
-                raise IngestionError('API returned a non-object JSON response.')
-            return payload
-    except HTTPError as exc:
-        raise IngestionError(f"API request failed with HTTP {exc.code}.") from exc
-    except URLError as exc:
-        raise IngestionError(f"API request failed: {exc.reason}") from exc
-    except OSError as exc:
-        raise IngestionError(f"API connection failed: {type(exc).__name__}") from exc
-    except json.JSONDecodeError as exc:
-        raise IngestionError("API returned invalid JSON.") from exc
+    for attempt in range(3):
+        delay=2**(attempt+1)
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                payload=json.loads(response.read().decode("utf-8"))
+                if not isinstance(payload,dict):
+                    raise IngestionError('API returned a non-object JSON response.')
+                return payload
+        except HTTPError as exc:
+            if attempt==2 or exc.code not in (408,429,500,502,503,504):
+                raise IngestionError(f"API request failed with HTTP {exc.code}.") from exc
+            try:
+                delay=max(delay,min(30,float(exc.headers.get('Retry-After',delay))))
+            except (AttributeError,ValueError,TypeError):
+                pass
+        except URLError as exc:
+            if attempt==2:
+                raise IngestionError(f"API request failed: {exc.reason}") from exc
+        except OSError as exc:
+            if attempt==2:
+                raise IngestionError(f"API connection failed: {type(exc).__name__}") from exc
+        except json.JSONDecodeError as exc:
+            raise IngestionError("API returned invalid JSON.") from exc
+        time.sleep(delay)
 
 
 def _iso_utc(unix_seconds: int | float) -> str:
