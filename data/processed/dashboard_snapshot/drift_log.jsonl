@@ -1,1 +1,1 @@
-{"action_taken": "request_training", "drift_type": "data", "metric": "aqi_change_24h", "score": 3.4788074716910504, "threshold": 3.0, "timestamp_utc": "2026-12-31T12:32:51.226219+00:00"}
+{"action_taken": "request_training", "drift_type": "data", "metric": "aqi_change_24h", "score": 3.222847699203046, "threshold": 3.0, "timestamp_utc": "2026-12-31T18:26:23.281113+00:00"}

@@ -1,27 +1,27 @@
 {
-  "verified_at_utc": "2026-12-31T12:39:29.899556+00:00",
-  "workflow_run_id": "52964033764",
-  "code_revision": "3835d10cecf87e8ea2ad94461b39c8ea189d2b87",
+  "verified_at_utc": "2026-12-31T18:32:36.987777+00:00",
+  "workflow_run_id": "53014674546",
+  "code_revision": "b29fef23c384588e533d36ecf88937afcecd62a3",
   "groups": {
     "lahore_forecast_ledger": {
       "version": 3,
       "current_run_rows": 192,
-      "persisted_rows": 960
+      "persisted_rows": 1344
     },
     "lahore_agent_calls": {
       "version": 2,
       "current_run_rows": 4,
-      "persisted_rows": 42
+      "persisted_rows": 51
     },
     "lahore_alerts": {
       "version": 2,
       "current_run_rows": 25,
-      "persisted_rows": 207
+      "persisted_rows": 268
     },
     "lahore_drift_log": {
       "version": 2,
       "current_run_rows": 1,
-      "persisted_rows": 3
+      "persisted_rows": 5
     },
     "lahore_failure_log": {
       "version": 2,
@@ -30,15 +30,15 @@
     },
     "lahore_live_api_records": {
       "version": 2,
-      "persisted_rows": 21,
-      "matched_source_payloads": 21
+      "persisted_rows": 23,
+      "matched_source_payloads": 23
     }
   },
-  "ledger_checkpoint_utc": "2026-12-31T12:32:51.250483+00:00",
-  "ledger_previous_run_utc": "2026-12-31T04:02:49.773045+00:00",
+  "ledger_checkpoint_utc": "2026-12-31T18:26:23.294516+00:00",
+  "ledger_previous_run_utc": "2026-12-31T17:59:28.587441+00:00",
   "checkpoint_restorable": true,
-  "max_prompt_characters": 1091,
-  "max_response_characters": 13955,
+  "max_prompt_characters": 1007,
+  "max_response_characters": 14459,
   "feature_storage": {
     "lahore_observations": {
       "version": 2,
