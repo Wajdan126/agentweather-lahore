@@ -193,6 +193,16 @@ class HopsworksStoreTests(unittest.TestCase):
         self.assertEqual(restore_records(store)[0]['payload'],{'aqi':321})
         self.assertEqual(store.versions,[2,1])
 
+    def test_source_readback_detects_changed_payload_even_when_timestamp_matches(self):
+        from scripts.verify_feature_store import verify_source_records
+        expected=[{'source':'aqicn','timestamp_utc':'2026-01-01T00:00:00Z',
+            'collected_at_utc':'2026-01-01T00:10:00Z','payload':{'aqi':321}}]
+        raw=pd.DataFrame([dict(expected[0],timestamp_utc=pd.Timestamp(expected[0]['timestamp_utc']),payload='{"aqi":321}')])
+        self.assertEqual(verify_source_records(raw,expected),1)
+        raw.loc[0,'payload']='{"aqi":123}'
+        with self.assertRaisesRegex(AssertionError,'payload differs'):
+            verify_source_records(raw,expected)
+
 
 if __name__ == "__main__":
     unittest.main()

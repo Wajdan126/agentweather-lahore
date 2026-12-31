@@ -10,6 +10,17 @@ from agentweather.observability import prepare_log_groups
 from agentweather.provenance import code_revision
 
 
+def verify_source_records(raw, expected):
+    actual={(row.source,pd.Timestamp(row.timestamp_utc)):row for row in raw.itertuples()}
+    for row in expected:
+        key=(row['source'],pd.Timestamp(row['timestamp_utc']))
+        assert key in actual, f'Missing persisted source hour: {key}'
+        stored=actual[key]
+        assert json.loads(stored.payload)==row['payload'], f'Raw source payload differs: {key}'
+        assert pd.Timestamp(stored.collected_at_utc)==pd.Timestamp(row['collected_at_utc']), f'Source collection time differs: {key}'
+    return len(expected)
+
+
 def main():
     project = _login(HopsworksConfig.from_env())
     try:
@@ -42,7 +53,10 @@ def main():
                                 ledger_previous_run_utc=state.get('previous_run_utc'), checkpoint_restorable=True)
         from agentweather.hopsworks_store import RAW_RECORD_GROUP_VERSION
         raw = store.get_feature_group(name='lahore_live_api_records',version=RAW_RECORD_GROUP_VERSION).select_all().read()
-        evidence['groups']['lahore_live_api_records'] = {'version':RAW_RECORD_GROUP_VERSION,'persisted_rows':len(raw)}
+        source_rows=json.loads(Path('data/processed/dashboard_snapshot/live_history.json').read_text(encoding='utf-8'))
+        count=verify_source_records(raw,source_rows)
+        evidence['groups']['lahore_live_api_records'] = {'version':RAW_RECORD_GROUP_VERSION,'persisted_rows':len(raw),
+            'matched_source_payloads':count}
         evidence['feature_storage'] = {}
         for name in ('lahore_observations','lahore_engineered_features','lahore_training_features'):
             group=store.get_feature_group(name=name,version=FEATURE_GROUP_VERSION)
