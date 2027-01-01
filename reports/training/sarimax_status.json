@@ -12,7 +12,7 @@
       0,
       24
     ],
-    "min_ar_root": 1.0010290247130569
+    "min_ar_root": 1.000622080322755
   },
   "temperature_c": {
     "converged": true,
@@ -27,7 +27,7 @@
       0,
       24
     ],
-    "min_ar_root": 1.0054867075923648
+    "min_ar_root": 1.0055605552572908
   },
   "precipitation_mm": {
     "converged": true,
@@ -42,7 +42,7 @@
       0,
       24
     ],
-    "min_ar_root": 1.3382239401360716
+    "min_ar_root": 1.3417196411005532
   },
   "precipitation_probability_pct": {
     "converged": true,
@@ -57,7 +57,7 @@
       0,
       24
     ],
-    "min_ar_root": 1.046926152703747
+    "min_ar_root": 1.0469721438109627
   },
   "humidity_pct": {
     "converged": true,
@@ -72,7 +72,7 @@
       0,
       24
     ],
-    "min_ar_root": 1.011564485105329
+    "min_ar_root": 1.0117007534715377
   },
   "uv_index": {
     "converged": true,
@@ -87,7 +87,7 @@
       0,
       24
     ],
-    "min_ar_root": 1.0010036227717685
+    "min_ar_root": 1.001024250656245
   },
   "wind_speed_mps": {
     "converged": true,
@@ -102,7 +102,7 @@
       0,
       24
     ],
-    "min_ar_root": 1.1026666657427175
+    "min_ar_root": 1.1045821202265569
   },
   "wind_direction_deg": {
     "converged": true,
@@ -117,6 +117,6 @@
       0,
       24
     ],
-    "min_ar_root": 1.1148971953235067
+    "min_ar_root": 1.1158465974768847
   }
 }
