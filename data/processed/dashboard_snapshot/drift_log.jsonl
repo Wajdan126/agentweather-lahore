@@ -1,0 +1,3 @@
+{"action_taken": "request_training", "drift_type": "data", "metric": "aqi_change_1h", "score": 3.815961123335457, "threshold": 3.0, "timestamp_utc": "2027-01-01T01:36:04.832512+00:00"}
+{"action_taken": "request_training", "drift_type": "model", "metric": "aqi", "score": 2.2951529801767814, "threshold": 1.5, "timestamp_utc": "2027-01-01T01:36:04.861150+00:00"}
+{"action_taken": "request_training", "drift_type": "model", "metric": "temperature_c", "score": 1.6690137508799738, "threshold": 1.5, "timestamp_utc": "2027-01-01T01:36:04.861180+00:00"}

@@ -378,5 +378,20 @@
       "precipitation_mm_1h": 0.0,
       "weather_description": "smoke"
     }
+  },
+  {
+    "source": "openweather",
+    "timestamp_utc": "2027-01-01T01:00:00+00:00",
+    "collected_at_utc": "2027-01-01T01:29:02.443501+00:00",
+    "payload": {
+      "source": "openweather",
+      "source_timestamp_utc": "2027-01-01T01:29:02+00:00",
+      "temperature_c": 5.99,
+      "humidity_pct": 81.0,
+      "wind_speed_mps": 0.0,
+      "wind_direction_deg": 0.0,
+      "precipitation_mm_1h": 0.0,
+      "weather_description": "smoke"
+    }
   }
 ]

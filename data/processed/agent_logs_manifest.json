@@ -30,7 +30,7 @@
       "name": "lahore_alerts",
       "version": 2,
       "storage_format": "HUDI",
-      "rows": 27,
+      "rows": 24,
       "features": 12,
       "primary_key": [
         "city",
@@ -43,7 +43,7 @@
       "name": "lahore_drift_log",
       "version": 2,
       "storage_format": "HUDI",
-      "rows": 0,
+      "rows": 3,
       "features": 8,
       "primary_key": [
         "city",
