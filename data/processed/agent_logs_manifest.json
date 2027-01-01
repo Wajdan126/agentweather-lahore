@@ -43,7 +43,7 @@
       "name": "lahore_drift_log",
       "version": 2,
       "storage_format": "HUDI",
-      "rows": 3,
+      "rows": 6,
       "features": 8,
       "primary_key": [
         "city",

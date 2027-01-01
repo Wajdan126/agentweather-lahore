@@ -1,3 +1,6 @@
-{"action_taken": "request_training", "drift_type": "data", "metric": "aqi_change_1h", "score": 3.815961123335457, "threshold": 3.0, "timestamp_utc": "2027-01-01T01:36:04.832512+00:00"}
-{"action_taken": "request_training", "drift_type": "model", "metric": "aqi", "score": 2.2951529801767814, "threshold": 1.5, "timestamp_utc": "2027-01-01T01:36:04.861150+00:00"}
-{"action_taken": "request_training", "drift_type": "model", "metric": "temperature_c", "score": 1.6690137508799738, "threshold": 1.5, "timestamp_utc": "2027-01-01T01:36:04.861180+00:00"}
+{"action_taken": "request_training", "drift_type": "data", "metric": "aqi_change_1h", "score": 3.0411878172310356, "threshold": 3.0, "timestamp_utc": "2027-01-01T09:04:41.101026+00:00"}
+{"action_taken": "request_training", "drift_type": "data", "metric": "aqi_change_24h", "score": 3.843465153068229, "threshold": 3.0, "timestamp_utc": "2027-01-01T09:04:41.101240+00:00"}
+{"action_taken": "request_training", "drift_type": "data", "metric": "day_of_year", "score": 3.8007569313007816, "threshold": 3.0, "timestamp_utc": "2027-01-01T09:04:41.103158+00:00"}
+{"action_taken": "request_training", "drift_type": "data", "metric": "month", "score": 3.8740924615757155, "threshold": 3.0, "timestamp_utc": "2027-01-01T09:04:41.105683+00:00"}
+{"action_taken": "request_training", "drift_type": "model", "metric": "aqi", "score": 3.0105242575578086, "threshold": 1.5, "timestamp_utc": "2027-01-01T09:04:41.117706+00:00"}
+{"action_taken": "request_training", "drift_type": "model", "metric": "temperature_c", "score": 1.6315968251214934, "threshold": 1.5, "timestamp_utc": "2027-01-01T09:04:41.117737+00:00"}

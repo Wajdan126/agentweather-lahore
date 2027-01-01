@@ -408,5 +408,20 @@
       "precipitation_mm_1h": 0.0,
       "weather_description": "haze"
     }
+  },
+  {
+    "source": "openweather",
+    "timestamp_utc": "2027-01-01T08:00:00+00:00",
+    "collected_at_utc": "2027-01-01T08:57:36.570743+00:00",
+    "payload": {
+      "source": "openweather",
+      "source_timestamp_utc": "2027-01-01T08:57:36+00:00",
+      "temperature_c": 18.99,
+      "humidity_pct": 45.0,
+      "wind_speed_mps": 3.6,
+      "wind_direction_deg": 330.0,
+      "precipitation_mm_1h": 0.0,
+      "weather_description": "haze"
+    }
   }
 ]
