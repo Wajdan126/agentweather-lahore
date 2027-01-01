@@ -1,90 +1,10 @@
 [
   {
-    "timestamp_utc": "2027-01-01T18:00:00+00:00",
-    "metric": "aqi",
-    "severity": "very_high",
-    "threshold": 201.0,
-    "value": 203.75071600634442,
-    "audiences": [
-      "general_public",
-      "sensitive_groups",
-      "outdoor_workers"
-    ],
-    "message": "AQI is very unhealthy",
-    "advice_general_public": "Avoid prolonged or strenuous outdoor activity; consider moving it indoors.",
-    "advice_sensitive_groups": "Avoid physical activity outdoors and use a temperature-safe space with cleaner air.",
-    "advice_outdoor_workers": "Reschedule demanding outdoor tasks or move them indoors; follow employer exposure controls."
-  },
-  {
-    "timestamp_utc": "2027-01-01T19:00:00+00:00",
-    "metric": "aqi",
-    "severity": "very_high",
-    "threshold": 201.0,
-    "value": 201.8876325189783,
-    "audiences": [
-      "general_public",
-      "sensitive_groups",
-      "outdoor_workers"
-    ],
-    "message": "AQI is very unhealthy",
-    "advice_general_public": "Avoid prolonged or strenuous outdoor activity; consider moving it indoors.",
-    "advice_sensitive_groups": "Avoid physical activity outdoors and use a temperature-safe space with cleaner air.",
-    "advice_outdoor_workers": "Reschedule demanding outdoor tasks or move them indoors; follow employer exposure controls."
-  },
-  {
-    "timestamp_utc": "2027-01-01T20:00:00+00:00",
-    "metric": "aqi",
-    "severity": "very_high",
-    "threshold": 201.0,
-    "value": 201.13106275150182,
-    "audiences": [
-      "general_public",
-      "sensitive_groups",
-      "outdoor_workers"
-    ],
-    "message": "AQI is very unhealthy",
-    "advice_general_public": "Avoid prolonged or strenuous outdoor activity; consider moving it indoors.",
-    "advice_sensitive_groups": "Avoid physical activity outdoors and use a temperature-safe space with cleaner air.",
-    "advice_outdoor_workers": "Reschedule demanding outdoor tasks or move them indoors; follow employer exposure controls."
-  },
-  {
-    "timestamp_utc": "2027-01-01T21:00:00+00:00",
-    "metric": "aqi",
-    "severity": "high",
-    "threshold": 151.0,
-    "value": 184.08908740864368,
-    "audiences": [
-      "general_public",
-      "sensitive_groups",
-      "outdoor_workers"
-    ],
-    "message": "AQI is unhealthy for the general public",
-    "advice_general_public": "Reduce strenuous outdoor activity.",
-    "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
-    "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
-  },
-  {
-    "timestamp_utc": "2027-01-01T22:00:00+00:00",
-    "metric": "aqi",
-    "severity": "high",
-    "threshold": 151.0,
-    "value": 182.74209133559026,
-    "audiences": [
-      "general_public",
-      "sensitive_groups",
-      "outdoor_workers"
-    ],
-    "message": "AQI is unhealthy for the general public",
-    "advice_general_public": "Reduce strenuous outdoor activity.",
-    "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
-    "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
-  },
-  {
     "timestamp_utc": "2027-01-01T23:00:00+00:00",
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 182.3272460275857,
+    "value": 185.5863704065634,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -100,7 +20,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 175.03694143635636,
+    "value": 179.48985123621836,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -116,7 +36,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 175.80193962508977,
+    "value": 181.07787205354802,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -130,57 +50,57 @@
   {
     "timestamp_utc": "2027-01-02T02:00:00+00:00",
     "metric": "aqi",
-    "severity": "high",
-    "threshold": 151.0,
-    "value": 195.7361085244542,
+    "severity": "very_high",
+    "threshold": 201.0,
+    "value": 205.66139905315714,
     "audiences": [
       "general_public",
       "sensitive_groups",
       "outdoor_workers"
     ],
-    "message": "AQI is unhealthy for the general public",
-    "advice_general_public": "Reduce strenuous outdoor activity.",
-    "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
-    "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    "message": "AQI is very unhealthy",
+    "advice_general_public": "Avoid prolonged or strenuous outdoor activity; consider moving it indoors.",
+    "advice_sensitive_groups": "Avoid physical activity outdoors and use a temperature-safe space with cleaner air.",
+    "advice_outdoor_workers": "Reschedule demanding outdoor tasks or move them indoors; follow employer exposure controls."
   },
   {
     "timestamp_utc": "2027-01-02T03:00:00+00:00",
     "metric": "aqi",
-    "severity": "high",
-    "threshold": 151.0,
-    "value": 200.4927412499067,
+    "severity": "very_high",
+    "threshold": 201.0,
+    "value": 213.49855670106473,
     "audiences": [
       "general_public",
       "sensitive_groups",
       "outdoor_workers"
     ],
-    "message": "AQI is unhealthy for the general public",
-    "advice_general_public": "Reduce strenuous outdoor activity.",
-    "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
-    "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    "message": "AQI is very unhealthy",
+    "advice_general_public": "Avoid prolonged or strenuous outdoor activity; consider moving it indoors.",
+    "advice_sensitive_groups": "Avoid physical activity outdoors and use a temperature-safe space with cleaner air.",
+    "advice_outdoor_workers": "Reschedule demanding outdoor tasks or move them indoors; follow employer exposure controls."
   },
   {
     "timestamp_utc": "2027-01-02T04:00:00+00:00",
     "metric": "aqi",
-    "severity": "high",
-    "threshold": 151.0,
-    "value": 199.11586789178335,
+    "severity": "very_high",
+    "threshold": 201.0,
+    "value": 212.50997709548517,
     "audiences": [
       "general_public",
       "sensitive_groups",
       "outdoor_workers"
     ],
-    "message": "AQI is unhealthy for the general public",
-    "advice_general_public": "Reduce strenuous outdoor activity.",
-    "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
-    "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+    "message": "AQI is very unhealthy",
+    "advice_general_public": "Avoid prolonged or strenuous outdoor activity; consider moving it indoors.",
+    "advice_sensitive_groups": "Avoid physical activity outdoors and use a temperature-safe space with cleaner air.",
+    "advice_outdoor_workers": "Reschedule demanding outdoor tasks or move them indoors; follow employer exposure controls."
   },
   {
     "timestamp_utc": "2027-01-02T05:00:00+00:00",
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 186.8424339576405,
+    "value": 189.51013393168307,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -196,7 +116,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 178.35240798993402,
+    "value": 177.7552466574002,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -212,7 +132,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 173.61059758389393,
+    "value": 175.5775184924028,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -228,7 +148,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 168.7441056249902,
+    "value": 172.73052542209453,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -244,7 +164,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 173.8624456137121,
+    "value": 173.48805151849982,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -260,7 +180,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 173.95124703115914,
+    "value": 174.37293134439278,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -276,7 +196,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 167.90314483671514,
+    "value": 173.82076337255032,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -292,7 +212,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 170.17296582134432,
+    "value": 177.1735717254431,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -308,7 +228,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 170.42682275356222,
+    "value": 174.20028759236868,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -324,7 +244,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 177.12048049667203,
+    "value": 179.66628542010108,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -340,7 +260,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 175.82537137092345,
+    "value": 189.83546073596008,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -356,7 +276,7 @@
     "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 170.482138618177,
+    "value": 195.71995159317004,
     "audiences": [
       "general_public",
       "sensitive_groups",
@@ -370,9 +290,89 @@
   {
     "timestamp_utc": "2027-01-02T17:00:00+00:00",
     "metric": "aqi",
+    "severity": "very_high",
+    "threshold": 201.0,
+    "value": 202.8585803838105,
+    "audiences": [
+      "general_public",
+      "sensitive_groups",
+      "outdoor_workers"
+    ],
+    "message": "AQI is very unhealthy",
+    "advice_general_public": "Avoid prolonged or strenuous outdoor activity; consider moving it indoors.",
+    "advice_sensitive_groups": "Avoid physical activity outdoors and use a temperature-safe space with cleaner air.",
+    "advice_outdoor_workers": "Reschedule demanding outdoor tasks or move them indoors; follow employer exposure controls."
+  },
+  {
+    "timestamp_utc": "2027-01-02T18:00:00+00:00",
+    "metric": "aqi",
+    "severity": "very_high",
+    "threshold": 201.0,
+    "value": 202.38381093896885,
+    "audiences": [
+      "general_public",
+      "sensitive_groups",
+      "outdoor_workers"
+    ],
+    "message": "AQI is very unhealthy",
+    "advice_general_public": "Avoid prolonged or strenuous outdoor activity; consider moving it indoors.",
+    "advice_sensitive_groups": "Avoid physical activity outdoors and use a temperature-safe space with cleaner air.",
+    "advice_outdoor_workers": "Reschedule demanding outdoor tasks or move them indoors; follow employer exposure controls."
+  },
+  {
+    "timestamp_utc": "2027-01-02T19:00:00+00:00",
+    "metric": "aqi",
     "severity": "high",
     "threshold": 151.0,
-    "value": 174.07649728417306,
+    "value": 191.16500638569505,
+    "audiences": [
+      "general_public",
+      "sensitive_groups",
+      "outdoor_workers"
+    ],
+    "message": "AQI is unhealthy for the general public",
+    "advice_general_public": "Reduce strenuous outdoor activity.",
+    "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+    "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+  },
+  {
+    "timestamp_utc": "2027-01-02T20:00:00+00:00",
+    "metric": "aqi",
+    "severity": "high",
+    "threshold": 151.0,
+    "value": 181.05408054313128,
+    "audiences": [
+      "general_public",
+      "sensitive_groups",
+      "outdoor_workers"
+    ],
+    "message": "AQI is unhealthy for the general public",
+    "advice_general_public": "Reduce strenuous outdoor activity.",
+    "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+    "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+  },
+  {
+    "timestamp_utc": "2027-01-02T21:00:00+00:00",
+    "metric": "aqi",
+    "severity": "high",
+    "threshold": 151.0,
+    "value": 182.9059452784543,
+    "audiences": [
+      "general_public",
+      "sensitive_groups",
+      "outdoor_workers"
+    ],
+    "message": "AQI is unhealthy for the general public",
+    "advice_general_public": "Reduce strenuous outdoor activity.",
+    "advice_sensitive_groups": "Avoid prolonged outdoor exertion; follow your existing respiratory care plan.",
+    "advice_outdoor_workers": "Move heavy work indoors where possible; use employer-approved respiratory protection and breaks."
+  },
+  {
+    "timestamp_utc": "2027-01-02T22:00:00+00:00",
+    "metric": "aqi",
+    "severity": "high",
+    "threshold": 151.0,
+    "value": 175.27172394966988,
     "audiences": [
       "general_public",
       "sensitive_groups",

@@ -1,6 +1,5 @@
-{"action_taken": "request_training", "drift_type": "data", "metric": "aqi_change_24h", "score": 4.024558989079716, "threshold": 3.0, "timestamp_utc": "2027-01-01T17:43:55.334731+00:00"}
-{"action_taken": "request_training", "drift_type": "data", "metric": "day_of_year", "score": 9.683617244353377, "threshold": 3.0, "timestamp_utc": "2027-01-01T17:43:55.338549+00:00"}
-{"action_taken": "request_training", "drift_type": "data", "metric": "month", "score": 9.105041742019566, "threshold": 3.0, "timestamp_utc": "2027-01-01T17:43:55.342968+00:00"}
-{"action_taken": "request_training", "drift_type": "model", "metric": "humidity_pct", "score": 2.0037779279072545, "threshold": 1.5, "timestamp_utc": "2027-01-01T17:43:55.362931+00:00"}
-{"action_taken": "request_training", "drift_type": "model", "metric": "temperature_c", "score": 2.1619541712141737, "threshold": 1.5, "timestamp_utc": "2027-01-01T17:43:55.362961+00:00"}
-{"action_taken": "request_training", "drift_type": "model", "metric": "wind_speed_mps", "score": 2.353371935587466, "threshold": 1.5, "timestamp_utc": "2027-01-01T17:43:55.362975+00:00"}
+{"action_taken": "request_training", "drift_type": "data", "metric": "day_of_year", "score": 12.900044986994326, "threshold": 3.0, "timestamp_utc": "2027-01-01T23:03:23.199190+00:00"}
+{"action_taken": "request_training", "drift_type": "data", "metric": "month", "score": 11.994262436031383, "threshold": 3.0, "timestamp_utc": "2027-01-01T23:03:23.201632+00:00"}
+{"action_taken": "request_training", "drift_type": "model", "metric": "humidity_pct", "score": 1.5617297524705542, "threshold": 1.5, "timestamp_utc": "2027-01-01T23:03:23.212348+00:00"}
+{"action_taken": "request_training", "drift_type": "model", "metric": "temperature_c", "score": 2.1338840937927888, "threshold": 1.5, "timestamp_utc": "2027-01-01T23:03:23.212376+00:00"}
+{"action_taken": "request_training", "drift_type": "model", "metric": "wind_speed_mps", "score": 2.155637342157754, "threshold": 1.5, "timestamp_utc": "2027-01-01T23:03:23.212386+00:00"}
