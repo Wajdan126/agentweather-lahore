@@ -1,21 +1,21 @@
 {
-  "evaluated_at_utc": "2027-01-01T17:52:06.808184+00:00",
+  "evaluated_at_utc": "2027-01-01T23:14:40.323821+00:00",
   "files": {
-    "best_model_validation_forecasts.png": "0629b680cbba4273abb5d518493988b665a4e5460765a52be6d775868d5d4f53",
-    "best_models_by_metric.csv": "92874ea390c4b8e0f1673669507622bf6a681891ce451e68f1eea259821dc642",
-    "eda_all_metrics.png": "66ebe5dbf1220bb325754e9dfdcf5bf13f0fb3aa5d32f23c3f547697e5c3ba2c",
-    "evaluation_protocol.json": "f54fc26f53b5adceef348ff64cfcaab37bad067c81fddcd87c3e61d3708be6f3",
-    "historical_correlations.csv": "6d1317b4a5d35486d9b63c90f88fc8ab8876ac537090e157cfb1187b904f62e4",
-    "historical_eda_summary.csv": "4c7b5634d4d5bf5e3906b83b7ba5d907a6d4e653158009819ebc3c8d4a460692",
-    "incumbent_validation_metrics.csv": "6372fc69019c18db4db22861816f514cb084e90df63b2f9491b6aa60a134fdab",
-    "lstm_learning_curve.png": "2355a170a908a416b90fde66e5daa74b148ae097fb8985faaa3fa68e51a3904b",
-    "metric_correlations.png": "56cd1b07db7f30d8be53e2a79b61628f262b961dac1e86efb83fc2e01e23f2a9",
-    "model_metrics.csv": "c53d35e42cbdb2bbca30116e2482bbd3ed2e571ff2512144335686e5310e8b0d",
-    "model_rmse_comparison.png": "4eaa87f8dff7cd7822a24ecb3242dd4a5d474538de64dcf110d64a226d84468b",
-    "promotion_comparison.csv": "f85008362835733d616a660c7d9254ef23b5b43b4ed5e03c7f8257f4f65564db",
-    "random_forest_feature_importance.csv": "331b78e08b763b2fd82726b0884594d9872278d7ac9fb85c99a7d8791cb87a30",
-    "sarimax_status.json": "9b83910b9be922e19cc2e89f6a20baea951b1333136f96cca519422a32f2c590",
-    "training_metadata.json": "5d71216c79df36a423adee8bdf13ce587a41ef432bb3afe32688ed6adc6fb987",
-    "validation_predictions.csv": "2c9c3e63b9ed07a1ca4cc67ac0254da24a29c2913e50d874b757ff57f634a8ba"
+    "best_model_validation_forecasts.png": "63932a76c7977a71e57a89bad446c6b2b96c5b11024377089f7b4ff9ece42b8e",
+    "best_models_by_metric.csv": "e1f17560fe2ff4ce1dc3b80cd51331e45db22b5930574a1303141ca3eea234db",
+    "eda_all_metrics.png": "70f0eeaab8e65f0595e5ffc679a18324e7f9688d988207aa21c776ec3f02ee89",
+    "evaluation_protocol.json": "45e54102f64ec6630eb5086ff9e0ab234a598d487f60947ed00f50178d2d83c3",
+    "historical_correlations.csv": "b216a93595c9b228a882f6740df5fadedd39d42b7cfd25c0e07185f0834ef20a",
+    "historical_eda_summary.csv": "c4ddc8bd9ab64d420618608fcf8f04334a23829f0cc8be20a53d9a865aee2e85",
+    "incumbent_validation_metrics.csv": "0e6e0ee7e62a7cbc07485f96cb4c62c92443441d0766e427f16274e8f22bd6c6",
+    "lstm_learning_curve.png": "5830e45ba3514b2c5c6ea5e547e47938c8907c2bd0763419e2ed3ec0346f5a16",
+    "metric_correlations.png": "ccb93ce04eafd8e88bc679121dae947d5d80e42988431a8a248e8db29711541d",
+    "model_metrics.csv": "de4897dc2cf940b1c331f4cd107f1ad7f35a6fbef34e6eacaed6dfa52d424738",
+    "model_rmse_comparison.png": "89a17b7770c83e6d45ae45d176ee40729f6b4f92a636ad65f41e90e072cd4bf1",
+    "promotion_comparison.csv": "1c2ced9df9af0e3e18c97f00f9346ccf567e01e0ada9143e1892d40fc7044ec7",
+    "random_forest_feature_importance.csv": "b47f91ecbdf925c81bd8d39b3bf575e2d4d0f8651e02a4e1aa12831f26e07bb4",
+    "sarimax_status.json": "1e1817bb7c2a46d5e2268153702ec2b4f58843cd267477f4e554e2294d607e6b",
+    "training_metadata.json": "f79b62bb235ca88ad7616a20965e7688655b1daecdde758acec0930f1a8ef62d",
+    "validation_predictions.csv": "666348540d53a42d2dbda39a4d0e6052114732ab622e394f6d1417e65e193d56"
   }
 }
