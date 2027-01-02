@@ -1,13 +1,13 @@
 {
   "openweather": "success",
   "aqicn": "AQICN returned status: error",
-  "latest_observation_utc": "2027-01-01T22:00:00+00:00",
-  "live_records": 29,
-  "code_revision": "a8431bf14431f40ca422960ff27cb28b6df602dc",
+  "latest_observation_utc": "2027-01-02T03:00:00+00:00",
+  "live_records": 30,
+  "code_revision": "6341a953974cbe2741f5064b1998a01e1ab7629c",
   "priority": "Recent OpenWeather/AQICN readings carry forward causally for at most 6 hours; then supplemental estimates",
   "station_carry_forward_hours": 6,
   "latest_source_times": {
-    "openweather": "2027-01-01T22:00:00+00:00",
+    "openweather": "2027-01-02T03:00:00+00:00",
     "aqicn": "2026-12-31T03:00:00+00:00"
   },
   "historical_kind": "Archived forecasts and CAMS model estimates, not station ground truth"
